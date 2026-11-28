@@ -1,0 +1,4 @@
+interface:
+  display_name: "饥荒手绘美术"
+  short_description: "用 Canvas 原创绘制饥荒 Mod 美术，按游戏视距校准笔触、材质与动画"
+  default_prompt: "用 $dst-canvas-art 为我的饥荒 Mod 绘制原创资源，并在游戏显示尺寸下检查画风。"

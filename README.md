@@ -66,6 +66,7 @@ AI 读到 `AGENTS.md` 后：加载 `rules/` → 根据任务查 `skills/INDEX.md
 - **技能**：复制 `skills/_template/`，在 `skills/INDEX.md` 登记。
 - **Windows 应用跨桌面启动**：见 [skills/windows-app-launch/SKILL.md](skills/windows-app-launch/SKILL.md)。仅在用户明确要求时，应用窗口出现后立即移至另一个虚拟桌面；支持指定程序路径、启动器换进程和后续新窗口，记录耗时及桌面 ID，不自动切换当前桌面。
 - **Chrome CDP 直连**：见 [skills/chrome-cdp/SKILL.md](skills/chrome-cdp/SKILL.md)。用 Node.js 原生 WebSocket 连接已开启远程调试的真实 Chrome，不依赖 computer-use 或 MCP server；配套脚本支持只读检查、临时页验证和执行任务脚本，动态发现端口，完成后断开连接并清理临时页。
+- **饥荒手绘美术**：见 [skills/dst-canvas-art/SKILL.md](skills/dst-canvas-art/SKILL.md)。用 JS + Canvas 2D 为《饥荒》模组原创手绘美术，并按游戏视距校准线重、材质和动作，不调用生图模型。附带变宽墨线和分件工具 `ink-canvas.js`、离线样张、同场校样页和图集检查脚本（需要 Pillow）。属于外部导入，正文保持原样，工作流衔接写在文末。
 - **子代理**：复制 `agents/_template/`，在 `agents/INDEX.md` 登记；需要新的调用方式时在 `scripts/backends/` 加后端。
 - Python 脚本使用 Python 3.9+ 标准库；图片检查与 `--fix-alpha` 需要 Pillow。
 - **服务器运维**：技能在 `skills/server-ops/`，服务事实档案在 `skills/server-ops/services/`；配套 `scripts/server.py`（只读优先，写操作要 `--yes`，凭据只从 `private/secrets.json` 读、不回显）。

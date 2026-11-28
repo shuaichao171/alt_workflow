@@ -59,9 +59,11 @@
 
 > `mod-skills/` 是独立的 Git 仓库（子模块），在其目录里提交、推送；`animation/` 和 `ds-porting/` 是本工作流的普通文件。
 
-## 贴图
+## 贴图与美术
 
-- 需要生成贴图时，同时使用 [../image-gen/SKILL.md](../image-gen/SKILL.md)。
+- 新画、改画或评审模组美术（世界物件、角色、生物、装备、图标、地皮、动画帧、特效）时，默认使用 [../dst-canvas-art/SKILL.md](../dst-canvas-art/SKILL.md)。它用 JS + Canvas 原创手绘，产出可编辑画源，不调用生图模型。
+- 用户明确要求 AI 生图或改图时，改用 [../image-gen/SKILL.md](../image-gen/SKILL.md)，并按 mod-skills 的 `dst-texture-style` 把风格要求写进提示词。
+- 解析、转换 `.tex`、`build.bin`、`anim.bin`，或打包图集，用 [../dst-asset-tools/SKILL.md](../dst-asset-tools/SKILL.md)。
 
 ## 全局对象访问
 

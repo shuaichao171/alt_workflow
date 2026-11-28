@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>饥荒美术 · 同场校样</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eee9dd; color: #292721; font: 15px/1.6 "Source Sans 3", "Microsoft YaHei", sans-serif; }
+    main { max-width: 80rem; margin: 1.5rem auto; padding: 0 1rem; }
+    h1 { margin: 0; font-size: 1.45rem; }
+    p { margin: .3rem 0 .7rem; }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1.25rem; margin: .55rem 0; }
+    label { display: inline-flex; align-items: center; gap: .35rem; }
+    input, button { font: inherit; }
+    input[type=number] { width: 5.5rem; }
+    input[type=file] { max-width: 15rem; }
+    .viewport { max-height: 75vh; overflow: auto; }
+    canvas { display: block; cursor: crosshair; }
+    canvas[hidden] { display: none; }
+    canvas.fit { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>同场校样</h1>
+    <p>用含原版参照的实机截图作底。填入新稿的锚点与比例，再点击截图中同一地面深度的放置点。</p>
+    <div class="row">
+      <label>游戏截图 <input type="file" id="scene" accept="image/png,image/jpeg,image/webp"></label>
+      <label>透明整帧 <input type="file" id="pose" accept="image/png"></label>
+    </div>
+    <div class="row">
+      <label>稿内锚点 X <input type="number" id="pivotX" step="any"></label>
+      <label>稿内锚点 Y <input type="number" id="pivotY" step="any"></label>
+      <label>截图像素 / 稿件像素 <input type="number" id="scale" value="1" step="any" min="0"></label>
+    </div>
+    <div class="row">
+      <label>图中落点 X <input type="number" id="atX" step="any"></label>
+      <label>图中落点 Y <input type="number" id="atY" step="any"></label>
+      <label><input id="overlay" type="checkbox" checked>叠上新稿</label>
+      <label><input id="actual" type="checkbox">原像素查看</label>
+      <button id="save" type="button" disabled>导出合成 PNG</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="viewport"><canvas class="fit" id="proof" hidden aria-label="原版场景和新稿的等比例合成"></canvas></div>
+  </main>
+  <script>
+    "use strict";
+    const field = id => document.getElementById(id);
+    const canvas = field("proof");
+    const ctx = canvas.getContext("2d");
+    const images = {scene: null, pose: null};
+    const loadErrors = {scene: "", pose: ""};
+    const number = id => field(id).valueAsNumber;
+
+    function renderProof() {
+      const {scene, pose} = images;
+      const x = number("atX"), y = number("atY");
+      const px = number("pivotX"), py = number("pivotY"), s = number("scale");
+      const ready = scene && pose && [x,y,px,py,s].every(Number.isFinite) && s > 0;
+      const drawPose = Boolean(ready && field("overlay").checked);
+      field("save").disabled = !drawPose;
+      canvas.hidden = !scene;
+      canvas.classList.toggle("fit", !field("actual").checked);
+      const status = [];
+      if (scene) status.push("截图 " + scene.width + " × " + scene.height + " px");
+      if (pose) status.push("新稿 " + pose.width + " × " + pose.height + " px");
+      if (scene && pose && !ready) status.push("请补齐锚点、放置点和正数比例");
+      field("status").textContent = status.concat(Object.values(loadErrors).filter(Boolean)).join(" · ");
+      if (!scene) return;
+      if (canvas.width !== scene.width || canvas.height !== scene.height) {
+        canvas.width = scene.width;
+        canvas.height = scene.height;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(scene, 0, 0);
+      if (drawPose) ctx.drawImage(pose, x - px * s, y - py * s, pose.width * s, pose.height * s);
+    }
+
+    for (const id of ["scene","pose"]) {
+      const input = field(id);
+      let revision = 0;
+      input.addEventListener("change", async () => {
+        const current = ++revision;
+        const file = input.files[0];
+        images[id]?.close();
+        images[id] = null;
+        loadErrors[id] = "";
+        renderProof();
+        if (!file) return;
+        try {
+          const bitmap = await createImageBitmap(file);
+          if (revision !== current) { bitmap.close(); return; }
+          images[id] = bitmap;
+        } catch {
+          if (revision !== current) return;
+          loadErrors[id] = "无法读取 " + file.name;
+        }
+        renderProof();
+      });
+    }
+    for (const id of ["atX","atY","pivotX","pivotY","scale","overlay","actual"]) {
+      field(id).addEventListener("input", renderProof);
+    }
+    canvas.addEventListener("click", event => {
+      const rect = canvas.getBoundingClientRect();
+      field("atX").value = Math.round((event.clientX - rect.left) * canvas.width / rect.width);
+      field("atY").value = Math.round((event.clientY - rect.top) * canvas.height / rect.height);
+      renderProof();
+    });
+    field("save").addEventListener("click", () => canvas.toBlob(blob => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "scene-proof.png";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }, "image/png"));
+    renderProof();
+  </script>
+</body>
+</html>
