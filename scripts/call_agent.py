@@ -19,7 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from backends import BACKENDS  # noqa: E402
-from backends.common import OUTPUT_DIR, PRIVATE_DIR, ROOT, BackendError, Context, check_image, fix_alpha, load_secrets  # noqa: E402
+from backends.common import (OUTPUT_DIR, PRIVATE_DIR, ROOT, BackendError, Context, check_image, fix_alpha,
+                             load_secrets, require_secret)  # noqa: E402
 
 AGENTS_DIR = ROOT / "agents"
 
@@ -52,6 +53,18 @@ def cmd_list(secrets):
     return rows
 
 
+def agent_secret_refs():
+    """收集 agents/*/agent.json 中后端引用的 secrets 条目名：{secret名: [代理名, ...]}。"""
+    refs = {}
+    for name in list_agent_names():
+        agent = load_agent(name)
+        for b in agent.get("backends", []):
+            sec = b.get("secret")
+            if sec and name not in refs.setdefault(sec, []):
+                refs[sec].append(name)
+    return refs
+
+
 def cmd_doctor(secrets):
     """环境自检：Python、Pillow、private 配置、secrets 条目、子模块和各代理后端可用性。"""
     rows = []
@@ -74,16 +87,28 @@ def cmd_doctor(secrets):
         v = str(entry.get(key, "<")).strip()
         return bool(v) and not v.startswith("<")
 
-    for name, entry in sorted((secrets or {}).items()):
-        if name.startswith("_") or not isinstance(entry, dict):
-            continue  # 跳过 _comment 等说明键
-        if "host" in entry or "ssh_alias" in entry:  # 服务器条目：由 scripts/server.py 使用
-            ok = filled(entry, "host") or filled(entry, "ssh_alias")
-            add(f"secrets 服务器条目 {name}", ok,
-                "已配置（连通性用 python scripts/server.py doctor 检查）" if ok else "host 与 ssh_alias 都未填写")
-            continue
-        ok = filled(entry, "base_url") and filled(entry, "api_key")
-        add(f"secrets 条目 {name}", ok, "已配置" if ok else "仍是占位值，对应后端会自动跳过")
+    ctx = Context(agent="", prompt="", secrets=secrets or {})
+    sec_dict = {k: v for k, v in (secrets or {}).items() if not k.startswith("_") and isinstance(v, dict)}
+    api_refs = agent_secret_refs()
+    server_names = sorted(k for k, v in sec_dict.items() if "host" in v or "ssh_alias" in v)
+
+    for name in sorted(api_refs):
+        used_by = "、".join(api_refs[name])
+        _, err = require_secret(ctx, name)
+        if err:
+            add(f"secrets 代理条目 {name}", False, f"未配置或仍是占位值，对应后端会自动跳过（代理：{used_by}）")
+        else:
+            add(f"secrets 代理条目 {name}", True, f"已配置（代理：{used_by}）")
+
+    for name in server_names:
+        entry = sec_dict[name]
+        ok = filled(entry, "host") or filled(entry, "ssh_alias")
+        add(f"secrets 服务器条目 {name}", ok,
+            f"已配置（连通性用 python scripts/server.py --server {name} doctor 检查）" if ok else "host 与 ssh_alias 都未填写")
+
+    other_names = sorted(k for k in sec_dict if k not in api_refs and k not in server_names)
+    if other_names:
+        add("secrets 其他条目（非代理/服务器，未检查）", True, "、".join(other_names))
 
     paths_md = PRIVATE_DIR / "paths.md"
     if paths_md.exists():

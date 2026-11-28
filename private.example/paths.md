@@ -2,6 +2,8 @@
 
 复制本目录为 `private/`，把下表路径改成你自己机器上的位置。公开文件里只用左列的占位名。
 
+本模板只收录公开文件引用到的占位名；只在 `private/` 内部使用的条目直接加在你自己的 `private/paths.md` 里即可。
+
 ## 软件与工具
 
 | 占位名 | 说明 | 路径 |
@@ -17,7 +19,6 @@
 | `CHROME_USER_DATA_DIR` | Chrome 数据根目录（包含 DevToolsActivePort，不是 Default 子目录） | `<数据根目录>` |
 | `BLENDER_DIR` | Blender | `<安装目录>` |
 | `CLAUDE_DESKTOP_DIR` | Claude Desktop 安装目录（可选） | `<安装目录>` |
-| `CLAUDE_PROFILE_BACKUP` | Claude Desktop 旧配置备份目录（可选，含登录态，勿公开） | `<目录>` |
 | `REA_HOME` | REA（rea-agents）逆向工具本地源码（可选，逆向分析技能用） | `<目录>` |
 | `ORIGIN_DIR` | Origin 2021（COM ProgID `Origin.Application`；origin-plot 技能用） | `<安装目录>` |
 
