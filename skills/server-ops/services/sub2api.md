@@ -6,6 +6,7 @@
 
 | 项 | 值 |
 | --- | --- |
+| 服务器条目 | `vps_la`（`scripts/server.py --server vps_la`） |
 | 部署目录 | `VPS_SUB2API_DEPLOY_DIR`（含 `.env`、compose、构建/版本目录） |
 | 容器 | `sub2api`（`ghcr.io/shuaichao171/sub2api:<版本>`），依赖 `sub2api-postgres`、`sub2api-redis` |
 | 端口 | `0.0.0.0:8080`（经 Nginx `sub2api.<域名>.conf` 对外，证书在同名目录） |

@@ -48,7 +48,7 @@ AI 读到 `AGENTS.md` 后：加载 `rules/` → 根据任务查 `skills/INDEX.md
    python scripts/call_agent.py --doctor   # 更全面的环境自检（Pillow、private 配置、子模块）
    ```
 
-4. 需要连服务器时（可选）：在 `private/secrets.json` 填好服务器条目，先跑只读自检 `python scripts/server.py doctor`；
+4. 需要连服务器时（可选）：在 `private/secrets.json` 填好服务器条目，先跑只读自检 `python scripts/server.py --server <条目名> doctor`（只有一个服务器条目时可省略 `--server`）；
    方法与铁律见 `skills/server-ops/SKILL.md`（部署更新、数据迁移、备份回滚、验证清单、Nginx/宝塔）。
 
 ## 接入其他项目

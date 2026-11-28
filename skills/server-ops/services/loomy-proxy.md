@@ -7,6 +7,7 @@
 
 | 项 | 值 |
 | --- | --- |
+| 服务器条目 | `vps_la`（`scripts/server.py --server vps_la`） |
 | 部署目录 | `VPS_LOOMY_DEPLOY_DIR`（含 `.env` / `config/` / `data/` / `secrets/` / `backups/`） |
 | 源码目录 | `VPS_LOOMY_SRC_DIR`（推包目标，`deploy/install.sh` 从这里同步到 `app/`） |
 | 容器名 | `loomy-proxy`，镜像 `node:24-alpine`（源码挂载模式，不 build） |

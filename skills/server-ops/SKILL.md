@@ -13,6 +13,8 @@
 6. **服务在跑时不要直改它的内存态数据文件**，见下文「数据一致性陷阱」。
 7. 变更后必须验证：健康检查 → 管理 API → 端到端真实请求 → 依赖方 → 日志无新错误。
 8. 新踩的坑与实测结论带日期写进 [07-踩坑与实测结论.md](07-踩坑与实测结论.md)，不要只留在会话里。
+   只写可复用的通用经验，不写操作流水账；重复或被推翻的条目就地合并、改正。
+   带端口、协议组合、网络拓扑等可识别个人服务器的记录，写进 `private/services/` 下对应服务的档案。
 
 ## 文档索引
 
@@ -26,11 +28,14 @@
 | [06-宝塔与-Nginx.md](06-宝塔与-Nginx.md) | 域名 / 反代 / 证书 / SSE 相关 |
 | [07-踩坑与实测结论.md](07-踩坑与实测结论.md) | 动手前扫一眼，避免重复踩坑 |
 | [services/](services/) | 具体服务的事实档案：目录、容器、数据文件、管理 API、依赖方 |
+| `private/services/`（不公开） | 含端口、协议组合、网络拓扑的个人服务档案与实测记录，按服务名找；不含密钥值，可以直接读 |
 
 ## 环境与凭据
 
-- 连接信息：`private/secrets.json` → `vps_la`（`host` / `port` / `user` / `ssh_alias` / `key_path`）。只用密钥认证，不保存 SSH 密码（脚本也不支持密码登录）。
+- 连接信息：`private/secrets.json` 里带 `host` 或 `ssh_alias` 的条目就是服务器条目（字段 `host` / `port` / `user` / `ssh_alias` / `key_path`），可以有多条。只用密钥认证，不保存 SSH 密码（脚本也不支持密码登录）。
   **不要读值、不要在回复里复述**；交给 `scripts/server.py` 或 `ssh <别名>` 用。
+- **选择目标服务器**：`scripts/server.py` 用 `--server <条目名>` 指定目标，写在子命令前后都可以。只有一个服务器条目时可以省略；有多个时必须写，否则脚本报错退出，并列出可选的条目名。
+  每条命令开头会打印「目标服务器：<条目名>」，执行写操作前先核对。哪个服务部署在哪个条目上，看服务档案。
 - 服务器目录：占位名写在 `private/paths.md` 的「服务器」小节（`VPS_DOCKER_ROOT`、`VPS_LOOMY_DEPLOY_DIR`、
   `VPS_BT_VHOST_DIR` …）；本文件与子文件里一律只用占位名。
 - 统一用 `ssh <alias>`（别名定义在 `~/.ssh/config`）与密钥认证，不要在文档里散落 IP。
@@ -42,17 +47,19 @@
 
 命令中的 `scripts/` 相对于工作流根目录；在其他项目里工作时写成 `python <工作流根目录>/scripts/server.py …`。
 
+下例的 loomy-proxy 部署在 `vps_la` 条目上；换服务时把 `--server` 换成该服务所在的条目名。
+
 ```bash
 # 只读，随时可跑
-python scripts/server.py doctor                 # 本机依赖 + 连通性 + 服务器基线 + 容器状态
-python scripts/server.py ps
-python scripts/server.py health --port 8787
-python scripts/server.py logs --container loomy-proxy --tail 100
+python scripts/server.py --server vps_la doctor     # 本机依赖 + 连通性 + 服务器基线 + 容器状态
+python scripts/server.py --server vps_la ps
+python scripts/server.py --server vps_la health --port 8787
+python scripts/server.py --server vps_la logs --container loomy-proxy --tail 100
 
 # 写操作：默认只打印要执行的命令，必须加 --yes 才真跑
-python scripts/server.py exec    --yes -- 'cd <VPS_LOOMY_DEPLOY_DIR> && docker-compose ps'
-python scripts/server.py backup  --yes --dir <VPS_LOOMY_DEPLOY_DIR> --files data/accounts.json data/keys.json
-python scripts/server.py push    --yes --src E:/path/to/project --dest <VPS_LOOMY_SRC_DIR>
+python scripts/server.py --server vps_la exec    --yes -- 'cd <VPS_LOOMY_DEPLOY_DIR> && docker-compose ps'
+python scripts/server.py --server vps_la backup  --yes --dir <VPS_LOOMY_DEPLOY_DIR> --files data/accounts.json data/keys.json
+python scripts/server.py --server vps_la push    --yes --src E:/path/to/project --dest <VPS_LOOMY_SRC_DIR>
 ```
 
 脚本只用标准库 + 本机 `ssh` / `scp` / `tar`，`--help` 看全部参数。
@@ -67,7 +74,9 @@ python scripts/server.py push    --yes --src E:/path/to/project --dest <VPS_LOOM
 
 ## 新增服务器 / 服务
 
-1. `private/secrets.json` 加一条连接凭据，并在 `private.example/secrets.json` 加同名占位条目。
-2. `private/paths.md` 与 `private.example/paths.md` 的「服务器」小节补目录占位名。
-3. `services/<服务名>.md` 建档案（目录、容器、数据文件、管理 API、依赖方、更新与回滚），并在本文「文档索引」里挂上。
-4. `python scripts/server.py doctor` 确认能连上并看到该服务。
+1. `private/secrets.json` 加一条连接凭据。只有公开文件会引用这个条目名时，才在 `private.example/secrets.json` 加同名占位条目（见 [rules/20](../../rules/20-secrets.md)）。
+2. `private/paths.md` 的「服务器」小节补目录占位名；同样只有被公开文件引用的占位名才进 `private.example/paths.md`。
+3. 建服务档案（目录、容器或 systemd 单元、数据文件、管理 API、依赖方、更新与回滚）：
+   - 不含可识别个人服务器的信息时，写 `services/<服务名>.md`，由本文「文档索引」的 services/ 一行统一覆盖；
+   - 含端口、协议组合、网络拓扑时，写 `private/services/<服务名>.md`，公开文件里不要链接它。
+4. `python scripts/server.py --server <条目名> doctor` 确认能连上并看到该服务。

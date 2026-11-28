@@ -4,14 +4,17 @@
 设计原则：
 - **只读优先**：doctor / ps / health / logs / pull 随时可跑；
   写操作（exec / push / backup）必须显式加 `--yes`，否则只打印将要执行的命令。
-- **凭据不回显**：连接信息只从 `private/secrets.json` 的条目读取（默认 `vps_la`），
+- **目标显式**：`--server <条目名>` 选择 `private/secrets.json` 里的服务器条目（带 host 或 ssh_alias 的条目）；
+  只有一个服务器条目时可省略，有多个时必须指定，否则报错退出，避免把命令发到错误的服务器。
+  每条命令开头打印目标条目名。
+- **凭据不回显**：连接信息只从 `private/secrets.json` 读取，
   密钥路径和主机地址在打印的命令里显示为 <hidden>/<host>；认证走 SSH 别名或密钥（本机 Windows 无 sshpass，不支持密码认证）。
 - **push 有护栏**：--dest 拒绝浅层/系统目录；rsync --delete 不删排除项；同步前在服务器 /tmp 打快照并给出回滚命令。
 - 只用 Python 标准库 + 本机 `ssh` / `scp` / `tar`。
 
-用法示例：
-    python scripts/server.py doctor
-    python scripts/server.py ps
+用法示例（有多个服务器条目时每条都要加 --server <条目名>，写在子命令前后均可）：
+    python scripts/server.py --server vps_la doctor
+    python scripts/server.py ps --server vps_la
     python scripts/server.py health --port 8787
     python scripts/server.py logs --container loomy-proxy --tail 100
     python scripts/server.py exec --yes -- 'uname -a'
@@ -97,22 +100,37 @@ def fix_msys_path(value: str) -> str:
 
 # ---------------------------------------------------------------- 连接信息
 
-def load_server(name: str) -> dict:
+def server_entry_names(data: dict) -> list[str]:
+    """secrets.json 里的服务器条目：带 host 或 ssh_alias 字段的条目（与 call_agent.py --doctor 的判断一致）。"""
+    return [k for k, v in data.items()
+            if not k.startswith("_") and isinstance(v, dict) and ("host" in v or "ssh_alias" in v)]
+
+
+def load_server(name: str | None) -> tuple[str, dict]:
     if not SECRETS.exists():
         die(f"缺少 {SECRETS}（从 private.example/ 复制后填写）")
     try:
         data = json.loads(SECRETS.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         die(f"{SECRETS} 不是合法 JSON：{exc}")
+    names = server_entry_names(data)
+    if not name:
+        if not names:
+            die("private/secrets.json 里没有服务器条目（带 host 或 ssh_alias 的条目）")
+        if len(names) > 1:
+            die(f"private/secrets.json 里有多个服务器条目（{'、'.join(names)}），"
+                "请用 --server <条目名> 指定目标服务器")
+        name = names[0]
     entry = data.get(name)
     if not isinstance(entry, dict):
-        die(f"private/secrets.json 里没有服务器条目 `{name}`")
+        die(f"private/secrets.json 里没有服务器条目 `{name}`（现有服务器条目：{'、'.join(names) or '无'}）")
     if not entry.get("ssh_alias") and not entry.get("host"):
         die(f"条目 `{name}` 既没有 host 也没有 ssh_alias")
     host = str(entry.get("host") or "").strip()
     if host and not host.startswith("<"):
         _SENSITIVE.append(host)
-    return entry
+    out(f"目标服务器：{name}（ssh {target_label(entry)}）")
+    return name, entry
 
 
 def target_label(entry: dict) -> str:
@@ -223,7 +241,7 @@ def show(res: subprocess.CompletedProcess, what: str = "") -> bool:
 # ---------------------------------------------------------------- 子命令
 
 def cmd_doctor(args) -> int:
-    entry = load_server(args.server)
+    _, entry = load_server(args.server)
     problems = []
 
     head("本机依赖")
@@ -270,19 +288,19 @@ def cmd_doctor(args) -> int:
 
 
 def cmd_ps(args) -> int:
-    entry = load_server(args.server)
+    _, entry = load_server(args.server)
     return 0 if show(remote(entry, 'docker ps --format "{{.Names}}|{{.Image}}|{{.Status}}|{{.Ports}}"')) else 1
 
 
 def cmd_health(args) -> int:
-    entry = load_server(args.server)
+    _, entry = load_server(args.server)
     url = shlex.quote(f"http://127.0.0.1:{args.port}{args.path}")
     res = remote(entry, f"curl -s -m {args.timeout} {url}")
     return 0 if show(res, "健康检查") else 1
 
 
 def cmd_logs(args) -> int:
-    entry = load_server(args.server)
+    _, entry = load_server(args.server)
     cmd = f"docker logs --tail {args.tail}"
     if args.since:
         cmd = f"docker logs --since {shlex.quote(args.since)}"
@@ -291,7 +309,7 @@ def cmd_logs(args) -> int:
 
 
 def cmd_exec(args) -> int:
-    entry = load_server(args.server)
+    _, entry = load_server(args.server)
     parts = list(args.remote_command)
     if parts and parts[0] == "--":  # 只去掉分隔用的第一个 --，命令里的 -- 原样保留
         parts = parts[1:]
@@ -306,7 +324,7 @@ def cmd_exec(args) -> int:
 
 
 def cmd_pull(args) -> int:
-    entry = load_server(args.server)
+    _, entry = load_server(args.server)
     local = Path(args.local).expanduser()
     local.parent.mkdir(parents=True, exist_ok=True)
     remote_path = fix_msys_path(args.remote)
@@ -318,7 +336,7 @@ def cmd_pull(args) -> int:
 
 
 def cmd_backup(args) -> int:
-    entry = load_server(args.server)
+    _, entry = load_server(args.server)
     files = " ".join(shlex.quote(f) for f in args.files)
     # 先确认所有文件都存在：缺一个就整体不备份并报错，避免“以为备份了”
     script = (
@@ -345,7 +363,7 @@ def cmd_backup(args) -> int:
 
 
 def cmd_push(args) -> int:
-    entry = load_server(args.server)
+    server_name, entry = load_server(args.server)
     dest = check_remote_dest(fix_msys_path(args.dest), args.allow_shallow_dest)
     src = Path(args.src).expanduser().resolve()
     if not src.is_dir():
@@ -400,7 +418,7 @@ def cmd_push(args) -> int:
     out()
     out("后续：跑安装脚本 → 重启容器 → 等 healthy → 验证（见 skills/server-ops/02-部署与更新.md）")
     out("代码回滚命令（写进交付说明）：")
-    out(f"  python scripts/server.py exec --yes -- {shlex.quote(rollback)}")
+    out(f"  python scripts/server.py --server {server_name} exec --yes -- {shlex.quote(rollback)}")
     out(f"记得清理：本机 {tarball}、服务器 /tmp/{tarball.name}；确认无需回滚后删除 {snapshot}")
     return 0
 
@@ -410,42 +428,50 @@ def cmd_push(args) -> int:
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    server_help = ("private/secrets.json 里的服务器条目名；只有一个服务器条目时可省略，"
+                   "有多个时必须指定。写在子命令前后均可")
     parser = argparse.ArgumentParser(description="服务器运维封装（只读优先，写操作需 --yes）")
-    parser.add_argument("--server", default="vps_la", help="private/secrets.json 里的条目名（默认 vps_la）")
+    parser.add_argument("--server", default=None, help=server_help)
+    # 子命令也接受 --server；SUPPRESS 保证子命令里没写时不会覆盖主命令上的值
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--server", default=argparse.SUPPRESS, help=server_help)
     sub = parser.add_subparsers(dest="subcommand", required=True)
 
-    sub.add_parser("doctor", help="只读：本机依赖 + 连通性 + 服务器基线").set_defaults(func=cmd_doctor)
-    sub.add_parser("ps", help="只读：容器列表").set_defaults(func=cmd_ps)
+    def add(name, **kw):
+        return sub.add_parser(name, parents=[common], **kw)
 
-    p = sub.add_parser("health", help="只读：curl 本机端口的 /health")
+    add("doctor", help="只读：本机依赖 + 连通性 + 服务器基线").set_defaults(func=cmd_doctor)
+    add("ps", help="只读：容器列表").set_defaults(func=cmd_ps)
+
+    p = add("health", help="只读：curl 本机端口的 /health")
     p.add_argument("--port", type=int, default=8787)
     p.add_argument("--path", default="/health")
     p.add_argument("--timeout", type=int, default=5)
     p.set_defaults(func=cmd_health)
 
-    p = sub.add_parser("logs", help="只读：容器日志尾部")
+    p = add("logs", help="只读：容器日志尾部")
     p.add_argument("--container", required=True)
     p.add_argument("--tail", type=int, default=100)
     p.add_argument("--since", default="")
     p.set_defaults(func=cmd_logs)
 
-    p = sub.add_parser("exec", help="在服务器执行命令（需 --yes）")
+    p = add("exec", help="在服务器执行命令（需 --yes）")
     p.add_argument("--yes", action="store_true")
     p.add_argument("remote_command", nargs=argparse.REMAINDER, metavar="-- 命令")
     p.set_defaults(func=cmd_exec)
 
-    p = sub.add_parser("pull", help="只读：把服务器文件拉回本机")
+    p = add("pull", help="只读：把服务器文件拉回本机")
     p.add_argument("--remote", required=True)
     p.add_argument("--local", required=True)
     p.set_defaults(func=cmd_pull)
 
-    p = sub.add_parser("backup", help="备份部署目录下的文件（需 --yes）")
+    p = add("backup", help="备份部署目录下的文件（需 --yes）")
     p.add_argument("--yes", action="store_true")
     p.add_argument("--dir", required=True, help="部署目录（备份写到 <dir>/backups/）")
     p.add_argument("--files", nargs="+", required=True, help="相对 --dir 的文件列表")
     p.set_defaults(func=cmd_backup)
 
-    p = sub.add_parser("push", help="打包本机目录并同步到服务器（需 --yes）")
+    p = add("push", help="打包本机目录并同步到服务器（需 --yes）")
     p.add_argument("--yes", action="store_true")
     p.add_argument("--src", required=True, help="本机项目目录")
     p.add_argument("--dest", required=True, help="服务器目标目录（会被 --delete 同步）")
