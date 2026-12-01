@@ -4,6 +4,7 @@
 
 | 技能 | 何时使用 | 文件 |
 | --- | --- | --- |
+| 视频制作（探索中） | 使用实录、图片或代码动画剪视频、加字幕和配乐，或用 Remotion 预览与导出成片 | [video-production/SKILL.md](video-production/SKILL.md) |
 | 生成/编辑位图 | 需要生成、修改图片，制作贴图、图标、插画、透明素材（《饥荒》模组美术默认走「饥荒手绘美术」，用户明确要 AI 生图时才用本技能） | [image-gen/SKILL.md](image-gen/SKILL.md) |
 | Chrome CDP 直连 | 在 Windows 上操作用户的真实 Chrome、复用现有标签页或登录态，或用户明确要求 CDP／不使用 computer-use 或 MCP server | [chrome-cdp/SKILL.md](chrome-cdp/SKILL.md) |
 | Windows 应用跨桌面启动 | 用户明确要求在另一个虚拟桌面启动应用，或启动后立即移走窗口；普通启动不自动移动 | [windows-app-launch/SKILL.md](windows-app-launch/SKILL.md) |
