@@ -24,6 +24,8 @@ ktech.exe [选项] 输入 [输出]        # 扩展名决定方向
 
 ## krane（bin → SCML/PNG）
 
+本技能现在也提供内置 `python tools/decompile_anim.py animation.zip 新目录`，支持独立 Build、缺图显式占位和 `dst_*` 往返元数据；详见 [SKILL.md](SKILL.md)。krane 保留为可选黄金参照，不是反编译前置依赖。两者恢复范围/舍入约定不同，不能直接要求导出 PNG 文件字节或工程排版一致。
+
 ```
 krane.exe [--build 名] [--bank 名] [--mark-atlases] [--] 输入路径... 输出目录
 ```

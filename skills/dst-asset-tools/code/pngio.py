@@ -7,8 +7,11 @@ import struct
 import zlib
 
 
-def write_png(path, w, h, rgba):
-    assert len(rgba) == w * h * 4, 'rgba length mismatch'
+def encode_png(w, h, rgba):
+    """RGBA -> PNG bytes，供内存转换链路复用；与 write_png 使用同一编码器。"""
+    if (not isinstance(w, int) or not isinstance(h, int) or w < 1 or h < 1
+            or w > 0x7fffffff or h > 0x7fffffff or len(rgba) != w * h * 4):
+        raise ValueError('invalid PNG dimensions or rgba length')
     raw = bytearray()
     stride = w * 4
     for y in range(h):
@@ -20,11 +23,14 @@ def write_png(path, w, h, rgba):
         c = struct.pack('>I', len(body)) + tag + body
         return c + struct.pack('>I', zlib.crc32(tag + body) & 0xFFFFFFFF)
 
-    with open(path, 'wb') as f:
-        f.write(b'\x89PNG\r\n\x1a\n')
-        f.write(chunk(b'IHDR', cid))
-        f.write(chunk(b'IDAT', zlib.compress(bytes(raw), 9)))
-        f.write(chunk(b'IEND', b''))
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', cid)
+            + chunk(b'IDAT', zlib.compress(bytes(raw), 9)) + chunk(b'IEND', b''))
+
+
+def write_png(path, w, h, rgba):
+    payload = encode_png(w, h, rgba)
+    with open(path, 'wb') as stream:
+        stream.write(payload)
 
 
 def _paeth(a, b, c):
@@ -36,7 +42,8 @@ def _paeth(a, b, c):
 
 
 def read_png(path):
-    data = open(path, 'rb').read()
+    with open(path, 'rb') as stream:
+        data = stream.read()
     assert data[:8] == b'\x89PNG\r\n\x1a\n', 'not a PNG'
     pos, w, h, depth, ctype = 8, 0, 0, 0, 0
     idat = bytearray()

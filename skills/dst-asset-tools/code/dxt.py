@@ -18,9 +18,9 @@ def _c565(c):
     return (_ex5((c >> 11) & 0x1F), _ex6((c >> 5) & 0x3F), _ex5(c & 0x1F))
 
 
-def _color_pal(c0, c1):
+def _color_pal(c0, c1, force_four=False):
     r0, r1 = _c565(c0), _c565(c1)
-    if c0 > c1:
+    if force_four or c0 > c1:
         return [r0, r1,
                 ((2 * r0[0] + r1[0]) // 3, (2 * r0[1] + r1[1]) // 3, (2 * r0[2] + r1[2]) // 3),
                 ((r0[0] + 2 * r1[0]) // 3, (r0[1] + 2 * r1[1]) // 3, (r0[2] + 2 * r1[2]) // 3)], True
@@ -45,12 +45,12 @@ def _raw565(c):
     return ((c >> 11) & 0x1F, (c >> 5) & 0x3F, c & 0x1F)
 
 
-def _color_pal_bcdec(c0, c1):
+def _color_pal_bcdec(c0, c1, force_four=False):
     r0, g0, b0 = _raw565(c0)
     r1, g1, b1 = _raw565(c1)
     e = ((r0 * 527 + 23) >> 6, (g0 * 259 + 33) >> 6, (b0 * 527 + 23) >> 6), \
          ((r1 * 527 + 23) >> 6, (g1 * 259 + 33) >> 6, (b1 * 527 + 23) >> 6)
-    if c0 > c1:
+    if force_four or c0 > c1:
         m = (((2 * r0 + r1) * 351 + 61) >> 7, ((2 * g0 + g1) * 2763 + 1039) >> 11, ((2 * b0 + b1) * 351 + 61) >> 7)
         n = ((r0 + 2 * r1) * 351 + 61) >> 7, ((g0 + 2 * g1) * 2763 + 1039) >> 11, ((b0 + 2 * b1) * 351 + 61) >> 7
         return [e[0], e[1], m, n], True
@@ -110,7 +110,8 @@ def decode_bc23(data, w, h, mode, out=None, convention='ktech'):
                 alpha = [ap[(bits >> (3 * k)) & 7] for k in range(16)]
             c0, c1 = struct.unpack_from('<HH', data, o); o += 4
             idx = struct.unpack_from('<I', data, o)[0]; o += 4
-            pal, _ = (_color_pal_bcdec if convention == 'bcdec' else _color_pal)(c0, c1)
+            # BC2/BC3 的颜色块始终使用四色，与端点大小无关（BC1 才有三色模式）。
+            pal, _ = (_color_pal_bcdec if convention == 'bcdec' else _color_pal)(c0, c1, force_four=True)
             for py in range(4):
                 for px in range(4):
                     x, y = bx * 4 + px, by * 4 + py
