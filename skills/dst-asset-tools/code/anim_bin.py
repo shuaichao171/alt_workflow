@@ -17,7 +17,7 @@ bank 头 "animation"+facing 0xff+root hash 0x7f731acc+sdbm("skeletoncb") 全对�
       u32 num_elements; per element:
         u32 symbol_hash, u32 symbol_frame, u32 layer_hash
         7×f32 m_a,b,c,d,tx,ty,z   (z = (idx/num)*10-5，Klei 导出器约定)
-  [若字典非空] u32 num_hashed_strings; per: u32 hash + string name
+  [可选，允许显式空表] u32 num_hashed_strings; per: u32 hash + string name
 
 DST Mod Tool 扩展：非通用 Facing 组合用 8 位二进制后缀（changelog 1.1.x），如 "_11010000"。
 """
@@ -103,34 +103,54 @@ class AnimBin:
         self.version = 4
         self.anims = []
         self.hash_table = {}
+        self.hashtab_present = False  # 保留缺省尾表与显式空尾表的区别（与 Build 一致）
 
     @classmethod
     def parse(cls, data: bytes) -> "AnimBin":
+        """读取 ANIM v4；损坏、截断或未知格式统一抛出 ValueError。"""
         r = _R(data)
         if r.raw(4) != b'ANIM':
             raise ValueError('not an anim.bin (ANIM)')
         a = cls()
         a.version = r.u32()
-        r.u32(); r.u32(); r.u32()   # totals（冗余）
-        for _ in range(r.u32()):
+        if a.version != 4:
+            raise ValueError(f'unsupported ANIM version: {a.version}')
+        expected = (r.u32(), r.u32(), r.u32())
+        total_elements = total_frames = total_events = 0
+        for _ in range(r.count(17)):
             name = r.string()
             facing = r.raw(1)[0]
             root = r.u32()
             rate = r.f32()
+            if rate <= 0:
+                raise ValueError('ANIM frame rate must be positive')
             anim = Anim(name, facing, root, rate)
-            for _ in range(r.u32()):
+            frame_count = r.count(24)
+            total_frames += frame_count
+            for _ in range(frame_count):
                 fr = AnimFrame(*[r.f32() for _ in range(4)])
-                for _ in range(r.u32()):
+                event_count = r.count(4)
+                total_events += event_count
+                for _ in range(event_count):
                     fr.events.append(r.u32())
-                for _ in range(r.u32()):
+                element_count = r.count(40)
+                total_elements += element_count
+                for _ in range(element_count):
                     sh = r.u32(); sf = r.u32(); lh = r.u32()
                     m = [r.f32() for _ in range(7)]
                     fr.elements.append(Element(sh, sf, lh, *m))
                 anim.frames.append(fr)
             a.anims.append(anim)
-        if r.left() >= 4:
-            for _ in range(r.u32()):
-                h = r.u32(); a.hash_table[h] = r.string()
+        actual = (total_elements, total_frames, total_events)
+        if actual != expected:
+            raise ValueError(f'ANIM totals mismatch: header={expected}, actual={actual}')
+        if r.left():
+            a.hashtab_present = True
+            for _ in range(r.count(8)):
+                h = r.u32()
+                if h in a.hash_table:
+                    raise ValueError(f'Duplicate ANIM name hash: {h}')
+                a.hash_table[h] = r.string()
         if r.left():
             raise ValueError(f'{r.left()} trailing bytes in anim.bin')
         return a
@@ -157,7 +177,7 @@ class AnimBin:
                 for el in f.elements:
                     out += struct.pack('<IIIfffffff', el.symbol_hash, el.frame, el.layer_hash,
                                        el.a, el.b, el.c, el.d, el.tx, el.ty, el.z)
-        if self.hash_table:
+        if self.hash_table or self.hashtab_present:
             out += struct.pack('<I', len(self.hash_table))
             for h, n in self.hash_table.items():
                 out += struct.pack('<I', h)
@@ -166,16 +186,41 @@ class AnimBin:
 
 
 class _R:
-    def __init__(s, d): s.d = d; s.o = 0
+    def __init__(s, data):
+        s.d = data
+        s.o = 0
+
+    def take(s, n):
+        if n < 0 or n > s.left():
+            raise ValueError(f'Truncated ANIM data at offset {s.o}: need {n} bytes')
+        offset = s.o
+        s.o += n
+        return offset
+
     def u32(s):
-        v = struct.unpack_from('<I', s.d, s.o)[0]; s.o += 4; return v
+        return struct.unpack_from('<I', s.d, s.take(4))[0]
+
     def f32(s):
-        v = struct.unpack_from('<f', s.d, s.o)[0]; s.o += 4; return v
+        value = struct.unpack_from('<f', s.d, s.take(4))[0]
+        if not (-float('inf') < value < float('inf')):
+            raise ValueError('ANIM value must be finite')
+        return value
+
     def raw(s, n):
-        v = s.d[s.o:s.o + n]; s.o += n; return v
+        offset = s.take(n)
+        return s.d[offset:offset + n]
+
+    def count(s, minimum_size):
+        value = s.u32()
+        if value > s.left() // minimum_size:
+            raise ValueError(f'ANIM count exceeds input bounds at offset {s.o - 4}')
+        return value
+
     def string(s):
-        n = s.u32(); return s.raw(n).decode('utf-8', 'replace')
-    def left(s): return len(s.d) - s.o
+        return s.raw(s.u32()).decode('utf-8')
+
+    def left(s):
+        return len(s.d) - s.o
 
 
 def _wstr(out, s):
