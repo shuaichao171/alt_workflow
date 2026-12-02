@@ -32,7 +32,7 @@ krane.exe [--build 名] [--bank 名] [--mark-atlases] [--] 输入路径... 输�
 
 - 输入为目录（含 anim.bin+build.bin）或两个 bin 文件本身；同目录的 `atlas-*.tex` 需存在（否则报错）
 - 输出 Spriter SCML + 各符号帧 PNG；实体名 = build 名，动画名沿用 anim.bin（含 facing 后缀原样保留）
-- 只做反编译方向（不能 SCML→bin）；SCML→bin 用 DST Mod Tool 或 `code/build_bin.py`+`anim_bin.py` 自行构造
+- krane 只做反编译方向（不能 SCML→bin）；本技能的 `python tools/compile_anim.py project.scml 新文件.zip` 已提供纯 Python 反向编译，或用 DST Mod Tool / `code/build_bin.py` + `anim_bin.py` 自行构造
 - ktools 源码为 nsimplex/ktools（GPL v2），`ktech` 解码走 squish::DecompressImage
 
 ## oracle 对比纪律

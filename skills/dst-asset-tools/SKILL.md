@@ -17,6 +17,7 @@
 | PNG → .tex | `tools/png2tex.py` | `python tools/png2tex.py in.png out.tex [--fmt dxt5\|rgb\|rgba] [--no-mips] [--no-premultiply]` |
 | 动画改名/朝向/帧率（anim.bin/build.bin/zip） | `tools/anim_edit.py` | `--list` / `--rename-anim OLD NEW` / `--rename-symbol OLD NEW` / `--set-facing NAME 0x30` / `--framerate 30` |
 | 动画 ZIP → SCML + PNG（内置反编译） | `tools/decompile_anim.py` | `python tools/decompile_anim.py animation.zip 新目录 [--build-zip build.zip] [--missing-images placeholder] [--json]` |
+| SCML + PNG → 动画 ZIP（内置编译） | `tools/compile_anim.py` | `python tools/compile_anim.py project.scml 新文件.zip [--size-limit 2048] [--format dxt5\|rgba] [--no-mips] [--json]` |
 | 碰撞盒重算（纯几何 C' 公式） | `tools/collision_calc.py` | `python tools/collision_calc.py anim.bin build.bin [--apply]`（f0 与应用逐位一致） |
 | 图集打包（shelf 装箱） | `tools/atlas_pack.py` | `python tools/atlas_pack.py PNG目录 输出前缀 [--size 2048] [--gap 0]` |
 | .fsb 音库提取 | `tools/fsb_extract.py` | 自动按格式出 .ogg/.wav/.mp3；`--list` 仅列清单 |
@@ -37,6 +38,9 @@ ktex.KTex.parse(data).decode_mip(0)                        # 返回 rgba bytes�
 from anim_decompile import decompile_zip, decompile_zip_to_directory
 project = decompile_zip('animation.zip')                    # project.files: 相对路径 -> bytes
 result = decompile_zip_to_directory('animation.zip', 'new_project')  # 输出目录必须不存在
+from anim_compile import compile_scml, compile_scml_to_zip
+packed = compile_scml('project.scml')                       # packed.files: anim.bin/build.bin/atlas-N.tex
+compile_scml_to_zip('project.scml', 'new_animation.zip')     # 新路径，不覆盖已有 ZIP
 ```
 
 **API 名坑**（历史教训：错名被 except 吞掉得出"0 结果"假象）：
@@ -67,6 +71,23 @@ python tools/decompile_anim.py animation.zip new_project --missing-images placeh
 - 限制 ZIP 输入 256 MiB / 展开 512 MiB / 20000 条目，拒绝路径穿越、大小写重名、符号链接和 CRC 错误；限制单图 32M 像素、累计图集/素材各 128M 像素、100000 输出文件、1000000 SCML key、512 MiB 输出。纯 Python 像素重建速度可能低于原 Node 实现。
 - DXT 像素复用本项目 `ktech` 解码约定（插值/反预乘舍入）；与 dst-lan 的 alpha 舍入约定不同，不能宣称任意 DXT 输入逐像素完全一致。透明像素的 RGB 归零，SCML 时序/矩阵/引用语义按源算法保留。反编译依赖的 BC2/BC3 倒序端点四色规则已修复，未混入 BC1/RGB888 编码修复。
 
+## 内置 SCML 编译
+
+```sh
+python tools/compile_anim.py new_project/build_name.scml new_animation.zip
+# 诊断用无损贴图（默认仍为游戏常用的 DXT5 + 全 mip 链）：
+python tools/compile_anim.py project.scml lossless.zip --format rgba --no-mips --json
+```
+
+- 纯 Python 标准库，移植 dst-lan 的 SCML 解析、采样、几何和图集流水线，复用现有 ANIM/BILD/KTEX 编码器；不需要外部工具。产物包含 ANIM v4、BILD v6 和 `atlas-N.tex`，Build 名取 SCML 文件名，不含扩展名。
+- 普通 SCML 沿用源工具 30fps / 每帧 33ms / `ceil(length/33)+1` 帧的旧规则；带 `dst_fps` / `dst_frame_count` 的工程按绝对帧时间采样，并校验 length 和完整 mainline 网格。编辑时长或关键帧后应同步调整元数据，不能保留过期值。`dst_name` / `dst_facing` / `dst_hash` / `dst_z` / `dst_order` 保留往返语义。
+- 支持 sprite、父子 bone、线性/instant 插值、spin、方向后缀和多 entity。普通 timeline 名递归剥离数字后缀作为 layer（如 `hand_4_35` → `hand`）；显式 `dst_hash` 不拆字面层名。字面动画后缀需 `dst_name` / `dst_facing` 才能与普通方向命名区分。
+- 图像以**实际 PNG 尺寸**和 file pivot 建立几何，32px 递归块切分透明区域；连续且内容/尺寸/pivot 完全相同的素材帧合并 duration，稀疏帧号不误合并。多页图集保持 pow2、4×4 压缩块对齐；`--size-limit` 为 16..8192 的 2 次幂，`--pad` 为 0..64 的 4 的倍数，默认 4。全透明帧仍存在但不占图集。
+- PNG 输入支持无隔行的 8-bit RGB/RGBA/灰度/灰度 alpha/索引，以及合法 tRNS；校验 CRC、过滤器、边界和解压长度。低位深/16-bit/Adam7 不支持，需先转换；单图 32M 像素、累计源图/图集各 128M 像素。`%(prefab)s` 图片路径替换为 Build 名；图片只能位于工程目录内，路径穿越和逃逸 symlink 被拒绝，缺图不静默跳过。
+- 对不能可靠表达的 soundline/tagline 等、非 linear/instant 曲线、动画透明度、与 file pivot 不同的 object pivot 显式报错，不伪装成完整 Spriter 支持。拒绝重复 ID、失效引用、父骨骼循环、同 bank/name/facing 重复变体、非有限或无法写入 f32 的数值。
+- XML 限 32 MiB / 1000000 节点 / 64 层，拒绝 DTD/实体；单动画限 100000 帧，全部动画限 1000000 帧及 1000000 元素/事件；最多 100000 图片、4000000 Build 顶点、512 MiB 产物。纯 Python DXT5 编码可能较慢；输出等价不意味着图集压缩、mip 或归档字节与 DMT/dst-lan 相同。
+- ZIP 仅写入**新路径**，暂存、fsync 后用同目录 hardlink 排他发布；已有文件/链接或转换期间出现的目标不覆盖。文件系统不支持 hardlink 时明确失败，临时文件会清理，不退化为覆盖式写入。此处“发布”只指本地文件，不执行网络上传。
+
 ## 动画读写回归测试
 
 在本技能目录运行（纯合成样本，不需要游戏文件或外部工具）：
@@ -78,6 +99,8 @@ python -m unittest discover -s tests -p "test_*.py" -v
 覆盖 ANIM/BILD 缺省尾表、显式空尾表、非空尾表、清空/新增名称、no-op 改写与不完整计数字段；包含事件、方向、矩阵、持续帧和顶点的样本执行字节级往返。CLI 测试实际运行 BIN/ZIP 编辑，验证未修改成员内容/ZIP 元数据、符号与根哈希联动、失败不覆盖输入，以及保存阶段 I/O 故障回滚。
 
 新增反编译测试覆盖原画布/轴心/多页裁片/alpha/持续与稀疏帧、逐帧仿射变换、重复层/深度/朝向/事件、独立 Build、缺图、损坏包、预算与新目录发布。可选对照需将 `DST_LAN_REFERENCE` 设为已编译的源项目根目录（需 Node 与源项目依赖），测试同包 SCML/像素，以及 Python SCML → 源编译器 → ANIM 的 4 种帧率 × 901 帧语义往返。设置 `DST_DECOMPILE_ZIP` 可启用本地真实包检查，分离素材时再设 `DST_DECOMPILE_BUILD`。这些环境变量不写入仓库；默认测试不需要它们，不宣称重跑全部游戏语料。
+
+编译测试进一步覆盖纯 Python ZIP → SCML → ZIP 的 4 种帧率 × 901 帧往返（名称/朝向/哈希/事件/矩阵/稀疏帧）、RGBA 像素无损回读、旧 SCML 线性/instant/spin/骨骼采样、多页图集、PNG 灰度/索引/透明与损坏输入、输出竞态/暂存 I/O 故障。相同可选环境变量还启用源编译器 ANIM/BILD 对照及本地真实包 Python 编译往返；真实包默认用 RGBA 验证几何/语义，不把 DXT 有损像素差误判为错误。
 
 - `AnimBin.parse` 仅接受 ANIM v4：校验头部元素/帧/事件总数，按剩余字节限制各级计数，拒绝截断、非有限数值、非正帧率、无效 UTF-8 和重复名称哈希。
 - `Build.parse` 仅接受 BILD v6：同样校验计数、截断、数值和名称，额外检查帧总数、重复符号哈希和顶点引用越界；不推断图集像素等外部依赖。
