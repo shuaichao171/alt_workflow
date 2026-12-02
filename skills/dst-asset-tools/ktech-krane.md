@@ -24,13 +24,15 @@ ktech.exe [选项] 输入 [输出]        # 扩展名决定方向
 
 ## krane（bin → SCML/PNG）
 
+本技能现在也提供内置 `python tools/decompile_anim.py animation.zip 新目录`，支持独立 Build、缺图显式占位和 `dst_*` 往返元数据；详见 [SKILL.md](SKILL.md)。krane 保留为可选黄金参照，不是反编译前置依赖。两者恢复范围/舍入约定不同，不能直接要求导出 PNG 文件字节或工程排版一致。
+
 ```
 krane.exe [--build 名] [--bank 名] [--mark-atlases] [--] 输入路径... 输出目录
 ```
 
 - 输入为目录（含 anim.bin+build.bin）或两个 bin 文件本身；同目录的 `atlas-*.tex` 需存在（否则报错）
 - 输出 Spriter SCML + 各符号帧 PNG；实体名 = build 名，动画名沿用 anim.bin（含 facing 后缀原样保留）
-- 只做反编译方向（不能 SCML→bin）；SCML→bin 用 DST Mod Tool 或 `code/build_bin.py`+`anim_bin.py` 自行构造
+- krane 只做反编译方向（不能 SCML→bin）；本技能的 `python tools/compile_anim.py project.scml 新文件.zip` 已提供纯 Python 反向编译，或用 DST Mod Tool / `code/build_bin.py` + `anim_bin.py` 自行构造
 - ktools 源码为 nsimplex/ktools（GPL v2），`ktech` 解码走 squish::DecompressImage
 
 ## oracle 对比纪律

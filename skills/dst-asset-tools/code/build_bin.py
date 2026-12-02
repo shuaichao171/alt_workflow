@@ -15,7 +15,7 @@ ktools skeletoncb 样本 alphaverts 234+486+438=1158 全对上）：
       u32 alphavert_start, u32 alphavert_count
   u32 num_alphaverts
   per alphavert: 6×f32 (x,y,z,u,v,w)
-  [若字典非空] u32 num_hashed_strings; per: u32 hash + string name   ← 尾部符号表
+  [可选，允许显式空表] u32 num_hashed_strings; per: u32 hash + string name
 """
 import struct
 try:
@@ -57,30 +57,53 @@ class Build:
 
     @classmethod
     def parse(cls, data: bytes) -> "Build":
+        """读取 BILD v6；校验结构、计数与顶点引用，不猜测未知版本。"""
         r = _R(data)
         if r.raw(4) != b'BILD':
             raise ValueError('not a build.bin (BILD)')
         b = cls()
         b.version = r.u32()
-        total_symbols = r.u32()
-        r.u32()  # total frames（冗余计数，校验用）
+        if b.version != 6:
+            raise ValueError(f'unsupported BILD version: {b.version}')
+        total_symbols = r.count(8)
+        total_frames = r.u32()
         b.name = r.string()
-        for _ in range(r.u32()):
+        for _ in range(r.count(4)):
             b.materials.append(r.string())
+        actual_frames = 0
+        symbols = set()
         for _ in range(total_symbols):
             sym = Symbol(namehash=r.u32())
-            for _ in range(r.u32()):
+            if sym.namehash in symbols:
+                raise ValueError(f'Duplicate BILD symbol hash: {sym.namehash}')
+            symbols.add(sym.namehash)
+            count = r.count(32)
+            actual_frames += count
+            for _ in range(count):
                 num = r.u32(); dur = r.u32()
                 x, y, w, h = r.f32(), r.f32(), r.f32(), r.f32()
                 av_start, av_count = r.u32(), r.u32()
                 sym.frames.append(Frame(num, dur, x, y, w, h, av_start, av_count))
             b.symbols.append(sym)
-        for _ in range(r.u32()):
-            b.alphaverts.append(struct.pack('<6f', *[r.f32() for _ in range(6)]))
-        if r.left() >= 4:
-            b.hashtab_present = True    # 计数字段存在（即使为 0）——Klei 导出器两种写法都有
-            for _ in range(r.u32()):
-                h = r.u32(); b.hash_table[h] = r.string()
+        if actual_frames != total_frames:
+            raise ValueError(f'BILD totals mismatch: header={total_frames}, actual={actual_frames}')
+        for _ in range(r.count(24)):
+            raw = r.raw(24)
+            if any(not (-float('inf') < value < float('inf'))
+                   for value in struct.unpack('<6f', raw)):
+                raise ValueError('BILD vertex must be finite')
+            b.alphaverts.append(raw)
+        for sym in b.symbols:
+            for frame in sym.frames:
+                if frame.av_start + frame.av_count > len(b.alphaverts):
+                    raise ValueError(f'BILD vertex range out of bounds: symbol {sym.namehash}, frame {frame.num}')
+        if r.left():
+            b.hashtab_present = True
+            for _ in range(r.count(8)):
+                h = r.u32()
+                if h in b.hash_table:
+                    raise ValueError(f'Duplicate BILD name hash: {h}')
+                b.hash_table[h] = r.string()
         if r.left():
             raise ValueError(f'{r.left()} trailing bytes in build.bin')
         return b
@@ -112,17 +135,41 @@ class Build:
 
 
 class _R:
-    def __init__(s, d): s.d = d; s.o = 0
+    def __init__(s, data):
+        s.d = data
+        s.o = 0
+
+    def take(s, n):
+        if n < 0 or n > s.left():
+            raise ValueError(f'Truncated BILD data at offset {s.o}: need {n} bytes')
+        offset = s.o
+        s.o += n
+        return offset
+
     def u32(s):
-        v = struct.unpack_from('<I', s.d, s.o)[0]; s.o += 4; return v
+        return struct.unpack_from('<I', s.d, s.take(4))[0]
+
     def f32(s):
-        v = struct.unpack_from('<f', s.d, s.o)[0]; s.o += 4; return v
+        value = struct.unpack_from('<f', s.d, s.take(4))[0]
+        if not (-float('inf') < value < float('inf')):
+            raise ValueError('BILD value must be finite')
+        return value
+
     def raw(s, n):
-        v = s.d[s.o:s.o + n]; s.o += n; return v
+        offset = s.take(n)
+        return s.d[offset:offset + n]
+
+    def count(s, minimum_size):
+        value = s.u32()
+        if value > s.left() // minimum_size:
+            raise ValueError(f'BILD count exceeds input bounds at offset {s.o - 4}')
+        return value
+
     def string(s):
-        n = s.u32()
-        return s.raw(n).decode('utf-8', 'replace')
-    def left(s): return len(s.d) - s.o
+        return s.raw(s.u32()).decode('utf-8')
+
+    def left(s):
+        return len(s.d) - s.o
 
 
 def _wstr(out, s):

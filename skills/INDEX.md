@@ -11,7 +11,7 @@
 | 饥荒工坊上传 | 用户明确要求上传、发布或更新《饥荒》/《饥荒联机版》工坊物品，或需要只读查询本人已发布列表/ID（授权规则见 rules/40） | [steam-workshop-upload/SKILL.md](steam-workshop-upload/SKILL.md) |
 | 《饥荒》开发 | 制作《饥荒》/《饥荒联机版》相关内容：模组、动作、贴图、调试日志、无头测试、隔离客户端测试（客户端模组/UI/RPC/贴图动画截图）；把联机版内容移植到单机版，或修复、测试单机移植模组（内含 48 个模组专项技能、动作制作流程与联机→单机移植流程） | [dst-modding/SKILL.md](dst-modding/SKILL.md) |
 | 饥荒手绘美术 | 为《饥荒》/《饥荒联机版》模组新画、改画或评审美术资源（世界物件、角色、生物、装备、物品图标、地皮、状态动画、特效），或校准游戏视距下的线重、材质、空间关系与动作；用 JS + Canvas 2D 原创手绘，不调用生图模型。用户明确要 AI 生图时改用「生成/编辑位图」 | [dst-canvas-art/SKILL.md](dst-canvas-art/SKILL.md) |
-| 《饥荒》二进制资产 | 需要解析、修改或转换《饥荒》动画/贴图/音频/声音工程二进制文件（anim.bin、build.bin、.tex、.fsb、.fev），或 Klei 哈希反查、碰撞重算、图集打包、资源名提取 | [dst-asset-tools/SKILL.md](dst-asset-tools/SKILL.md) |
+| 《饥荒》二进制资产 | 需要解析、修改或转换《饥荒》动画/贴图/音频/声音工程二进制文件（anim.bin、build.bin、.tex、.fsb、.fev），或 Klei 哈希反查、碰撞重算、图集打包、资源名提取，或 SCML↔动画 zip 互转（Spriter 工程与游戏包互导，含无 GUI 打包/反编译工程） | [dst-asset-tools/SKILL.md](dst-asset-tools/SKILL.md) |
 | 服务器运维 | 在远程服务器上部署/更新服务、迁移容器与账号数据、备份回滚、改 Nginx/宝塔配置、只读巡检与排障 | [server-ops/SKILL.md](server-ops/SKILL.md) |
 | 安卓模拟器 | 需要在安卓环境安装/运行 APK、adb 调试、抓 logcat、截图、root 读写应用数据或 frida 动态分析，且用户没指定真机或雷电模拟器（默认用本机 Android Studio AVD） | [android-emulator/SKILL.md](android-emulator/SKILL.md) |
 | 逆向分析 | 任务结论依赖无源码的已发布产物：反编译/分析二进制、安装包（APK/IPA/DMG/MSIX）、Electron/ASAR/打包 JS、.NET 程序集、固件、HAR 抓包，或已发布版本行为对比；用前检测本会话有无 rea 工具（MCP 优先，CLI 回退）。**有完整源码的普通分析不用** | [rea/SKILL.md](rea/SKILL.md) |
