@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<spriter_data scml_version="1.0" generator="dst-asset-tools" generator_version="1">
+	<folder id="0" name="beaver_head" dst_hash="284092090">
+		<file id="0" name="beaver_head/beaver_head-0.png" width="248" height="240" pivot_x="0.3467721785268476" pivot_y="0.49135624965031943" />
+		<file id="1" name="beaver_head/beaver_head-1.png" width="176" height="228" pivot_x="0.30681534246964887" pivot_y="0.5168881583632084" />
+		<file id="2" name="beaver_head/beaver_head-2.png" width="248" height="236" pivot_x="0.3385060525709583" pivot_y="0.49502330513323767" />
+		<file id="3" name="beaver_head/beaver_head-3.png" width="192" height="268" pivot_x="0.33333073059717816" pivot_y="0.4614757459555099" />
+		<file id="4" name="beaver_head/beaver_head-4.png" width="196" height="252" pivot_x="0.30114541734967915" pivot_y="0.5387916678474063" />
+		<file id="5" name="beaver_head/beaver_head-5.png" width="176" height="224" pivot_x="0.2887755740772594" pivot_y="0.5678593729223524" />
+		<file id="6" name="beaver_head/beaver_head-6.png" width="248" height="240" pivot_x="0.3467721785268476" pivot_y="0.49135624965031943" />
+		<file id="7" name="beaver_head/beaver_head-7.png" width="248" height="240" pivot_x="0.3467721785268476" pivot_y="0.49135624965031943" />
+		<file id="8" name="beaver_head/beaver_head-8.png" width="248" height="240" pivot_x="0.3467721785268476" pivot_y="0.49135624965031943" />
+		<file id="9" name="beaver_head/beaver_head-9.png" width="248" height="240" pivot_x="0.3467721785268476" pivot_y="0.49135624965031943" />
+		<file id="10" name="beaver_head/beaver_head-10.png" width="192" height="268" pivot_x="0.33333073059717816" pivot_y="0.4614757459555099" />
+		<file id="11" name="beaver_head/beaver_head-11.png" width="176" height="228" pivot_x="0.30681534246964887" pivot_y="0.5168881583632084" />
+	</folder>
+	<folder id="1" name="beaver_arm" dst_hash="551467746">
+		<file id="0" name="beaver_arm/beaver_arm-0.png" width="148" height="212" pivot_x="0.6449290481773583" pivot_y="0.846346693218879" />
+		<file id="1" name="beaver_arm/beaver_arm-1.png" width="148" height="212" pivot_x="0.6449290481773583" pivot_y="0.846346693218879" />
+		<file id="2" name="beaver_arm/beaver_arm-2.png" width="132" height="164" pivot_x="0.43768560525142786" pivot_y="0.8722591400146484" />
+		<file id="3" name="beaver_arm/beaver_arm-3.png" width="164" height="168" pivot_x="0.4573140231574454" pivot_y="0.7784256026858375" />
+		<file id="4" name="beaver_arm/beaver_arm-4.png" width="216" height="172" pivot_x="0.6574050938641584" pivot_y="0.8361947702807049" />
+		<file id="5" name="beaver_arm/beaver_arm-5.png" width="128" height="176" pivot_x="0.545113280415535" pivot_y="0.8345198848030784" />
+		<file id="6" name="beaver_arm/beaver_arm-6.png" width="100" height="160" pivot_x="0.6872450065612793" pivot_y="0.7798468828201294" />
+		<file id="7" name="beaver_arm/beaver_arm-7.png" width="128" height="180" pivot_x="0.545308593660593" pivot_y="0.8377805497911242" />
+		<file id="8" name="beaver_arm/beaver_arm-8.png" width="100" height="128" pivot_x="0.627495002746582" pivot_y="0.9449257850646973" />
+		<file id="9" name="beaver_arm/beaver_arm-9.png" width="128" height="180" pivot_x="0.545308593660593" pivot_y="0.8377805497911242" />
+		<file id="10" name="beaver_arm/beaver_arm-10.png" width="128" height="152" pivot_x="0.42167577892541885" pivot_y="0.9473717338160464" />
+	</folder>
+	<folder id="2" name="beaver_leg" dst_hash="641491508">
+		<file id="0" name="beaver_leg/beaver_leg-0.png" width="72" height="84" pivot_x="0.6180486149258084" pivot_y="0.7205416588556199" />
+		<file id="1" name="beaver_leg/beaver_leg-1.png" width="68" height="80" pivot_x="0.5882279382032507" pivot_y="0.7081312417984009" />
+		<file id="2" name="beaver_leg/beaver_leg-2.png" width="44" height="72" pivot_x="0.5653295462781732" pivot_y="0.6638958321677314" />
+		<file id="3" name="beaver_leg/beaver_leg-3.png" width="72" height="44" pivot_x="0.5416597227255503" pivot_y="0.7801249894228849" />
+		<file id="4" name="beaver_leg/beaver_leg-4.png" width="68" height="36" pivot_x="0.5882279382032507" pivot_y="0.9006944497426351" />
+		<file id="5" name="beaver_leg/beaver_leg-5.png" width="64" height="88" pivot_x="0.6113203093409538" pivot_y="0.7321079644289883" />
+		<file id="6" name="beaver_leg/beaver_leg-6.png" width="60" height="96" pivot_x="0.682075007756551" pivot_y="0.6898489594459534" />
+		<file id="7" name="beaver_leg/beaver_leg-7.png" width="72" height="84" pivot_x="0.6180486149258084" pivot_y="0.7256011962890625" />
+	</folder>
+	<folder id="3" name="torso" dst_hash="740660083">
+		<file id="0" name="torso/torso-0.png" width="300" height="396" pivot_x="0.4802483336130778" pivot_y="0.2604179382324219" />
+		<file id="1" name="torso/torso-1.png" width="264" height="392" pivot_x="0.5056799243796956" pivot_y="0.2679859667408223" />
+		<file id="2" name="torso/torso-2.png" width="300" height="396" pivot_x="0.5104150001207988" pivot_y="0.2604179382324219" />
+		<file id="3" name="torso/torso-3.png" width="264" height="392" pivot_x="0.5056799243796956" pivot_y="0.2679859667408223" />
+		<file id="4" name="torso/torso-4.png" width="228" height="392" pivot_x="0.5476951766432377" pivot_y="0.2789553622810208" />
+		<file id="5" name="torso/torso-5.png" width="304" height="396" pivot_x="0.48239967070127787" pivot_y="0.2604179382324219" />
+		<file id="6" name="torso/torso-6.png" width="276" height="392" pivot_x="0.5178423912628837" pivot_y="0.2679859667408223" />
+		<file id="7" name="torso/torso-7.png" width="264" height="392" pivot_x="0.5056799243796956" pivot_y="0.2679859667408223" />
+		<file id="8" name="torso/torso-8.png" width="300" height="392" pivot_x="0.4802483336130778" pivot_y="0.25669771311234457" />
+	</folder>
+	<folder id="4" name="beaver_tail" dst_hash="1028682666">
+		<file id="0" name="beaver_tail/beaver_tail-0.png" width="196" height="336" pivot_x="0.482140306307345" pivot_y="0.09940624237060547" />
+		<file id="1" name="beaver_tail/beaver_tail-1.png" width="164" height="348" pivot_x="0.8553323280520555" pivot_y="0.10811926304608921" />
+		<file id="2" name="beaver_tail/beaver_tail-2.png" width="156" height="348" pivot_x="0.8535224474393405" pivot_y="0.11652444422930142" />
+		<file id="3" name="beaver_tail/beaver_tail-3.png" width="192" height="348" pivot_x="0.8878880341847738" pivot_y="0.10761638071345192" />
+	</folder>
+	<folder id="5" name="were_fur" dst_hash="1860518821">
+		<file id="0" name="were_fur/were_fur-0.png" width="84" height="144" pivot_x="0.5946369057609922" pivot_y="0.6810798645019531" />
+		<file id="1" name="were_fur/were_fur-1.png" width="64" height="116" pivot_x="0.5496015623211861" pivot_y="0.6015129335995378" />
+		<file id="2" name="were_fur/were_fur-2.png" width="40" height="92" pivot_x="0.3531124949455261" pivot_y="0.5304402164790941" />
+		<file id="3" name="were_fur/were_fur-3.png" width="64" height="92" pivot_x="0.59022656083107" pivot_y="0.5657663034356158" />
+		<file id="4" name="were_fur/were_fur-4.png" width="44" height="60" pivot_x="0.39885227246717975" pivot_y="0.5195916672547658" />
+		<file id="5" name="were_fur/were_fur-5.png" width="116" height="68" pivot_x="0.41896120433149664" pivot_y="0.5739044091280769" />
+		<file id="6" name="were_fur/were_fur-6.png" width="116" height="84" pivot_x="0.43038362470166436" pivot_y="0.6276845250810896" />
+		<file id="7" name="were_fur/were_fur-7.png" width="160" height="108" pivot_x="0.5240593746304512" pivot_y="0.6657453642951118" />
+		<file id="8" name="were_fur/were_fur-8.png" width="176" height="108" pivot_x="0.5374971601096067" pivot_y="0.669217586517334" />
+		<file id="9" name="were_fur/were_fur-9.png" width="128" height="76" pivot_x="0.4302695319056511" pivot_y="0.270730269582648" />
+		<file id="10" name="were_fur/were_fur-10.png" width="136" height="88" pivot_x="0.4566139719065498" pivot_y="0.32415341247211804" />
+		<file id="11" name="were_fur/were_fur-11.png" width="156" height="92" pivot_x="0.4814070509030269" pivot_y="0.308157609856647" />
+		<file id="12" name="were_fur/were_fur-12.png" width="28" height="52" pivot_x="0.6169464247567313" pivot_y="0.6153942346572876" />
+		<file id="13" name="were_fur/were_fur-13.png" width="28" height="60" pivot_x="0.6133749995912824" pivot_y="0.6358416716257731" />
+	</folder>
+	<entity id="0" name="werebeaver_build" />
+</spriter_data>

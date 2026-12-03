@@ -1,0 +1,36 @@
+{
+  "character_id": "waxwell",
+  "build": "ghost_waxwell_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/ghost_waxwell_build.zip",
+    "zip_sha256": "2e052d93757641495669197158d7c931cf9d17bd1badda43b920b76899c800dd",
+    "zip_bytes": 273498,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 15987,
+      "skin_prefab": "waxwell_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_waxwell_build.zip",
+  "normalized_sha256": "45b5375b2f1d66f5b9d0315799c3a0ac1a6917268d624c0b867ea56955efb1a0",
+  "material_count": 1,
+  "symbol_count": 6,
+  "source_frames": 88,
+  "expanded_frames": 107,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 107,
+  "warnings": [],
+  "scml": "ghost_waxwell_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

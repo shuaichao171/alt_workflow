@@ -1,0 +1,36 @@
+{
+  "character_id": "winona",
+  "build": "winona",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/winona.zip",
+    "zip_sha256": "9e5028ec86fc9fbaffb3c71b0fb79f2a39e9d211a76c82b66e942b4b613c35b4",
+    "zip_bytes": 371384,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 18659,
+      "skin_prefab": "winona_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/winona.zip",
+  "normalized_sha256": "03e2192069b3ab1dcac0296977f19c9f3652c31d52609837da0568fb04d6348c",
+  "material_count": 1,
+  "symbol_count": 13,
+  "source_frames": 124,
+  "expanded_frames": 124,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 124,
+  "warnings": [],
+  "scml": "winona.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

@@ -1,0 +1,39 @@
+{
+  "character_id": "wonkey",
+  "build": "wonkey",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/wonkey.zip",
+    "zip_sha256": "dc65da394b89d48257c6aca66a5251c8f2481495a9719671448e16891f24f442",
+    "zip_bytes": 9938,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/wonkey.dyn",
+    "texture_sha256": "0f096f646c22a46122b070a090b0711c08d31a8e0d6b8e61836bfde65eae6718",
+    "texture_bytes": 395672
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 19490,
+      "skin_prefab": "wonkey_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/wonkey.zip",
+  "normalized_sha256": "654759ede6d5fa1c428c6cc4b0f701a5a39750f507e397df0bc7d6311d65e7ea",
+  "material_count": 1,
+  "symbol_count": 14,
+  "source_frames": 141,
+  "expanded_frames": 148,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 148,
+  "warnings": [],
+  "scml": "wonkey.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

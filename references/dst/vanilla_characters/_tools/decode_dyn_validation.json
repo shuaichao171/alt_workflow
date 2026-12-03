@@ -1,0 +1,90 @@
+{
+  "source_revision": "1c61bbbd09810aeb35b72a265bc52208fdbbe081",
+  "results": [
+    {
+      "build": "wanda_young",
+      "source": "anim/dynamic/wanda_young.dyn",
+      "bytes": 469090,
+      "mode": "permutation_xor",
+      "source_sha256": "b8454f5b2fe57db1f1d3255c54106d4c363a9729b4027c76069e505684793f25",
+      "decoded_sha256": "2eead90de58789e0acf55b0fff5a62907d02a3e29dde86358d85d675f9673f6d",
+      "crc_ok": true,
+      "members": [
+        {
+          "name": "atlas-0.tex",
+          "size_bytes": 2796368,
+          "crc32": "1c9709ba",
+          "magic_hex": "4b544558"
+        }
+      ]
+    },
+    {
+      "build": "wurt",
+      "source": "anim/dynamic/wurt.dyn",
+      "bytes": 473083,
+      "mode": "permutation_xor",
+      "source_sha256": "395f5b183529d9f1638a1aa87281c1cfb866f96cdcafdc09064a1d2106c8511e",
+      "decoded_sha256": "999dd09ced4e6e2372902501a8b8860501c210578036a435d343619e596c5754",
+      "crc_ok": true,
+      "members": [
+        {
+          "name": "atlas-0.tex",
+          "size_bytes": 2796368,
+          "crc32": "5b7a1fa5",
+          "magic_hex": "4b544558"
+        }
+      ]
+    },
+    {
+      "build": "wortox",
+      "source": "anim/dynamic/wortox.dyn",
+      "bytes": 452800,
+      "mode": "permutation_xor",
+      "source_sha256": "ba01b73fabeffbbbe07db496872dd99fb12145c790ef7ecce6a2fa64a4ec5712",
+      "decoded_sha256": "f1d323762f0fffd0bfdd06513e8bf9e773213248bafacf8d0f163b451d007daf",
+      "crc_ok": true,
+      "members": [
+        {
+          "name": "atlas-0.tex",
+          "size_bytes": 2796368,
+          "crc32": "7ab78851",
+          "magic_hex": "4b544558"
+        }
+      ]
+    },
+    {
+      "build": "wilson",
+      "source": "anim/dynamic/wilson.dyn",
+      "bytes": 399040,
+      "mode": "zip_passthrough",
+      "source_sha256": "3d53dbbbcb023ab5c79a8ecc511ad8ba491442516e143adb072077ce046bfbc0",
+      "decoded_sha256": "3d53dbbbcb023ab5c79a8ecc511ad8ba491442516e143adb072077ce046bfbc0",
+      "crc_ok": true,
+      "members": [
+        {
+          "name": "atlas-0.tex",
+          "size_bytes": 2796368,
+          "crc32": "488f4c87",
+          "magic_hex": "4b544558"
+        }
+      ]
+    },
+    {
+      "build": "wonkey",
+      "source": "anim/dynamic/wonkey.dyn",
+      "bytes": 395672,
+      "mode": "zip_passthrough",
+      "source_sha256": "0f096f646c22a46122b070a090b0711c08d31a8e0d6b8e61836bfde65eae6718",
+      "decoded_sha256": "0f096f646c22a46122b070a090b0711c08d31a8e0d6b8e61836bfde65eae6718",
+      "crc_ok": true,
+      "members": [
+        {
+          "name": "atlas-0.tex",
+          "size_bytes": 2796368,
+          "crc32": "a770ba98",
+          "magic_hex": "4b544558"
+        }
+      ]
+    }
+  ]
+}

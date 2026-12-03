@@ -1,0 +1,2034 @@
+{
+  "schema_version": 1,
+  "scope": "builds/ only; sibling user references are not inspected or modified",
+  "builds": [
+    {
+      "build_name": "beard",
+      "directory": "builds/beard",
+      "scml": {
+        "file": "beard.scml",
+        "sha256": "02b3461306da8c09899a65cd54aa6c8189cb6cae728316f634c22138581581da",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 3,
+        "png_count": 27,
+        "unique_png_paths": 27,
+        "decoded_png_count": 27,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 14,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/beard/_reference_audit.json",
+      "contact_sheet": "builds/beard/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "beard",
+        "file": "beard_long/beard_long-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "beard_silk",
+      "directory": "builds/beard_silk",
+      "scml": {
+        "file": "beard_silk.scml",
+        "sha256": "1ee0694fa071a247017c868deffc69cecc8c37c0a19932f73243f2bfd9e12137",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 3,
+        "png_count": 27,
+        "unique_png_paths": 27,
+        "decoded_png_count": 27,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 0,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/beard_silk/_reference_audit.json",
+      "contact_sheet": "builds/beard_silk/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "beard_silk",
+        "file": "beardsilk_medium/beardsilk_medium-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_walter",
+      "directory": "builds/ghost_walter",
+      "scml": {
+        "file": "ghost_walter.scml",
+        "sha256": "f960b421c07c8000c977327719d7d91b9361bbef6ea5ce5a21a93dc2a52b42c0",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_walter/_reference_audit.json",
+      "contact_sheet": "builds/ghost_walter/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_walter",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wanda_build",
+      "directory": "builds/ghost_wanda_build",
+      "scml": {
+        "file": "ghost_wanda_build.scml",
+        "sha256": "f3fcad293f3c7b7e856966f76020983f6b8953657a0ec57faaf99504e017d1b3",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wanda_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wanda_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wanda_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_warly_build",
+      "directory": "builds/ghost_warly_build",
+      "scml": {
+        "file": "ghost_warly_build.scml",
+        "sha256": "2c3cc30a72d27394ea34da82844643b931cc3a82b4a1a3b0ee5dba398222fba9",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_warly_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_warly_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_warly_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wathgrithr_build",
+      "directory": "builds/ghost_wathgrithr_build",
+      "scml": {
+        "file": "ghost_wathgrithr_build.scml",
+        "sha256": "1d358fe5c9e237008509c24f84593f8b0c820d004825197597e63f0d256d6722",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wathgrithr_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wathgrithr_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wathgrithr_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_waxwell_build",
+      "directory": "builds/ghost_waxwell_build",
+      "scml": {
+        "file": "ghost_waxwell_build.scml",
+        "sha256": "ece5e84deb4187adabea108a367386566a4fa80e93f8701610d505838c6b08f4",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 6,
+        "png_count": 107,
+        "unique_png_paths": 107,
+        "decoded_png_count": 107,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 95,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_waxwell_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_waxwell_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_waxwell_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_webber_build",
+      "directory": "builds/ghost_webber_build",
+      "scml": {
+        "file": "ghost_webber_build.scml",
+        "sha256": "f52d112be0c4bad107b65a3289c2f64603d8d5804eaac565e0e40b257396a046",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 4,
+        "png_count": 60,
+        "unique_png_paths": 60,
+        "decoded_png_count": 60,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_webber_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_webber_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_webber_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wendy_build",
+      "directory": "builds/ghost_wendy_build",
+      "scml": {
+        "file": "ghost_wendy_build.scml",
+        "sha256": "48c332f53acd95c3b39c817d01c13a5836118def630acdbaf1c7d9fd85208cd1",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wendy_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wendy_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wendy_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_werebeaver_build",
+      "directory": "builds/ghost_werebeaver_build",
+      "scml": {
+        "file": "ghost_werebeaver_build.scml",
+        "sha256": "aca48994e89be35584289d5dadfd5052a89fc003c75ecd6d439ac24bb2f5f15d",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_werebeaver_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_werebeaver_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_werebeaver_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_weregoose_build",
+      "directory": "builds/ghost_weregoose_build",
+      "scml": {
+        "file": "ghost_weregoose_build.scml",
+        "sha256": "d17ca82ecd5420eadd344a4427fd18afb2cc992524491b1c8d904f816c82acf2",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_weregoose_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_weregoose_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_weregoose_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_weremoose_build",
+      "directory": "builds/ghost_weremoose_build",
+      "scml": {
+        "file": "ghost_weremoose_build.scml",
+        "sha256": "88b6764a943842ec4628854ff33659eb3a2bffd50866a2ef58282df55650d37e",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_weremoose_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_weremoose_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_weremoose_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wes_build",
+      "directory": "builds/ghost_wes_build",
+      "scml": {
+        "file": "ghost_wes_build.scml",
+        "sha256": "88739407341f5f1c7dd461a932cb609e8d47d7e382e918472eebeb22c8e30bef",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 4,
+        "png_count": 60,
+        "unique_png_paths": 60,
+        "decoded_png_count": 60,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wes_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wes_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wes_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wickerbottom_build",
+      "directory": "builds/ghost_wickerbottom_build",
+      "scml": {
+        "file": "ghost_wickerbottom_build.scml",
+        "sha256": "22ae1c230b7c215d4871f7c4f1e29dabc393cfc4e1d89993011145e68acc51bc",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 4,
+        "png_count": 60,
+        "unique_png_paths": 60,
+        "decoded_png_count": 60,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wickerbottom_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wickerbottom_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wickerbottom_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_willow_build",
+      "directory": "builds/ghost_willow_build",
+      "scml": {
+        "file": "ghost_willow_build.scml",
+        "sha256": "19a79aaf9c3bd97746e5ada255685c585fb797775671c45de2a3cc2c837f6709",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 62,
+        "unique_png_paths": 62,
+        "decoded_png_count": 62,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_willow_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_willow_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_willow_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wilson_build",
+      "directory": "builds/ghost_wilson_build",
+      "scml": {
+        "file": "ghost_wilson_build.scml",
+        "sha256": "122beeef4a6565ab2ac816369580b88fb15fcb12e9c8a0ad911c216e6a5d53ff",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wilson_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wilson_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wilson_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_winona_build",
+      "directory": "builds/ghost_winona_build",
+      "scml": {
+        "file": "ghost_winona_build.scml",
+        "sha256": "c56a12c487fafdf3d326ffe14742d6d86d51342a4d301ec62ee7082ae4421b03",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_winona_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_winona_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_winona_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wolfgang_build",
+      "directory": "builds/ghost_wolfgang_build",
+      "scml": {
+        "file": "ghost_wolfgang_build.scml",
+        "sha256": "2f5fcf7fff26ada0e84bdf1d8fab263ad575a26c2f0677aeb9bf1bf264fdee01",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 4,
+        "png_count": 60,
+        "unique_png_paths": 60,
+        "decoded_png_count": 60,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wolfgang_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wolfgang_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wolfgang_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wonkey_build",
+      "directory": "builds/ghost_wonkey_build",
+      "scml": {
+        "file": "ghost_wonkey_build.scml",
+        "sha256": "293d0566887619fffead479729059461ba0c34e9ca3dc76084791fbfcbf973b9",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 6,
+        "png_count": 63,
+        "unique_png_paths": 63,
+        "decoded_png_count": 63,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wonkey_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wonkey_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wonkey_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_woodie_build",
+      "directory": "builds/ghost_woodie_build",
+      "scml": {
+        "file": "ghost_woodie_build.scml",
+        "sha256": "0e4bc8285c245f06841e80eb665e7e9bef19d3192e72a89ec495bbc56c2c260c",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_woodie_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_woodie_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_woodie_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wormwood_build",
+      "directory": "builds/ghost_wormwood_build",
+      "scml": {
+        "file": "ghost_wormwood_build.scml",
+        "sha256": "b2422bb6083258904901e47652e48644b00aa41271c37a71adc36726c74d42c7",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 5,
+        "png_count": 61,
+        "unique_png_paths": 61,
+        "decoded_png_count": 61,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wormwood_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wormwood_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wormwood_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wortox_build",
+      "directory": "builds/ghost_wortox_build",
+      "scml": {
+        "file": "ghost_wortox_build.scml",
+        "sha256": "b4f98a97fee54befb3d7194d350ac15b901f7ed84ef921be42c48aaeb7090a90",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 6,
+        "png_count": 63,
+        "unique_png_paths": 63,
+        "decoded_png_count": 63,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wortox_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wortox_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wortox_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wurt",
+      "directory": "builds/ghost_wurt",
+      "scml": {
+        "file": "ghost_wurt.scml",
+        "sha256": "e8f7f40a5ea4b3500e46a07dfb72eb72c37e79d37145fd86664a7b4638919ee8",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 6,
+        "png_count": 63,
+        "unique_png_paths": 63,
+        "decoded_png_count": 63,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wurt/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wurt/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wurt",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "ghost_wx78_build",
+      "directory": "builds/ghost_wx78_build",
+      "scml": {
+        "file": "ghost_wx78_build.scml",
+        "sha256": "71c55cb151b6004f118c7d6cced114099f0dd05c41740225d06fee4764093d25",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 4,
+        "png_count": 60,
+        "unique_png_paths": 60,
+        "decoded_png_count": 60,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 48,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/ghost_wx78_build/_reference_audit.json",
+      "contact_sheet": "builds/ghost_wx78_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "ghost_wx78_build",
+        "file": "ghost_FX/ghost_FX-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "walter",
+      "directory": "builds/walter",
+      "scml": {
+        "file": "walter.scml",
+        "sha256": "6ac77565735a6420f0d753624daa70b27fee7429d6a34bcba71e9e7cf5c266ff",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 14,
+        "png_count": 135,
+        "unique_png_paths": 135,
+        "decoded_png_count": 135,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 14,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/walter/_reference_audit.json",
+      "contact_sheet": "builds/walter/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "walter",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wanda",
+      "directory": "builds/wanda",
+      "scml": {
+        "file": "wanda.scml",
+        "sha256": "97023fd0449322666300a75b155e5f46d117e9f7b997a78cdf44899e2b6577ac",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 16,
+        "png_count": 150,
+        "unique_png_paths": 150,
+        "decoded_png_count": 150,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 6,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wanda/_reference_audit.json",
+      "contact_sheet": "builds/wanda/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wanda",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wanda_old",
+      "directory": "builds/wanda_old",
+      "scml": {
+        "file": "wanda_old.scml",
+        "sha256": "3a57853dd32fd4daad339e4019472e655ba44f36b0d43cfeda04482463ac630c",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 18,
+        "png_count": 176,
+        "unique_png_paths": 176,
+        "decoded_png_count": 176,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 7,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wanda_old/_reference_audit.json",
+      "contact_sheet": "builds/wanda_old/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wanda_old",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wanda_young",
+      "directory": "builds/wanda_young",
+      "scml": {
+        "file": "wanda_young.scml",
+        "sha256": "e25af94548373ed3e5fb10a5e91e7450758e1795eeecd8cf6c83525159688d61",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 15,
+        "png_count": 149,
+        "unique_png_paths": 149,
+        "decoded_png_count": 149,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 6,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wanda_young/_reference_audit.json",
+      "contact_sheet": "builds/wanda_young/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wanda_young",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "warly",
+      "directory": "builds/warly",
+      "scml": {
+        "file": "warly.scml",
+        "sha256": "47b68b6190950e89af52aeae9f77f61ce64b8592b5f6f0c882b2357990bc9347",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 16,
+        "png_count": 157,
+        "unique_png_paths": 157,
+        "decoded_png_count": 157,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 15,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/warly/_reference_audit.json",
+      "contact_sheet": "builds/warly/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "warly",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wathgrithr",
+      "directory": "builds/wathgrithr",
+      "scml": {
+        "file": "wathgrithr.scml",
+        "sha256": "08b225095011d2d0ec62f0ee4da15394bc7937eb6413f94eaacebb880ce179ee",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 14,
+        "png_count": 127,
+        "unique_png_paths": 127,
+        "decoded_png_count": 127,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 11,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wathgrithr/_reference_audit.json",
+      "contact_sheet": "builds/wathgrithr/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wathgrithr",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "waxwell",
+      "directory": "builds/waxwell",
+      "scml": {
+        "file": "waxwell.scml",
+        "sha256": "3fbdf55d5c649c7eb2c94d112f34a1b4059524068874cf21b7cdbbd3d9d2c176",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 13,
+        "png_count": 122,
+        "unique_png_paths": 122,
+        "decoded_png_count": 122,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 3,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/waxwell/_reference_audit.json",
+      "contact_sheet": "builds/waxwell/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "waxwell",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "webber",
+      "directory": "builds/webber",
+      "scml": {
+        "file": "webber.scml",
+        "sha256": "0fc2c3b52a3bc725c644c26f27edd1ec515cf2fbcfca981007f887046edd2be3",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 15,
+        "png_count": 142,
+        "unique_png_paths": 142,
+        "decoded_png_count": 142,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 17,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/webber/_reference_audit.json",
+      "contact_sheet": "builds/webber/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "webber",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wendy",
+      "directory": "builds/wendy",
+      "scml": {
+        "file": "wendy.scml",
+        "sha256": "5f1e4ce2c22e96650a948b57329c7dd27ddc86f57de80413d726dcfa2f32d2a9",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 18,
+        "png_count": 159,
+        "unique_png_paths": 159,
+        "decoded_png_count": 159,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 14,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wendy/_reference_audit.json",
+      "contact_sheet": "builds/wendy/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wendy",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "werebeaver_build",
+      "directory": "builds/werebeaver_build",
+      "scml": {
+        "file": "werebeaver_build.scml",
+        "sha256": "127f7fd37b630b1ee31e03d6aa673064ce6775be287e239e9c01524dbf713fd0",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 6,
+        "png_count": 58,
+        "unique_png_paths": 58,
+        "decoded_png_count": 58,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 0,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/werebeaver_build/_reference_audit.json",
+      "contact_sheet": "builds/werebeaver_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "werebeaver_build",
+        "file": "beaver_head/beaver_head-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "weregoose_build",
+      "directory": "builds/weregoose_build",
+      "scml": {
+        "file": "weregoose_build.scml",
+        "sha256": "193a2fe2f7ddd443c94f9150fcce2a746d2b83d1e6d28576ff0edddb59bdd580",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 12,
+        "png_count": 108,
+        "unique_png_paths": 108,
+        "decoded_png_count": 108,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 0,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/weregoose_build/_reference_audit.json",
+      "contact_sheet": "builds/weregoose_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "weregoose_build",
+        "file": "beak/beak-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "weremoose_build",
+      "directory": "builds/weremoose_build",
+      "scml": {
+        "file": "weremoose_build.scml",
+        "sha256": "919df8e4d17b7eee3c3eae32afcf7f26fa77abc88e138ae88b01b6eba249c90d",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 17,
+        "png_count": 170,
+        "unique_png_paths": 170,
+        "decoded_png_count": 170,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 59,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/weremoose_build/_reference_audit.json",
+      "contact_sheet": "builds/weremoose_build/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "weremoose_build",
+        "file": "weremoose_arm_lower/weremoose_arm_lower-0.png",
+        "selection": "first_nonempty_part"
+      }
+    },
+    {
+      "build_name": "wes",
+      "directory": "builds/wes",
+      "scml": {
+        "file": "wes.scml",
+        "sha256": "779b8b7d64ae29d74c9b70174032158173b5b019ab646ef20b2edb1b8eda5fb3",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 15,
+        "png_count": 144,
+        "unique_png_paths": 144,
+        "decoded_png_count": 144,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 19,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wes/_reference_audit.json",
+      "contact_sheet": "builds/wes/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wes",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wickerbottom",
+      "directory": "builds/wickerbottom",
+      "scml": {
+        "file": "wickerbottom.scml",
+        "sha256": "1f5c38ce1c83aad9b9a260b216d8f4789ae7aa59bdce539301993d4854fad92d",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 18,
+        "png_count": 162,
+        "unique_png_paths": 162,
+        "decoded_png_count": 162,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 20,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wickerbottom/_reference_audit.json",
+      "contact_sheet": "builds/wickerbottom/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wickerbottom",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "willow",
+      "directory": "builds/willow",
+      "scml": {
+        "file": "willow.scml",
+        "sha256": "d127802e0424facb897a7dafb5c71bc354a1e1a09622a48a63af04bbc82f22ee",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 15,
+        "png_count": 134,
+        "unique_png_paths": 134,
+        "decoded_png_count": 134,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 1,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/willow/_reference_audit.json",
+      "contact_sheet": "builds/willow/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "willow",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wilson",
+      "directory": "builds/wilson",
+      "scml": {
+        "file": "wilson.scml",
+        "sha256": "ac363f3c03888a5fc544bcf9fb7d9dfc99da024015b4edb64e993cdb350331ef",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 15,
+        "png_count": 132,
+        "unique_png_paths": 132,
+        "decoded_png_count": 132,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 6,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wilson/_reference_audit.json",
+      "contact_sheet": "builds/wilson/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wilson",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "winona",
+      "directory": "builds/winona",
+      "scml": {
+        "file": "winona.scml",
+        "sha256": "11c1b83a3b2913fd5ed1d56998f61c8915adf1190c6e2a4af9039af9e25bae4b",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 13,
+        "png_count": 124,
+        "unique_png_paths": 124,
+        "decoded_png_count": 124,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 8,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/winona/_reference_audit.json",
+      "contact_sheet": "builds/winona/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "winona",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wolfgang",
+      "directory": "builds/wolfgang",
+      "scml": {
+        "file": "wolfgang.scml",
+        "sha256": "31f3c8f8e45791da9ea58a4a0bfec516dbc4e9a86fb3e0430453e58893c17aa3",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 13,
+        "png_count": 124,
+        "unique_png_paths": 124,
+        "decoded_png_count": 124,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 2,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wolfgang/_reference_audit.json",
+      "contact_sheet": "builds/wolfgang/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wolfgang",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wolfgang_mighty",
+      "directory": "builds/wolfgang_mighty",
+      "scml": {
+        "file": "wolfgang_mighty.scml",
+        "sha256": "4a6b6b90d2ab55c35e34db00535c8660c3b54067e2c3e8c90ea7a84ef52ac4f4",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 12,
+        "png_count": 123,
+        "unique_png_paths": 123,
+        "decoded_png_count": 123,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 3,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wolfgang_mighty/_reference_audit.json",
+      "contact_sheet": "builds/wolfgang_mighty/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wolfgang_mighty",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wolfgang_skinny",
+      "directory": "builds/wolfgang_skinny",
+      "scml": {
+        "file": "wolfgang_skinny.scml",
+        "sha256": "8b4bc80aacaed47e7deaca346adfc9a90b9495fd20b5e61ad27574567ddd479a",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 12,
+        "png_count": 123,
+        "unique_png_paths": 123,
+        "decoded_png_count": 123,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 2,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wolfgang_skinny/_reference_audit.json",
+      "contact_sheet": "builds/wolfgang_skinny/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wolfgang_skinny",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wonkey",
+      "directory": "builds/wonkey",
+      "scml": {
+        "file": "wonkey.scml",
+        "sha256": "cb4379f27f21566ef4b7493d8b0a53e00563543c8c1e47063b924ac838a5b938",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 14,
+        "png_count": 148,
+        "unique_png_paths": 148,
+        "decoded_png_count": 148,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 10,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wonkey/_reference_audit.json",
+      "contact_sheet": "builds/wonkey/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wonkey",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "woodie",
+      "directory": "builds/woodie",
+      "scml": {
+        "file": "woodie.scml",
+        "sha256": "b0cf7ce6b4e033e8377254233fedc2e5a53e60409410596e6492ecc0b2d970d1",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 13,
+        "png_count": 122,
+        "unique_png_paths": 122,
+        "decoded_png_count": 122,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 11,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/woodie/_reference_audit.json",
+      "contact_sheet": "builds/woodie/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "woodie",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wormwood",
+      "directory": "builds/wormwood",
+      "scml": {
+        "file": "wormwood.scml",
+        "sha256": "84214ff87603836fc6702a9d9ff62f33a6ec50a6395e51d183c58d39290cc934",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 19,
+        "png_count": 175,
+        "unique_png_paths": 175,
+        "decoded_png_count": 175,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 24,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wormwood/_reference_audit.json",
+      "contact_sheet": "builds/wormwood/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wormwood",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wormwood_stage_2",
+      "directory": "builds/wormwood_stage_2",
+      "scml": {
+        "file": "wormwood_stage_2.scml",
+        "sha256": "3339cb9a26f1ebe377a9fc85d545f912604960f89959bda1bb5a76ce4effa5a5",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 18,
+        "png_count": 175,
+        "unique_png_paths": 175,
+        "decoded_png_count": 175,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 16,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wormwood_stage_2/_reference_audit.json",
+      "contact_sheet": "builds/wormwood_stage_2/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wormwood_stage_2",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wormwood_stage_3",
+      "directory": "builds/wormwood_stage_3",
+      "scml": {
+        "file": "wormwood_stage_3.scml",
+        "sha256": "a630ddca0639c56ea4d9cfda18161fb4ad2278782d65a3533eba48f7612b4c36",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 17,
+        "png_count": 166,
+        "unique_png_paths": 166,
+        "decoded_png_count": 166,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 7,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wormwood_stage_3/_reference_audit.json",
+      "contact_sheet": "builds/wormwood_stage_3/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wormwood_stage_3",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wormwood_stage_4",
+      "directory": "builds/wormwood_stage_4",
+      "scml": {
+        "file": "wormwood_stage_4.scml",
+        "sha256": "9320adaade366b75005ebe0a94634a4ba0cee41e8c3c0b8b7ad47c62adbde656",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 17,
+        "png_count": 166,
+        "unique_png_paths": 166,
+        "decoded_png_count": 166,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 7,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wormwood_stage_4/_reference_audit.json",
+      "contact_sheet": "builds/wormwood_stage_4/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wormwood_stage_4",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wortox",
+      "directory": "builds/wortox",
+      "scml": {
+        "file": "wortox.scml",
+        "sha256": "008cfc2077c4d4d5136756c471072ca5b4f1dd1f048f7c92da1eadb878464c68",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 16,
+        "png_count": 166,
+        "unique_png_paths": 166,
+        "decoded_png_count": 166,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 21,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wortox/_reference_audit.json",
+      "contact_sheet": "builds/wortox/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wortox",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wurt",
+      "directory": "builds/wurt",
+      "scml": {
+        "file": "wurt.scml",
+        "sha256": "4586e46918ccb804e0080028be5c178d0957d7e1a9419d579247882e9b25714c",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 14,
+        "png_count": 146,
+        "unique_png_paths": 146,
+        "decoded_png_count": 146,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 21,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wurt/_reference_audit.json",
+      "contact_sheet": "builds/wurt/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wurt",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wurt_powerup",
+      "directory": "builds/wurt_powerup",
+      "scml": {
+        "file": "wurt_powerup.scml",
+        "sha256": "6095757b2754767b3393afc0b212c32e199e08f762fc6637473a08342d69b35b",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 13,
+        "png_count": 145,
+        "unique_png_paths": 145,
+        "decoded_png_count": 145,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 21,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wurt_powerup/_reference_audit.json",
+      "contact_sheet": "builds/wurt_powerup/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wurt_powerup",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    },
+    {
+      "build_name": "wx78",
+      "directory": "builds/wx78",
+      "scml": {
+        "file": "wx78.scml",
+        "sha256": "59346dd2467f778eadf3e247d10b2bc0721f8acde1852d5b4581fe9afa42bd5f",
+        "entity_count": 1,
+        "animation_count": 0,
+        "animations": [],
+        "mainline_key_count": 0,
+        "timeline_count": 0,
+        "bone_ref_count": 0,
+        "object_ref_count": 0,
+        "content": "build_only"
+      },
+      "counts": {
+        "symbol_count": 16,
+        "png_count": 148,
+        "unique_png_paths": 148,
+        "decoded_png_count": 148,
+        "blank_png_count": 0,
+        "effectively_blank_png_count": 0,
+        "outside_pivot_count": 3,
+        "error_count": 0,
+        "warning_count": 0
+      },
+      "passed": true,
+      "audit_file": "builds/wx78/_reference_audit.json",
+      "contact_sheet": "builds/wx78/_contact_sheet.png",
+      "overview_part": {
+        "build_name": "wx78",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0"
+      }
+    }
+  ],
+  "issues": [],
+  "default_overview": {
+    "status": "generated",
+    "file": "default_heads_overview.png",
+    "roster_sha256": "a4f0fd1638446bc8ee275000b91ea4dcbec7e4ea0a166dacfb8f20f4ad156f4f",
+    "expected_build_count": 19,
+    "items": [
+      {
+        "build_name": "wilson",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wilson"
+      },
+      {
+        "build_name": "willow",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "willow"
+      },
+      {
+        "build_name": "wolfgang",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wolfgang"
+      },
+      {
+        "build_name": "wendy",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wendy"
+      },
+      {
+        "build_name": "wx78",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wx78"
+      },
+      {
+        "build_name": "wickerbottom",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wickerbottom"
+      },
+      {
+        "build_name": "woodie",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "woodie"
+      },
+      {
+        "build_name": "wes",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wes"
+      },
+      {
+        "build_name": "waxwell",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "waxwell"
+      },
+      {
+        "build_name": "wathgrithr",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wathgrithr"
+      },
+      {
+        "build_name": "webber",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "webber"
+      },
+      {
+        "build_name": "winona",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "winona"
+      },
+      {
+        "build_name": "warly",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "warly"
+      },
+      {
+        "build_name": "wortox",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wortox"
+      },
+      {
+        "build_name": "wormwood",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wormwood"
+      },
+      {
+        "build_name": "wurt",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wurt"
+      },
+      {
+        "build_name": "walter",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "walter"
+      },
+      {
+        "build_name": "wanda",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wanda"
+      },
+      {
+        "build_name": "wonkey",
+        "file": "headbase/headbase-0.png",
+        "selection": "headbase-0",
+        "character_id": "wonkey"
+      }
+    ]
+  },
+  "counts": {
+    "symbol_count": 559,
+    "png_count": 5720,
+    "unique_png_paths": 5720,
+    "decoded_png_count": 5720,
+    "blank_png_count": 0,
+    "effectively_blank_png_count": 0,
+    "outside_pivot_count": 1471,
+    "error_count": 0,
+    "warning_count": 0,
+    "build_count": 54,
+    "failed_build_count": 0,
+    "library_issue_count": 0
+  },
+  "passed": true
+}

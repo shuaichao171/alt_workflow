@@ -1,0 +1,39 @@
+{
+  "character_id": "woodie",
+  "build": "weregoose_build",
+  "kind": "state",
+  "mode": "weregoose_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/weregoose_build.zip",
+    "zip_sha256": "635ef77e7174851d8417c1bf2ef4883c3cfdf12453ce95f0a788e543cb761b53",
+    "zip_bytes": 7447,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/weregoose_build.dyn",
+    "texture_sha256": "916d7ccbeddb4f9b90bf8585daee587289c548fdc09f586ac7b8622a0107f0ff",
+    "texture_bytes": 218421
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 19799,
+      "skin_prefab": "woodie_none",
+      "skin_mode": "weregoose_skin"
+    }
+  ],
+  "normalized_package": "_sources/weregoose_build.zip",
+  "normalized_sha256": "0cf3b3b2919be659a6d44985fad61a250a26fbf1b8970d83c818d4d10a6ea1bc",
+  "material_count": 1,
+  "symbol_count": 12,
+  "source_frames": 108,
+  "expanded_frames": 108,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 108,
+  "warnings": [],
+  "scml": "weregoose_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

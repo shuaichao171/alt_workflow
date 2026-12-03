@@ -1,0 +1,36 @@
+{
+  "character_id": "wathgrithr",
+  "build": "ghost_wathgrithr_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/ghost_wathgrithr_build.zip",
+    "zip_sha256": "d9e654f6c9e5ec75c3686e68553259bd742539e6bd76b83d4c6431a48751b793",
+    "zip_bytes": 250456,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 15594,
+      "skin_prefab": "wathgrithr_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_wathgrithr_build.zip",
+  "normalized_sha256": "d8cac817e0346785acb3add8d72f4fc3f77222df0594b1ce7375522d5aa147b0",
+  "material_count": 1,
+  "symbol_count": 5,
+  "source_frames": 61,
+  "expanded_frames": 61,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 61,
+  "warnings": [],
+  "scml": "ghost_wathgrithr_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

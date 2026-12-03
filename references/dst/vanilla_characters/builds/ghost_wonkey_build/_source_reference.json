@@ -1,0 +1,39 @@
+{
+  "character_id": "wonkey",
+  "build": "ghost_wonkey_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/ghost_wonkey_build.zip",
+    "zip_sha256": "e6a489215eb55b30a0d5550996512ad93d2ed76d415e81d2b8de19dedd56ad0e",
+    "zip_bytes": 26267,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/ghost_wonkey_build.dyn",
+    "texture_sha256": "671ae65b2a5a7b6ece912346914ed8be27b36e0e44f0ba40cb0a33b228059086",
+    "texture_bytes": 795982
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 19490,
+      "skin_prefab": "wonkey_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_wonkey_build.zip",
+  "normalized_sha256": "fc851bfe59eea9702a8c0ba2f1638a2bdac8aa3a0711e756823698654a9cbb78",
+  "material_count": 2,
+  "symbol_count": 6,
+  "source_frames": 63,
+  "expanded_frames": 63,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 63,
+  "warnings": [],
+  "scml": "ghost_wonkey_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

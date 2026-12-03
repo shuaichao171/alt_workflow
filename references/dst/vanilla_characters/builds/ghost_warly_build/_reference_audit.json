@@ -1,0 +1,2876 @@
+{
+  "schema_version": 1,
+  "build_name": "ghost_warly_build",
+  "build_directory": "builds/ghost_warly_build",
+  "scml": {
+    "file": "ghost_warly_build.scml",
+    "sha256": "2c3cc30a72d27394ea34da82844643b931cc3a82b4a1a3b0ee5dba398222fba9",
+    "entity_count": 1,
+    "animation_count": 0,
+    "animations": [],
+    "mainline_key_count": 0,
+    "timeline_count": 0,
+    "bone_ref_count": 0,
+    "object_ref_count": 0,
+    "content": "build_only"
+  },
+  "symbols": [
+    {
+      "id": "0",
+      "name": "ghost_FX",
+      "png_count": 39,
+      "blank_png_count": 0
+    },
+    {
+      "id": "1",
+      "name": "ghost_Hat",
+      "png_count": 1,
+      "blank_png_count": 0
+    },
+    {
+      "id": "2",
+      "name": "ghost_body",
+      "png_count": 1,
+      "blank_png_count": 0
+    },
+    {
+      "id": "3",
+      "name": "ghost_tail",
+      "png_count": 16,
+      "blank_png_count": 0
+    },
+    {
+      "id": "4",
+      "name": "ghost_eyes",
+      "png_count": 4,
+      "blank_png_count": 0
+    }
+  ],
+  "files": [
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "0",
+      "file": "ghost_FX/ghost_FX-0.png",
+      "declared_size": [
+        184,
+        136
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d39a9fdd710d4d9fd3f1d56223e4dd459f9e94e1e08300be0dd66792282cb675",
+      "issues": [],
+      "pivot": [
+        1.3125,
+        0.3268382409039665
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 3938,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        184,
+        136
+      ],
+      "bbox": [
+        6,
+        7,
+        178,
+        129
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        178,
+        129
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6906,
+      "effective_visible_pixels": 6889,
+      "partial_alpha_pixels": 838,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "1",
+      "file": "ghost_FX/ghost_FX-1.png",
+      "declared_size": [
+        216,
+        140
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2b396a1cfda19f1b311cd2b71cea95612687d944704a0ba44e54b791f571f5fe",
+      "issues": [],
+      "pivot": [
+        1.1944444444444444,
+        0.31232143129621237
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 4912,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        216,
+        140
+      ],
+      "bbox": [
+        6,
+        7,
+        210,
+        134
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        210,
+        134
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 12029,
+      "effective_visible_pixels": 12004,
+      "partial_alpha_pixels": 1152,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "2",
+      "file": "ghost_FX/ghost_FX-2.png",
+      "declared_size": [
+        284,
+        140
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0523b59cbd695bcccf7aa3fa6d712bf9d298bd72b4cc57a61fd05546a160e0a0",
+      "issues": [],
+      "pivot": [
+        1.0950704225352113,
+        0.28607142312186107
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6528,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        284,
+        140
+      ],
+      "bbox": [
+        6,
+        6,
+        278,
+        134
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        278,
+        134
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 14718,
+      "effective_visible_pixels": 14680,
+      "partial_alpha_pixels": 1650,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "3",
+      "file": "ghost_FX/ghost_FX-3.png",
+      "declared_size": [
+        280,
+        148
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1ce5756664470b1598a7a0aa961ce04aef57638bfab8579c2dc2de88c5f718bd",
+      "issues": [],
+      "pivot": [
+        1.2203571319580078,
+        0.18918918918918914
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5129,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        280,
+        148
+      ],
+      "bbox": [
+        6,
+        7,
+        274,
+        141
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        274,
+        141
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7985,
+      "effective_visible_pixels": 7974,
+      "partial_alpha_pixels": 1252,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "4",
+      "file": "ghost_FX/ghost_FX-4.png",
+      "declared_size": [
+        272,
+        176
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4a8a6c71836cfa918564b68a6d0cdb1e3b7f3ac474cfcaec07006b27db058783",
+      "issues": [],
+      "pivot": [
+        1.3979779411764706,
+        0.16349432685158471
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 4949,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        272,
+        176
+      ],
+      "bbox": [
+        7,
+        7,
+        264,
+        169
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        264,
+        169
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6086,
+      "effective_visible_pixels": 6075,
+      "partial_alpha_pixels": 1253,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "5",
+      "file": "ghost_FX/ghost_FX-5.png",
+      "declared_size": [
+        188,
+        184
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d1331ab8fb30e680b62f9747a2c63eae9b4645aa5b68c24320ca184a05745e74",
+      "issues": [],
+      "pivot": [
+        2.1356382978723403,
+        0.12567934782608692
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2744,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        188,
+        184
+      ],
+      "bbox": [
+        7,
+        7,
+        181,
+        177
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        181,
+        177
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2652,
+      "effective_visible_pixels": 2638,
+      "partial_alpha_pixels": 648,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "6",
+      "file": "ghost_FX/ghost_FX-6.png",
+      "declared_size": [
+        52,
+        28
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "afe4b7b519df5dd02b8018ce631329c3f131e0f0ee1a69bdb12251ea203d95a1",
+      "issues": [],
+      "pivot": [
+        7.983173076923077,
+        -3.7857142857142856
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 459,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        52,
+        28
+      ],
+      "bbox": [
+        7,
+        6,
+        45,
+        22
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        45,
+        22
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 390,
+      "effective_visible_pixels": 390,
+      "partial_alpha_pixels": 116,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "8",
+      "file": "ghost_FX/ghost_FX-8.png",
+      "declared_size": [
+        244,
+        424
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9489bd977bb063d41a86b35bf211c80997023c615cdb63f7afe08da21e0624fb",
+      "issues": [],
+      "pivot": [
+        0.4733606557377049,
+        -0.2218160089456811
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 14395,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        244,
+        424
+      ],
+      "bbox": [
+        7,
+        7,
+        237,
+        417
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        237,
+        417
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 67289,
+      "effective_visible_pixels": 67193,
+      "partial_alpha_pixels": 2703,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "9",
+      "file": "ghost_FX/ghost_FX-9.png",
+      "declared_size": [
+        236,
+        456
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a3b78a96d5cc5d72de2cd300a5c0aa1c590685b687c4557a4f928ced16fec478",
+      "issues": [],
+      "pivot": [
+        0.4724576271186441,
+        -0.1697916398968613
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 13051,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        236,
+        456
+      ],
+      "bbox": [
+        6,
+        7,
+        230,
+        450
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        230,
+        450
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 71378,
+      "effective_visible_pixels": 71373,
+      "partial_alpha_pixels": 2650,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "10",
+      "file": "ghost_FX/ghost_FX-10.png",
+      "declared_size": [
+        248,
+        496
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "dd47ead36b69fb45e01427923842c9d84ceeffd9edf46822454e621422dd5ad8",
+      "issues": [],
+      "pivot": [
+        0.46774193548387094,
+        -0.13543344313098538
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 17919,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        248,
+        496
+      ],
+      "bbox": [
+        6,
+        6,
+        242,
+        490
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        242,
+        490
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 74014,
+      "effective_visible_pixels": 73956,
+      "partial_alpha_pixels": 3120,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "11",
+      "file": "ghost_FX/ghost_FX-11.png",
+      "declared_size": [
+        268,
+        576
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "00da86dd97009bb0897eca0d89d821a9bc5f45985123f7dd5e9376f00b15d5f4",
+      "issues": [],
+      "pivot": [
+        0.4944029850746269,
+        0.014496538374159096
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 24394,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        268,
+        576
+      ],
+      "bbox": [
+        6,
+        5,
+        262,
+        571
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        5,
+        262,
+        571
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 72126,
+      "effective_visible_pixels": 71996,
+      "partial_alpha_pixels": 5271,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "12",
+      "file": "ghost_FX/ghost_FX-12.png",
+      "declared_size": [
+        272,
+        676
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "190a95cd3b709f893b20fe63ae853840a9d14f5d2db66cced35a2b93544b393d",
+      "issues": [],
+      "pivot": [
+        0.5147058823529411,
+        0.07230029585798814
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 24892,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        272,
+        676
+      ],
+      "bbox": [
+        6,
+        6,
+        266,
+        670
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        266,
+        670
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 59751,
+      "effective_visible_pixels": 59703,
+      "partial_alpha_pixels": 5279,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "13",
+      "file": "ghost_FX/ghost_FX-13.png",
+      "declared_size": [
+        248,
+        708
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1fe802a6f1750eb1514072551354c4c51b26baa4e660feee9e61cfedf6155d3d",
+      "issues": [],
+      "pivot": [
+        0.5060483870967742,
+        0.046645471605203936
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17811,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        248,
+        708
+      ],
+      "bbox": [
+        6,
+        6,
+        242,
+        702
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        242,
+        702
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 27792,
+      "effective_visible_pixels": 27718,
+      "partial_alpha_pixels": 4454,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "14",
+      "file": "ghost_FX/ghost_FX-14.png",
+      "declared_size": [
+        156,
+        532
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "f633d13a6bdaff168a49fc7930dc80fb7f8e6e3f2fe23247c3c2f474ec164bd4",
+      "issues": [],
+      "pivot": [
+        0.7291666666666666,
+        -0.2947368191597157
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 4619,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        156,
+        532
+      ],
+      "bbox": [
+        5,
+        7,
+        151,
+        525
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        151,
+        525
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5401,
+      "effective_visible_pixels": 5401,
+      "partial_alpha_pixels": 1329,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "15",
+      "file": "ghost_FX/ghost_FX-15.png",
+      "declared_size": [
+        32,
+        172
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6eded36d9a942e9f20dd4dfc3dd453125e4b511938dced8dca601402f9642274",
+      "issues": [],
+      "pivot": [
+        0.109375,
+        -0.3606104296307231
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 1415,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        32,
+        172
+      ],
+      "bbox": [
+        7,
+        7,
+        25,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        25,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1870,
+      "effective_visible_pixels": 1870,
+      "partial_alpha_pixels": 481,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "16",
+      "file": "ghost_FX/ghost_FX-16.png",
+      "declared_size": [
+        32,
+        84
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7658864fab9b5ae76c33ee252667449777006f9ac572f377283456e4dbb95cba",
+      "issues": [],
+      "pivot": [
+        0.19453126192092896,
+        -0.1642857052031017
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 910,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        32,
+        84
+      ],
+      "bbox": [
+        6,
+        6,
+        26,
+        78
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        26,
+        78
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 864,
+      "effective_visible_pixels": 864,
+      "partial_alpha_pixels": 270,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "17",
+      "file": "ghost_FX/ghost_FX-17.png",
+      "declared_size": [
+        204,
+        356
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "c06fdb6b452e5471dfe2ed6a4dccf860737bdb18379e2167e89e5aed93315249",
+      "issues": [],
+      "pivot": [
+        0.5055147058823529,
+        0.0926966292134831
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 9136,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        204,
+        356
+      ],
+      "bbox": [
+        7,
+        6,
+        197,
+        350
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        197,
+        350
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 17185,
+      "effective_visible_pixels": 17162,
+      "partial_alpha_pixels": 2118,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "18",
+      "file": "ghost_FX/ghost_FX-18.png",
+      "declared_size": [
+        220,
+        556
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "28ae5169ddf009b87a01a81340f790e09c599422a026f7b3fad117b8dff2c8ea",
+      "issues": [],
+      "pivot": [
+        0.44193181991577146,
+        0.08138489208633093
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17331,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        220,
+        556
+      ],
+      "bbox": [
+        8,
+        7,
+        214,
+        549
+      ],
+      "effective_bbox_alpha_gt_8": [
+        8,
+        7,
+        214,
+        549
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 50905,
+      "effective_visible_pixels": 50900,
+      "partial_alpha_pixels": 3820,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "20",
+      "file": "ghost_FX/ghost_FX-20.png",
+      "declared_size": [
+        424,
+        292
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ab433c5c0790d5e9bfd1df4a093aca91821b9e3cc9c9f20c0ba9dc5e54fba14b",
+      "issues": [],
+      "pivot": [
+        0.5212264150943396,
+        -0.3116438356164384
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 19958,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        424,
+        292
+      ],
+      "bbox": [
+        6,
+        6,
+        418,
+        286
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        418,
+        286
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 81480,
+      "effective_visible_pixels": 81458,
+      "partial_alpha_pixels": 1561,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "21",
+      "file": "ghost_FX/ghost_FX-21.png",
+      "declared_size": [
+        484,
+        284
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "06283bbcace433a9dea077b2b1e8c089e3926e9329fa7565fce676c027e2be11",
+      "issues": [],
+      "pivot": [
+        0.5088326448251393,
+        -0.39084507042253525
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 25676,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        484,
+        284
+      ],
+      "bbox": [
+        5,
+        5,
+        479,
+        279
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        5,
+        479,
+        279
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 82028,
+      "effective_visible_pixels": 81952,
+      "partial_alpha_pixels": 1635,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "22",
+      "file": "ghost_FX/ghost_FX-22.png",
+      "declared_size": [
+        452,
+        344
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0cc27b8ea99f125403b04322f5b5411220988e81347b98b3be49bf5000eae49d",
+      "issues": [],
+      "pivot": [
+        0.5257190265486725,
+        -0.37238373867301044
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 30854,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        452,
+        344
+      ],
+      "bbox": [
+        6,
+        7,
+        446,
+        337
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        446,
+        337
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 87781,
+      "effective_visible_pixels": 87740,
+      "partial_alpha_pixels": 1698,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "23",
+      "file": "ghost_FX/ghost_FX-23.png",
+      "declared_size": [
+        384,
+        356
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ea62379046703610b846baa5a56a8175b832c0375ff86d13ac046bcd1832b88f",
+      "issues": [],
+      "pivot": [
+        0.49309895808498067,
+        -0.39754211768675396
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 18253,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        384,
+        356
+      ],
+      "bbox": [
+        5,
+        7,
+        379,
+        349
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        379,
+        349
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 77887,
+      "effective_visible_pixels": 77864,
+      "partial_alpha_pixels": 1531,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "24",
+      "file": "ghost_FX/ghost_FX-24.png",
+      "declared_size": [
+        228,
+        408
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "202d149135638d9892147d5154a41408fdfeb7e0c6dbdc73935d573aa36104c5",
+      "issues": [],
+      "pivot": [
+        0.44846491228070173,
+        -0.278002421061198
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 16561,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        228,
+        408
+      ],
+      "bbox": [
+        4,
+        6,
+        222,
+        402
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        222,
+        402
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 56569,
+      "effective_visible_pixels": 56530,
+      "partial_alpha_pixels": 1627,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "25",
+      "file": "ghost_FX/ghost_FX-25.png",
+      "declared_size": [
+        376,
+        388
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d51aebef64297a705a2e2b85bcce2355ed9cb16f187afcb49e63bdbd14ad0805",
+      "issues": [],
+      "pivot": [
+        0.4630984042553192,
+        -0.40721649484536093
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 14910,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        376,
+        388
+      ],
+      "bbox": [
+        7,
+        7,
+        369,
+        381
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        369,
+        381
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 50904,
+      "effective_visible_pixels": 50836,
+      "partial_alpha_pixels": 2195,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "26",
+      "file": "ghost_FX/ghost_FX-26.png",
+      "declared_size": [
+        352,
+        376
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bd20cb3af8bef884624cc6b1146be0db032891e218dcf37088b9af4e407570b9",
+      "issues": [],
+      "pivot": [
+        0.46917613527991553,
+        -0.5023271276595744
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 13293,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        352,
+        376
+      ],
+      "bbox": [
+        5,
+        5,
+        347,
+        371
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        5,
+        347,
+        371
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 51937,
+      "effective_visible_pixels": 51908,
+      "partial_alpha_pixels": 1836,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "27",
+      "file": "ghost_FX/ghost_FX-27.png",
+      "declared_size": [
+        380,
+        408
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a60d1894425412ef375d519f5d7395d3051b6889bdc033ec926a3fa8cbe18cad",
+      "issues": [],
+      "pivot": [
+        0.478355262154027,
+        -0.4905637105305989
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 22118,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        380,
+        408
+      ],
+      "bbox": [
+        6,
+        7,
+        374,
+        402
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        374,
+        402
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 58043,
+      "effective_visible_pixels": 57983,
+      "partial_alpha_pixels": 3146,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "28",
+      "file": "ghost_FX/ghost_FX-28.png",
+      "declared_size": [
+        360,
+        452
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "c8792a8369405d40518062c179d8529696c1efedaadf9953a344f4d44662b87a",
+      "issues": [],
+      "pivot": [
+        0.435486110051473,
+        -0.3367809869546805
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 24624,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        360,
+        452
+      ],
+      "bbox": [
+        6,
+        7,
+        354,
+        445
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        354,
+        445
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 62747,
+      "effective_visible_pixels": 62707,
+      "partial_alpha_pixels": 3832,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "29",
+      "file": "ghost_FX/ghost_FX-29.png",
+      "declared_size": [
+        360,
+        716
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "114f1f721962a18f787ccf12ab83bdb724a4be279a759a03f56e91f3ffc4adc1",
+      "issues": [],
+      "pivot": [
+        0.43513888782925075,
+        0.0544692737430168
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 21940,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        360,
+        716
+      ],
+      "bbox": [
+        6,
+        7,
+        354,
+        709
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        354,
+        709
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 41004,
+      "effective_visible_pixels": 40906,
+      "partial_alpha_pixels": 4147,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "30",
+      "file": "ghost_FX/ghost_FX-30.png",
+      "declared_size": [
+        344,
+        812
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "5957bc789a00009ff7c72d392672bcc2e28192d5d98e7db22c172d48e6acc50f",
+      "issues": [],
+      "pivot": [
+        0.457340115724608,
+        0.04177954161695663
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 15932,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        344,
+        812
+      ],
+      "bbox": [
+        7,
+        7,
+        337,
+        805
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        337,
+        805
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 22655,
+      "effective_visible_pixels": 22626,
+      "partial_alpha_pixels": 3400,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "31",
+      "file": "ghost_FX/ghost_FX-31.png",
+      "declared_size": [
+        48,
+        212
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "f6a4981786a9ea18bd0d3ffc3b8919e5f805574b97fa6da574520278f0026b91",
+      "issues": [],
+      "pivot": [
+        0.09895833333333333,
+        -0.7457547457713001
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2784,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        48,
+        212
+      ],
+      "bbox": [
+        6,
+        5,
+        42,
+        207
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        5,
+        42,
+        207
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4306,
+      "effective_visible_pixels": 4303,
+      "partial_alpha_pixels": 879,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "32",
+      "file": "ghost_FX/ghost_FX-32.png",
+      "declared_size": [
+        32,
+        172
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6eded36d9a942e9f20dd4dfc3dd453125e4b511938dced8dca601402f9642274",
+      "issues": [],
+      "pivot": [
+        0.109375,
+        -0.3606104296307231
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 1415,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        32,
+        172
+      ],
+      "bbox": [
+        7,
+        7,
+        25,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        25,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1870,
+      "effective_visible_pixels": 1870,
+      "partial_alpha_pixels": 481,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "33",
+      "file": "ghost_FX/ghost_FX-33.png",
+      "declared_size": [
+        32,
+        84
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7658864fab9b5ae76c33ee252667449777006f9ac572f377283456e4dbb95cba",
+      "issues": [],
+      "pivot": [
+        0.19453126192092896,
+        -0.1642857052031017
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 910,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        32,
+        84
+      ],
+      "bbox": [
+        6,
+        6,
+        26,
+        78
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        26,
+        78
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 864,
+      "effective_visible_pixels": 864,
+      "partial_alpha_pixels": 270,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "34",
+      "file": "ghost_FX/ghost_FX-34.png",
+      "declared_size": [
+        184,
+        136
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d39a9fdd710d4d9fd3f1d56223e4dd459f9e94e1e08300be0dd66792282cb675",
+      "issues": [],
+      "pivot": [
+        1.3125,
+        0.3268382409039665
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 3938,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        184,
+        136
+      ],
+      "bbox": [
+        6,
+        7,
+        178,
+        129
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        178,
+        129
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6906,
+      "effective_visible_pixels": 6889,
+      "partial_alpha_pixels": 838,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "35",
+      "file": "ghost_FX/ghost_FX-35.png",
+      "declared_size": [
+        216,
+        140
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2b396a1cfda19f1b311cd2b71cea95612687d944704a0ba44e54b791f571f5fe",
+      "issues": [],
+      "pivot": [
+        1.1944444444444444,
+        0.31232143129621237
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 4912,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        216,
+        140
+      ],
+      "bbox": [
+        6,
+        7,
+        210,
+        134
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        210,
+        134
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 12029,
+      "effective_visible_pixels": 12004,
+      "partial_alpha_pixels": 1152,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "36",
+      "file": "ghost_FX/ghost_FX-36.png",
+      "declared_size": [
+        284,
+        140
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0523b59cbd695bcccf7aa3fa6d712bf9d298bd72b4cc57a61fd05546a160e0a0",
+      "issues": [],
+      "pivot": [
+        1.0950704225352113,
+        0.28607142312186107
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6528,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        284,
+        140
+      ],
+      "bbox": [
+        6,
+        6,
+        278,
+        134
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        278,
+        134
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 14718,
+      "effective_visible_pixels": 14680,
+      "partial_alpha_pixels": 1650,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "37",
+      "file": "ghost_FX/ghost_FX-37.png",
+      "declared_size": [
+        280,
+        148
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1ce5756664470b1598a7a0aa961ce04aef57638bfab8579c2dc2de88c5f718bd",
+      "issues": [],
+      "pivot": [
+        1.2203571319580078,
+        0.18918918918918914
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5129,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        280,
+        148
+      ],
+      "bbox": [
+        6,
+        7,
+        274,
+        141
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        274,
+        141
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7985,
+      "effective_visible_pixels": 7974,
+      "partial_alpha_pixels": 1252,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "38",
+      "file": "ghost_FX/ghost_FX-38.png",
+      "declared_size": [
+        272,
+        176
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4a8a6c71836cfa918564b68a6d0cdb1e3b7f3ac474cfcaec07006b27db058783",
+      "issues": [],
+      "pivot": [
+        1.3979779411764706,
+        0.16349432685158471
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 4949,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        272,
+        176
+      ],
+      "bbox": [
+        7,
+        7,
+        264,
+        169
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        264,
+        169
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6086,
+      "effective_visible_pixels": 6075,
+      "partial_alpha_pixels": 1253,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "39",
+      "file": "ghost_FX/ghost_FX-39.png",
+      "declared_size": [
+        188,
+        184
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d1331ab8fb30e680b62f9747a2c63eae9b4645aa5b68c24320ca184a05745e74",
+      "issues": [],
+      "pivot": [
+        2.1356382978723403,
+        0.12567934782608692
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2744,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        188,
+        184
+      ],
+      "bbox": [
+        7,
+        7,
+        181,
+        177
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        181,
+        177
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2652,
+      "effective_visible_pixels": 2638,
+      "partial_alpha_pixels": 648,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_FX",
+      "folder_id": "0",
+      "file_id": "40",
+      "file": "ghost_FX/ghost_FX-40.png",
+      "declared_size": [
+        52,
+        28
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "afe4b7b519df5dd02b8018ce631329c3f131e0f0ee1a69bdb12251ea203d95a1",
+      "issues": [],
+      "pivot": [
+        7.983173076923077,
+        -3.7857142857142856
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 459,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        52,
+        28
+      ],
+      "bbox": [
+        7,
+        6,
+        45,
+        22
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        45,
+        22
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 390,
+      "effective_visible_pixels": 390,
+      "partial_alpha_pixels": 116,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_Hat",
+      "folder_id": "1",
+      "file_id": "0",
+      "file": "ghost_Hat/ghost_Hat-0.png",
+      "declared_size": [
+        208,
+        152
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7b240070547017015c2da1ee36652d74fc213fb5f804fe5851066fb417abdcdc",
+      "issues": [],
+      "pivot": [
+        0.47319711630160993,
+        0.40871710526315785
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10618,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        208,
+        152
+      ],
+      "bbox": [
+        5,
+        4,
+        203,
+        147
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        203,
+        147
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 20076,
+      "effective_visible_pixels": 20038,
+      "partial_alpha_pixels": 1147,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_body",
+      "folder_id": "2",
+      "file_id": "0",
+      "file": "ghost_body/ghost_body-0.png",
+      "declared_size": [
+        360,
+        352
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "570b8f360666185ff4e944ca1b656654b9dee06866e88952d6414cba15712484",
+      "issues": [],
+      "pivot": [
+        0.5153472224871317,
+        0.6998579502105713
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 15026,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        360,
+        352
+      ],
+      "bbox": [
+        5,
+        5,
+        355,
+        347
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        5,
+        355,
+        347
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 85601,
+      "effective_visible_pixels": 85575,
+      "partial_alpha_pixels": 1686,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "0",
+      "file": "ghost_tail/ghost_tail-0.png",
+      "declared_size": [
+        232,
+        392
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "3cb5170bce8ac26c7b825ab427b008e914200279446ccc2d238b838aa199c888",
+      "issues": [],
+      "pivot": [
+        0.4658405164192463,
+        -0.3226403216926419
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11821,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        232,
+        392
+      ],
+      "bbox": [
+        7,
+        6,
+        225,
+        387
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        225,
+        387
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 62717,
+      "effective_visible_pixels": 62646,
+      "partial_alpha_pixels": 1655,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "1",
+      "file": "ghost_tail/ghost_tail-1.png",
+      "declared_size": [
+        228,
+        396
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b565cca75817fed27765edc7038c3ee7ce49da927598b5dd1f4c982555b86576",
+      "issues": [],
+      "pivot": [
+        0.46875,
+        -0.30498735832445556
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11430,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        228,
+        396
+      ],
+      "bbox": [
+        6,
+        6,
+        222,
+        390
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        222,
+        390
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 62282,
+      "effective_visible_pixels": 62262,
+      "partial_alpha_pixels": 1495,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "2",
+      "file": "ghost_tail/ghost_tail-2.png",
+      "declared_size": [
+        232,
+        408
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "edfeb5ba8f78d9b69b7c3da7cce2cf1dc5ab2f130a2d9c29e324c86898c675bd",
+      "issues": [],
+      "pivot": [
+        0.47230603366062557,
+        -0.2697916965858609
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11543,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        232,
+        408
+      ],
+      "bbox": [
+        6,
+        6,
+        226,
+        402
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        226,
+        402
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 64470,
+      "effective_visible_pixels": 64394,
+      "partial_alpha_pixels": 1751,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "3",
+      "file": "ghost_tail/ghost_tail-3.png",
+      "declared_size": [
+        228,
+        400
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1069d80d22947c5f1f6f70df3fc69cfbf5db4ff20f656e95281a83488dcf541a",
+      "issues": [],
+      "pivot": [
+        0.49758771924596085,
+        -0.2934375
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11622,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        228,
+        400
+      ],
+      "bbox": [
+        6,
+        6,
+        222,
+        395
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        222,
+        395
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 64843,
+      "effective_visible_pixels": 64818,
+      "partial_alpha_pixels": 1759,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "4",
+      "file": "ghost_tail/ghost_tail-4.png",
+      "declared_size": [
+        232,
+        404
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e52493df91329fde836088fb3902365833ef3aa4c371245513975a1c3fcedc1a",
+      "issues": [],
+      "pivot": [
+        0.5078663795158781,
+        -0.2788984846360614
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11690,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        232,
+        404
+      ],
+      "bbox": [
+        7,
+        6,
+        225,
+        398
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        225,
+        398
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 65227,
+      "effective_visible_pixels": 65163,
+      "partial_alpha_pixels": 1752,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "5",
+      "file": "ghost_tail/ghost_tail-5.png",
+      "declared_size": [
+        228,
+        408
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "06916aa9a9c28a998bddea9bb8e642a255c0b2cfab5c14802dc6b6ea21d3092f",
+      "issues": [],
+      "pivot": [
+        0.5244517535494085,
+        -0.272671568627451
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11935,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        228,
+        408
+      ],
+      "bbox": [
+        5,
+        7,
+        223,
+        401
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        223,
+        401
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 64869,
+      "effective_visible_pixels": 64843,
+      "partial_alpha_pixels": 1808,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "6",
+      "file": "ghost_tail/ghost_tail-6.png",
+      "declared_size": [
+        236,
+        412
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "f75118ed0738e499bfc88478ac08384710b3b3410a42809d044b5b4c34a98813",
+      "issues": [],
+      "pivot": [
+        0.53082627159054,
+        -0.2578276847172709
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11829,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        236,
+        412
+      ],
+      "bbox": [
+        7,
+        7,
+        229,
+        405
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        229,
+        405
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 65996,
+      "effective_visible_pixels": 65959,
+      "partial_alpha_pixels": 1730,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "7",
+      "file": "ghost_tail/ghost_tail-7.png",
+      "declared_size": [
+        236,
+        408
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e02728a38da99081368b3d2c596e1ce6ae43bedd8470216bdc0ff34d8c931f19",
+      "issues": [],
+      "pivot": [
+        0.5254237288135594,
+        -0.2718137105305989
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11926,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        236,
+        408
+      ],
+      "bbox": [
+        7,
+        7,
+        229,
+        402
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        229,
+        402
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 66297,
+      "effective_visible_pixels": 66289,
+      "partial_alpha_pixels": 1703,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "8",
+      "file": "ghost_tail/ghost_tail-8.png",
+      "declared_size": [
+        232,
+        412
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1325a170e88e5c027af176bdb8abe2be56ae35f19ad0d2c8a324242e791ac73d",
+      "issues": [],
+      "pivot": [
+        0.5100215519296711,
+        -0.26171119467726034
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 12261,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        232,
+        412
+      ],
+      "bbox": [
+        6,
+        7,
+        226,
+        405
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        226,
+        405
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 65321,
+      "effective_visible_pixels": 65274,
+      "partial_alpha_pixels": 1941,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "9",
+      "file": "ghost_tail/ghost_tail-9.png",
+      "declared_size": [
+        232,
+        408
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6a6ec16aac3c94e21291af4d6a31585fcdb01ee95bab362c27b1d0edc0ff1470",
+      "issues": [],
+      "pivot": [
+        0.5003232758749148,
+        -0.27138481888116583
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 12316,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        232,
+        408
+      ],
+      "bbox": [
+        7,
+        6,
+        225,
+        402
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        225,
+        402
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 64388,
+      "effective_visible_pixels": 64343,
+      "partial_alpha_pixels": 2000,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "10",
+      "file": "ghost_tail/ghost_tail-10.png",
+      "declared_size": [
+        232,
+        404
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b685815bd5a73e42c6ac52fdc4dfb806330a9ff1c9227e1e03f3de2ce91bccb1",
+      "issues": [],
+      "pivot": [
+        0.4895474139986367,
+        -0.2829207618637841
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11810,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        232,
+        404
+      ],
+      "bbox": [
+        6,
+        6,
+        226,
+        398
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        226,
+        398
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 64317,
+      "effective_visible_pixels": 64265,
+      "partial_alpha_pixels": 1839,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "11",
+      "file": "ghost_tail/ghost_tail-11.png",
+      "declared_size": [
+        224,
+        404
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0352c797d4905a2aace90234f70bdf524acd526309241b28e8e797371acf031f",
+      "issues": [],
+      "pivot": [
+        0.49564732132213457,
+        -0.2866336331509127
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 10706,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        224,
+        404
+      ],
+      "bbox": [
+        6,
+        7,
+        218,
+        397
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        218,
+        397
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 63445,
+      "effective_visible_pixels": 63433,
+      "partial_alpha_pixels": 1601,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "12",
+      "file": "ghost_tail/ghost_tail-12.png",
+      "declared_size": [
+        236,
+        404
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0056410f1e4a4d184ff75091840de470d7f189b4f0c1e9ac80c915d9aad44f42",
+      "issues": [],
+      "pivot": [
+        0.47913135512400484,
+        -0.28415838562616025
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 12985,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        236,
+        404
+      ],
+      "bbox": [
+        7,
+        6,
+        229,
+        398
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        229,
+        398
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 63509,
+      "effective_visible_pixels": 63478,
+      "partial_alpha_pixels": 2172,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "13",
+      "file": "ghost_tail/ghost_tail-13.png",
+      "declared_size": [
+        232,
+        408
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "012735b971d2d5f6c389ed084f6efc7db7bdea65760a01c62f4670baa1e9e379",
+      "issues": [],
+      "pivot": [
+        0.48060344827586204,
+        -0.2723039365282245
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 12379,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        232,
+        408
+      ],
+      "bbox": [
+        6,
+        6,
+        226,
+        402
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        226,
+        402
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 63633,
+      "effective_visible_pixels": 63597,
+      "partial_alpha_pixels": 1817,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "14",
+      "file": "ghost_tail/ghost_tail-14.png",
+      "declared_size": [
+        232,
+        408
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bcd7ed88d1d5f3396c44b76600d36beee98f141e677e40e91faad442e24d023c",
+      "issues": [],
+      "pivot": [
+        0.4852370691710505,
+        -0.2710171867819393
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11906,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        232,
+        408
+      ],
+      "bbox": [
+        5,
+        7,
+        227,
+        401
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        227,
+        401
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 63401,
+      "effective_visible_pixels": 63358,
+      "partial_alpha_pixels": 1713,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_tail",
+      "folder_id": "3",
+      "file_id": "15",
+      "file": "ghost_tail/ghost_tail-15.png",
+      "declared_size": [
+        228,
+        400
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ad9ee63eb69f7d49f96545059be7a28c686746a28ed9edea048d97f170f27cd2",
+      "issues": [],
+      "pivot": [
+        0.47039473684210525,
+        -0.2930625152587891
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 11445,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        228,
+        400
+      ],
+      "bbox": [
+        6,
+        5,
+        222,
+        394
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        5,
+        222,
+        394
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 62468,
+      "effective_visible_pixels": 62423,
+      "partial_alpha_pixels": 1555,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_eyes",
+      "folder_id": "4",
+      "file_id": "0",
+      "file": "ghost_eyes/ghost_eyes-0.png",
+      "declared_size": [
+        148,
+        80
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "13667c37d8fc9197663a71bc02858abb46fb38e730cb53432ce3dcba6b855a46",
+      "issues": [],
+      "pivot": [
+        0.5050675675675675,
+        0.5515625
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3021,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        148,
+        80
+      ],
+      "bbox": [
+        6,
+        7,
+        142,
+        73
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        142,
+        73
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3547,
+      "effective_visible_pixels": 3461,
+      "partial_alpha_pixels": 1461,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_eyes",
+      "folder_id": "4",
+      "file_id": "1",
+      "file": "ghost_eyes/ghost_eyes-1.png",
+      "declared_size": [
+        148,
+        64
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "31080607ae3d76911ec18802fa503d6db89410361771e2eeaca3eeffe2ddf4c7",
+      "issues": [],
+      "pivot": [
+        0.5050675675675675,
+        0.6667968779802322
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2769,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        148,
+        64
+      ],
+      "bbox": [
+        6,
+        5,
+        142,
+        59
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        5,
+        142,
+        59
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3090,
+      "effective_visible_pixels": 3046,
+      "partial_alpha_pixels": 1176,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_eyes",
+      "folder_id": "4",
+      "file_id": "2",
+      "file": "ghost_eyes/ghost_eyes-2.png",
+      "declared_size": [
+        136,
+        88
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "761a8d0bfa2c8f9d68aad45e6ccb21cbeb987320f25540be804670f27f6914d2",
+      "issues": [],
+      "pivot": [
+        0.49797794113264365,
+        0.5133522721854122
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2500,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        136,
+        88
+      ],
+      "bbox": [
+        7,
+        7,
+        129,
+        81
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        129,
+        81
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3350,
+      "effective_visible_pixels": 3299,
+      "partial_alpha_pixels": 2537,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "ghost_eyes",
+      "folder_id": "4",
+      "file_id": "3",
+      "file": "ghost_eyes/ghost_eyes-3.png",
+      "declared_size": [
+        152,
+        56
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "40870c3848b688922ace3abf2dcbc4520a227d4d5014ae34fa7802c4fffd5d62",
+      "issues": [],
+      "pivot": [
+        0.5060855263942167,
+        0.7633928571428572
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2233,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        152,
+        56
+      ],
+      "bbox": [
+        5,
+        6,
+        147,
+        51
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        147,
+        51
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2578,
+      "effective_visible_pixels": 2525,
+      "partial_alpha_pixels": 1676,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    }
+  ],
+  "issues": [],
+  "counts": {
+    "symbol_count": 5,
+    "png_count": 61,
+    "unique_png_paths": 61,
+    "decoded_png_count": 61,
+    "blank_png_count": 0,
+    "effectively_blank_png_count": 0,
+    "outside_pivot_count": 48,
+    "error_count": 0,
+    "warning_count": 0
+  },
+  "overview_part": {
+    "build_name": "ghost_warly_build",
+    "file": "ghost_FX/ghost_FX-0.png",
+    "selection": "first_nonempty_part"
+  },
+  "passed": true,
+  "scope": "File/XML/PNG metadata and decode audit only; not visual anatomy, animation, compilation, or game validation."
+}

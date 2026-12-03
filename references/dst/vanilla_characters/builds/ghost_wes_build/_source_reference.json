@@ -1,0 +1,36 @@
+{
+  "character_id": "wes",
+  "build": "ghost_wes_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/ghost_wes_build.zip",
+    "zip_sha256": "cc4353b67fbd4ea23200228f4376e825ccaadc11a75e7dff2d7bad42bdfb85ac",
+    "zip_bytes": 249125,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 17114,
+      "skin_prefab": "wes_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_wes_build.zip",
+  "normalized_sha256": "c27d2d034f232e1cc5f7d26ecfa19c9c2577f1747ab7bb8fcf65b15ca8ec11fe",
+  "material_count": 1,
+  "symbol_count": 4,
+  "source_frames": 60,
+  "expanded_frames": 60,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 60,
+  "warnings": [],
+  "scml": "ghost_wes_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

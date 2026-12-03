@@ -1,0 +1,36 @@
+{
+  "character_id": "wendy",
+  "build": "wendy",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/wendy.zip",
+    "zip_sha256": "506d45100f59d29ad2a90e4bd556ce88056a3666d9ba6fc3769318076c21c807",
+    "zip_bytes": 425039,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 16773,
+      "skin_prefab": "wendy_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/wendy.zip",
+  "normalized_sha256": "12a41cd256f7db2a142d40c2af01be39c47465517d9b0a9f1915552f07a97554",
+  "material_count": 1,
+  "symbol_count": 18,
+  "source_frames": 159,
+  "expanded_frames": 159,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 159,
+  "warnings": [],
+  "scml": "wendy.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

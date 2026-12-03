@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<spriter_data scml_version="1.0" generator="dst-asset-tools" generator_version="1">
+	<folder id="0" name="beard_long" dst_hash="188023883">
+		<file id="0" name="beard_long/beard_long-0.png" width="171" height="182" pivot_x="0.5422514725846854" pivot_y="0.9961538629217462" />
+		<file id="1" name="beard_long/beard_long-1.png" width="151" height="216" pivot_x="0.8223509883249043" pivot_y="0.9909791593198423" />
+		<file id="2" name="beard_long/beard_long-2.png" width="171" height="182" pivot_x="0.5422514725846854" pivot_y="0.9961538629217462" />
+		<file id="3" name="beard_long/beard_long-3.png" width="174" height="232" pivot_x="0.5343390908734552" pivot_y="0.7481411572160392" />
+		<file id="4" name="beard_long/beard_long-4.png" width="171" height="182" pivot_x="0.5422514725846854" pivot_y="0.9961538629217462" />
+		<file id="5" name="beard_long/beard_long-5.png" width="171" height="182" pivot_x="0.5422514725846854" pivot_y="0.9934066101744935" />
+		<file id="6" name="beard_long/beard_long-6.png" width="171" height="182" pivot_x="0.5422514725846854" pivot_y="0.9961538629217462" />
+		<file id="7" name="beard_long/beard_long-7.png" width="171" height="182" pivot_x="0.5422514725846854" pivot_y="0.9961538629217462" />
+		<file id="8" name="beard_long/beard_long-8.png" width="171" height="182" pivot_x="0.5422514725846854" pivot_y="0.9961538629217462" />
+	</folder>
+	<folder id="1" name="beard_short" dst_hash="1554449645">
+		<file id="0" name="beard_short/beard_short-0.png" width="124" height="91" pivot_x="0.5764112780171056" pivot_y="1.019368140252082" />
+		<file id="1" name="beard_short/beard_short-1.png" width="93" height="106" pivot_x="1.046774177141087" pivot_y="0.9380896226415094" />
+		<file id="2" name="beard_short/beard_short-2.png" width="124" height="91" pivot_x="0.5764112780171056" pivot_y="1.019368140252082" />
+		<file id="3" name="beard_short/beard_short-3.png" width="134" height="151" pivot_x="0.5658582146488019" pivot_y="0.616556293917018" />
+		<file id="4" name="beard_short/beard_short-4.png" width="126" height="96" pivot_x="0.5750000060550751" pivot_y="0.999218742052714" />
+		<file id="5" name="beard_short/beard_short-5.png" width="128" height="95" pivot_x="0.5597656257450581" pivot_y="1.0047368501362048" />
+		<file id="6" name="beard_short/beard_short-6.png" width="128" height="95" pivot_x="0.5597656257450581" pivot_y="1.0047368501362048" />
+		<file id="7" name="beard_short/beard_short-7.png" width="124" height="91" pivot_x="0.5764112780171056" pivot_y="1.019368140252082" />
+		<file id="8" name="beard_short/beard_short-8.png" width="123" height="91" pivot_x="0.5813008130081301" pivot_y="1.0184065850226434" />
+	</folder>
+	<folder id="2" name="beard_medium" dst_hash="2097106628">
+		<file id="0" name="beard_medium/beard_medium-0.png" width="127" height="126" pivot_x="0.5834645699328325" pivot_y="1.0263888646685888" />
+		<file id="1" name="beard_medium/beard_medium-1.png" width="127" height="137" pivot_x="0.8537401514729177" pivot_y="1.0195298020857093" />
+		<file id="2" name="beard_medium/beard_medium-2.png" width="127" height="126" pivot_x="0.5834645699328325" pivot_y="1.0263888646685888" />
+		<file id="3" name="beard_medium/beard_medium-3.png" width="135" height="179" pivot_x="0.56333332768193" pivot_y="0.6772346390026242" />
+		<file id="4" name="beard_medium/beard_medium-4.png" width="128" height="130" pivot_x="0.5802734345197678" pivot_y="0.9940384498009315" />
+		<file id="5" name="beard_medium/beard_medium-5.png" width="130" height="127" pivot_x="0.5719230651855469" pivot_y="1.0175196730245755" />
+		<file id="6" name="beard_medium/beard_medium-6.png" width="130" height="129" pivot_x="0.5711538461538461" pivot_y="1.002713166466055" />
+		<file id="7" name="beard_medium/beard_medium-7.png" width="129" height="126" pivot_x="0.5767441683037337" pivot_y="1.0263888646685888" />
+		<file id="8" name="beard_medium/beard_medium-8.png" width="127" height="126" pivot_x="0.5834645699328325" pivot_y="1.0263888646685888" />
+	</folder>
+	<entity id="0" name="beard" />
+</spriter_data>

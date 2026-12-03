@@ -6,3 +6,6 @@
 *.dll binary
 *.png binary
 *.zip binary
+
+# 参考快照按字节校验 SHA-256，禁用换行转换以保留原始素材与清单。
+references/dst/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

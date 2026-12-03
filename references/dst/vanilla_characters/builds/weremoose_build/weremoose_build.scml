@@ -1,0 +1,208 @@
+<?xml version='1.0' encoding='utf-8'?>
+<spriter_data scml_version="1.0" generator="dst-asset-tools" generator_version="1">
+	<folder id="0" name="weremoose_arm_lower" dst_hash="308804253">
+		<file id="0" name="weremoose_arm_lower/weremoose_arm_lower-0.png" width="60" height="174" pivot_x="0.5463061332702637" pivot_y="0.8732400214535067" />
+		<file id="1" name="weremoose_arm_lower/weremoose_arm_lower-1.png" width="60" height="174" pivot_x="0.48210938374201456" pivot_y="0.8723778560243804" />
+		<file id="2" name="weremoose_arm_lower/weremoose_arm_lower-2.png" width="215" height="114" pivot_x="0.8088372163994367" pivot_y="0.801589898895799" />
+		<file id="3" name="weremoose_arm_lower/weremoose_arm_lower-3.png" width="57" height="155" pivot_x="0.5333333517375746" pivot_y="0.9257661388766381" />
+	</folder>
+	<folder id="1" name="weremoose_antlers01" dst_hash="796866369">
+		<file id="0" name="weremoose_antlers01/weremoose_antlers01-0.png" width="342" height="241" pivot_x="0.9091131645336485" pivot_y="0.15280081721262317" />
+		<file id="1" name="weremoose_antlers01/weremoose_antlers01-1.png" width="272" height="245" pivot_x="0.9027573641608743" pivot_y="0.19380100795200894" />
+		<file id="2" name="weremoose_antlers01/weremoose_antlers01-2.png" width="367" height="243" pivot_x="0.9364441500047896" pivot_y="0.25360082304526754" />
+		<file id="3" name="weremoose_antlers01/weremoose_antlers01-3.png" width="227" height="240" pivot_x="0.10308370716246214" pivot_y="0.0847135543823242" />
+		<file id="4" name="weremoose_antlers01/weremoose_antlers01-4.png" width="342" height="241" pivot_x="0.9091131645336485" pivot_y="0.15280081721262317" />
+		<file id="5" name="weremoose_antlers01/weremoose_antlers01-5.png" width="162" height="94" pivot_x="0.808641975308642" pivot_y="0.2609042512609604" />
+		<file id="6" name="weremoose_antlers01/weremoose_antlers01-6.png" width="258" height="134" pivot_x="0.8787306260692981" pivot_y="0.20802238805970152" />
+		<file id="7" name="weremoose_antlers01/weremoose_antlers01-7.png" width="324" height="195" pivot_x="0.9038580435293692" pivot_y="0.1771794832669772" />
+		<file id="8" name="weremoose_antlers01/weremoose_antlers01-8.png" width="375" height="247" pivot_x="0.9167333170572917" pivot_y="0.2667004048582996" />
+		<file id="9" name="weremoose_antlers01/weremoose_antlers01-9.png" width="342" height="241" pivot_x="0.9091131645336485" pivot_y="0.15280081721262317" />
+	</folder>
+	<folder id="2" name="weremoose_hand" dst_hash="991163856">
+		<file id="0" name="weremoose_hand/weremoose_hand-0.png" width="111" height="116" pivot_x="0.5259009009009009" pivot_y="0.8799569031287884" />
+		<file id="1" name="weremoose_hand/weremoose_hand-1.png" width="119" height="110" pivot_x="0.4632352941176471" pivot_y="0.7327272761951793" />
+		<file id="2" name="weremoose_hand/weremoose_hand-2.png" width="114" height="125" pivot_x="0.6427631545485112" pivot_y="0.86725" />
+		<file id="3" name="weremoose_hand/weremoose_hand-3.png" width="103" height="108" pivot_x="0.5432038909023248" pivot_y="0.9133101922494393" />
+		<file id="4" name="weremoose_hand/weremoose_hand-4.png" width="117" height="110" pivot_x="0.35405982253897905" pivot_y="0.8540909160267223" />
+		<file id="5" name="weremoose_hand/weremoose_hand-5.png" width="109" height="102" pivot_x="0.4279243224257723" pivot_y="0.8477328431372549" />
+		<file id="6" name="weremoose_hand/weremoose_hand-6.png" width="109" height="122" pivot_x="0.6291284386171113" pivot_y="0.9480532661813205" />
+		<file id="7" name="weremoose_hand/weremoose_hand-7.png" width="112" height="124" pivot_x="0.16964285714285715" pivot_y="0.9006048325569399" />
+		<file id="8" name="weremoose_hand/weremoose_hand-8.png" width="119" height="135" pivot_x="0.24243697799554392" pivot_y="0.9055555555555556" />
+		<file id="9" name="weremoose_hand/weremoose_hand-9.png" width="146" height="122" pivot_x="0.6190068493150684" pivot_y="0.923155737704918" />
+		<file id="10" name="weremoose_hand/weremoose_hand-10.png" width="122" height="145" pivot_x="0.4032786869611896" pivot_y="0.875689644649111" />
+		<file id="11" name="weremoose_hand/weremoose_hand-11.png" width="98" height="134" pivot_x="0.5053571389645947" pivot_y="0.9287313489771601" />
+		<file id="12" name="weremoose_hand/weremoose_hand-12.png" width="114" height="122" pivot_x="0.8276315655624658" pivot_y="0.9153688462054144" />
+		<file id="18" name="weremoose_hand/weremoose_hand-18.png" width="114" height="115" pivot_x="0.4232456140350877" pivot_y="0.20043477597443948" />
+		<file id="19" name="weremoose_hand/weremoose_hand-19.png" width="121" height="147" pivot_x="0.40082644628099173" pivot_y="0.8637754998239531" />
+	</folder>
+	<folder id="3" name="weremoose_torso" dst_hash="1010081490">
+		<file id="0" name="weremoose_torso/weremoose_torso-0.png" width="334" height="357" pivot_x="0.4937125808464553" pivot_y="0.012359961074273507" />
+		<file id="1" name="weremoose_torso/weremoose_torso-1.png" width="334" height="357" pivot_x="0.4937125808464553" pivot_y="0.012359961074273507" />
+		<file id="2" name="weremoose_torso/weremoose_torso-2.png" width="335" height="357" pivot_x="0.5282835775346898" pivot_y="0.0071428656911983746" />
+		<file id="3" name="weremoose_torso/weremoose_torso-3.png" width="321" height="382" pivot_x="0.49828659466865277" pivot_y="0.03576572278407231" />
+		<file id="4" name="weremoose_torso/weremoose_torso-4.png" width="349" height="375" pivot_x="0.4368015770242686" pivot_y="0.03748319498697916" />
+		<file id="5" name="weremoose_torso/weremoose_torso-5.png" width="356" height="353" pivot_x="0.4459971899396918" pivot_y="-0.03162183032157406" />
+		<file id="6" name="weremoose_torso/weremoose_torso-6.png" width="376" height="307" pivot_x="0.4990026595744681" pivot_y="-0.10787884342553955" />
+		<file id="7" name="weremoose_torso/weremoose_torso-7.png" width="376" height="302" pivot_x="0.5345744427214277" pivot_y="-0.12994602026528868" />
+		<file id="8" name="weremoose_torso/weremoose_torso-8.png" width="376" height="302" pivot_x="0.5345744427214277" pivot_y="-0.12994602026528868" />
+		<file id="9" name="weremoose_torso/weremoose_torso-9.png" width="352" height="291" pivot_x="0.5198153582486239" pivot_y="-0.19725083813224864" />
+		<file id="10" name="weremoose_torso/weremoose_torso-10.png" width="334" height="348" pivot_x="0.4937125808464553" pivot_y="-0.013721246828978018" />
+		<file id="11" name="weremoose_torso/weremoose_torso-11.png" width="339" height="486" pivot_x="0.5018436578171092" pivot_y="0.23922324474946954" />
+		<file id="12" name="weremoose_torso/weremoose_torso-12.png" width="324" height="251" pivot_x="0.5279320846369238" pivot_y="-0.38167331893130596" />
+		<file id="13" name="weremoose_torso/weremoose_torso-13.png" width="334" height="434" pivot_x="0.4976047811037052" pivot_y="0.18672602077782974" />
+	</folder>
+	<folder id="4" name="weremoose_mouth" dst_hash="1647916166">
+		<file id="0" name="weremoose_mouth/weremoose_mouth-0.png" width="202" height="253" pivot_x="0.48948017795487203" pivot_y="0.9358695712485332" />
+		<file id="1" name="weremoose_mouth/weremoose_mouth-1.png" width="202" height="252" pivot_x="-0.14987620740833849" pivot_y="0.9204364958263579" />
+		<file id="2" name="weremoose_mouth/weremoose_mouth-2.png" width="210" height="245" pivot_x="-0.09916665213448661" pivot_y="0.9177550958127392" />
+		<file id="3" name="weremoose_mouth/weremoose_mouth-3.png" width="215" height="245" pivot_x="-0.09697677257449128" pivot_y="0.9172448917311065" />
+		<file id="4" name="weremoose_mouth/weremoose_mouth-4.png" width="196" height="182" pivot_x="0.5438775432353117" pivot_y="0.9907966865288033" />
+		<file id="5" name="weremoose_mouth/weremoose_mouth-5.png" width="191" height="389" pivot_x="0.5049738262960424" pivot_y="0.674895573397835" />
+		<file id="6" name="weremoose_mouth/weremoose_mouth-6.png" width="220" height="258" pivot_x="0.47931818528608844" pivot_y="0.9437015444733375" />
+		<file id="7" name="weremoose_mouth/weremoose_mouth-7.png" width="191" height="389" pivot_x="0.5049738262960424" pivot_y="0.674895573397835" />
+	</folder>
+	<folder id="5" name="weremoose_torso_pelvis" dst_hash="1677887958">
+		<file id="0" name="weremoose_torso_pelvis/weremoose_torso_pelvis-0.png" width="264" height="369" pivot_x="0.5132575757575758" pivot_y="0.3058265954821413" />
+		<file id="1" name="weremoose_torso_pelvis/weremoose_torso_pelvis-1.png" width="264" height="369" pivot_x="0.5132575757575758" pivot_y="0.3058265954821413" />
+		<file id="2" name="weremoose_torso_pelvis/weremoose_torso_pelvis-2.png" width="264" height="369" pivot_x="0.5132575757575758" pivot_y="0.3058265954821413" />
+		<file id="3" name="weremoose_torso_pelvis/weremoose_torso_pelvis-3.png" width="276" height="428" pivot_x="0.5353260869565217" pivot_y="0.27289720339195755" />
+		<file id="4" name="weremoose_torso_pelvis/weremoose_torso_pelvis-4.png" width="276" height="428" pivot_x="0.5353260869565217" pivot_y="0.27289720339195755" />
+		<file id="5" name="weremoose_torso_pelvis/weremoose_torso_pelvis-5.png" width="288" height="416" pivot_x="0.4684027565850152" pivot_y="0.25216346520643973" />
+		<file id="6" name="weremoose_torso_pelvis/weremoose_torso_pelvis-6.png" width="262" height="385" pivot_x="0.5068702097157486" pivot_y="0.33448052344384127" />
+		<file id="7" name="weremoose_torso_pelvis/weremoose_torso_pelvis-7.png" width="286" height="385" pivot_x="0.518269223766727" pivot_y="0.3349999960366782" />
+		<file id="8" name="weremoose_torso_pelvis/weremoose_torso_pelvis-8.png" width="286" height="385" pivot_x="0.518269223766727" pivot_y="0.3349999960366782" />
+		<file id="9" name="weremoose_torso_pelvis/weremoose_torso_pelvis-9.png" width="296" height="415" pivot_x="0.5137299460333746" pivot_y="0.2874548119234751" />
+		<file id="10" name="weremoose_torso_pelvis/weremoose_torso_pelvis-10.png" width="264" height="369" pivot_x="0.5132575757575758" pivot_y="0.3058265954821413" />
+		<file id="11" name="weremoose_torso_pelvis/weremoose_torso_pelvis-11.png" width="275" height="480" pivot_x="0.5011363636363636" pivot_y="0.03696937561035152" />
+		<file id="12" name="weremoose_torso_pelvis/weremoose_torso_pelvis-12.png" width="276" height="385" pivot_x="0.5175724565118983" pivot_y="0.3347077902261313" />
+	</folder>
+	<folder id="6" name="weremoose_arm_upper_skin" dst_hash="1754495998">
+		<file id="0" name="weremoose_arm_upper_skin/weremoose_arm_upper_skin-0.png" width="65" height="154" pivot_x="0.5730769377488356" pivot_y="1.1775973926890981" />
+		<file id="1" name="weremoose_arm_upper_skin/weremoose_arm_upper_skin-1.png" width="23" height="33" pivot_x="0.5119565258855405" pivot_y="0.7651515151515151" />
+		<file id="2" name="weremoose_arm_upper_skin/weremoose_arm_upper_skin-2.png" width="17" height="45" pivot_x="0.6367647086872774" pivot_y="0.9105902353922526" />
+	</folder>
+	<folder id="7" name="skid_dirt01" dst_hash="1861180340">
+		<file id="0" name="skid_dirt01/skid_dirt01-0.png" width="59" height="57" pivot_x="0.500423722379541" pivot_y="0.5" />
+		<file id="1" name="skid_dirt01/skid_dirt01-1.png" width="66" height="54" pivot_x="0.43295452811501245" pivot_y="0.46064816580878365" />
+		<file id="2" name="skid_dirt01/skid_dirt01-2.png" width="56" height="56" pivot_x="0.4888392857142857" pivot_y="0.49045760397400173" />
+		<file id="3" name="skid_dirt01/skid_dirt01-3.png" width="145" height="38" pivot_x="0.45017240129668135" pivot_y="0.5519736848379436" />
+		<file id="4" name="skid_dirt01/skid_dirt01-4.png" width="87" height="36" pivot_x="0.47126434589254446" pivot_y="0.529166665342119" />
+		<file id="5" name="skid_dirt01/skid_dirt01-5.png" width="146" height="75" pivot_x="0.4372431611361569" pivot_y="0.3726666514078776" />
+		<file id="6" name="skid_dirt01/skid_dirt01-6.png" width="137" height="79" pivot_x="0.44562044630955605" pivot_y="0.2835442989687377" />
+		<file id="7" name="skid_dirt01/skid_dirt01-7.png" width="179" height="73" pivot_x="0.43324022452924504" pivot_y="0.28426794809837863" />
+	</folder>
+	<folder id="8" name="weremoose_impact" dst_hash="2383245031">
+		<file id="0" name="weremoose_impact/weremoose_impact-0.png" width="410" height="340" pivot_x="0.5381707075165539" pivot_y="0.6483088212854722" />
+		<file id="1" name="weremoose_impact/weremoose_impact-1.png" width="444" height="368" pivot_x="0.5425675667084016" pivot_y="0.6449728219405464" />
+		<file id="2" name="weremoose_impact/weremoose_impact-2.png" width="461" height="414" pivot_x="0.5767353579175705" pivot_y="0.6524154552515002" />
+		<file id="3" name="weremoose_impact/weremoose_impact-3.png" width="365" height="463" pivot_x="0.3856164383561644" pivot_y="0.6546436087359104" />
+		<file id="4" name="weremoose_impact/weremoose_impact-4.png" width="80" height="118" pivot_x="-1.9971874237060547" pivot_y="2.719279661016949" />
+	</folder>
+	<folder id="9" name="weremoose_leg" dst_hash="2507681421">
+		<file id="0" name="weremoose_leg/weremoose_leg-0.png" width="75" height="141" pivot_x="0.7646666717529297" pivot_y="0.8875886633041057" />
+		<file id="1" name="weremoose_leg/weremoose_leg-1.png" width="75" height="141" pivot_x="0.24" pivot_y="0.8875886633041057" />
+		<file id="2" name="weremoose_leg/weremoose_leg-2.png" width="75" height="141" pivot_x="0.24" pivot_y="0.8875886633041057" />
+		<file id="3" name="weremoose_leg/weremoose_leg-3.png" width="75" height="141" pivot_x="0.7646666717529297" pivot_y="0.8875886633041057" />
+		<file id="4" name="weremoose_leg/weremoose_leg-4.png" width="120" height="135" pivot_x="0.8604166666666667" pivot_y="0.90625" />
+		<file id="5" name="weremoose_leg/weremoose_leg-5.png" width="64" height="170" pivot_x="0.528906250372529" pivot_y="0.9339705972110524" />
+		<file id="6" name="weremoose_leg/weremoose_leg-6.png" width="130" height="132" pivot_x="0.8446153787466196" pivot_y="0.8407196854100083" />
+		<file id="7" name="weremoose_leg/weremoose_leg-7.png" width="96" height="133" pivot_x="0.7888020873069763" pivot_y="0.858270688164503" />
+		<file id="9" name="weremoose_leg/weremoose_leg-9.png" width="73" height="140" pivot_x="0.7698630241498555" pivot_y="0.8867857251848493" />
+	</folder>
+	<folder id="10" name="puff_fx" dst_hash="2653137708">
+		<file id="0" name="puff_fx/puff_fx-0.png" width="161" height="103" pivot_x="0.18105591009862676" pivot_y="0.17087377159340866" />
+		<file id="1" name="puff_fx/puff_fx-1.png" width="226" height="143" pivot_x="0.12389380530973451" pivot_y="0.16048951582475146" />
+		<file id="2" name="puff_fx/puff_fx-2.png" width="254" height="203" pivot_x="0.0654527559055118" pivot_y="0.12371457856276935" />
+		<file id="3" name="puff_fx/puff_fx-3.png" width="262" height="209" pivot_x="0.03616411631343929" pivot_y="0.1315565702447481" />
+		<file id="4" name="puff_fx/puff_fx-4.png" width="249" height="219" pivot_x="-0.034337361653645836" pivot_y="0.15714897957022333" />
+		<file id="5" name="puff_fx/puff_fx-5.png" width="230" height="224" pivot_x="-0.14576084302819292" pivot_y="0.16847794396536686" />
+		<file id="6" name="puff_fx/puff_fx-6.png" width="212" height="224" pivot_x="-0.24693399105431899" pivot_y="0.17488840648106163" />
+		<file id="7" name="puff_fx/puff_fx-7.png" width="209" height="229" pivot_x="-0.28456940719385465" pivot_y="0.1939956465142263" />
+		<file id="8" name="puff_fx/puff_fx-8.png" width="203" height="216" pivot_x="-0.33645321700373304" pivot_y="0.20567129276416918" />
+		<file id="9" name="puff_fx/puff_fx-9.png" width="193" height="217" pivot_x="-0.4037564924961545" pivot_y="0.2066460358931722" />
+		<file id="10" name="puff_fx/puff_fx-10.png" width="187" height="187" pivot_x="-0.4675133853035177" pivot_y="0.21931818589807195" />
+		<file id="11" name="puff_fx/puff_fx-11.png" width="156" height="185" pivot_x="-0.7607371990497296" pivot_y="0.2013513513513514" />
+		<file id="12" name="puff_fx/puff_fx-12.png" width="150" height="165" pivot_x="-0.8295000203450521" pivot_y="0.1178030303030303" />
+		<file id="13" name="puff_fx/puff_fx-13.png" width="144" height="149" pivot_x="-0.9121528201633029" pivot_y="0.03053693323327389" />
+		<file id="14" name="puff_fx/puff_fx-14.png" width="89" height="139" pivot_x="-2.0587079337473666" pivot_y="-0.025517141218665662" />
+		<file id="15" name="puff_fx/puff_fx-15.png" width="47" height="99" pivot_x="-4.093085106382978" pivot_y="-0.03775251754606623" />
+		<file id="16" name="puff_fx/puff_fx-16.png" width="12" height="12" pivot_x="-18.868750254313152" pivot_y="-0.5291666984558105" />
+	</folder>
+	<folder id="11" name="weremoose_arm_upper" dst_hash="2697704926">
+		<file id="0" name="weremoose_arm_upper/weremoose_arm_upper-0.png" width="179" height="208" pivot_x="0.5634427363646097" pivot_y="0.9248798076923077" />
+		<file id="2" name="weremoose_arm_upper/weremoose_arm_upper-2.png" width="182" height="199" pivot_x="0.5123626373626373" pivot_y="0.8731155778894473" />
+		<file id="5" name="weremoose_arm_upper/weremoose_arm_upper-5.png" width="179" height="206" pivot_x="0.5634427363646097" pivot_y="0.9235436893203883" />
+		<file id="7" name="weremoose_arm_upper/weremoose_arm_upper-7.png" width="179" height="199" pivot_x="0.5634427363646097" pivot_y="0.9680276228554884" />
+	</folder>
+	<folder id="12" name="weremoose_eyes" dst_hash="3142055299">
+		<file id="0" name="weremoose_eyes/weremoose_eyes-0.png" width="171" height="65" pivot_x="0.5219298245614035" pivot_y="0.40923075309166546" />
+		<file id="1" name="weremoose_eyes/weremoose_eyes-1.png" width="170" height="62" pivot_x="0.5247058868408203" pivot_y="0.42459677111717964" />
+		<file id="2" name="weremoose_eyes/weremoose_eyes-2.png" width="169" height="56" pivot_x="0.52263314201987" pivot_y="0.4691964281456811" />
+		<file id="3" name="weremoose_eyes/weremoose_eyes-3.png" width="170" height="62" pivot_x="0.5247058868408203" pivot_y="0.4278225821833457" />
+		<file id="4" name="weremoose_eyes/weremoose_eyes-4.png" width="86" height="69" pivot_x="-0.7738372447878815" pivot_y="0.4873188405797102" />
+		<file id="5" name="weremoose_eyes/weremoose_eyes-5.png" width="88" height="66" pivot_x="-0.7301136363636364" pivot_y="0.5049242395343203" />
+		<file id="6" name="weremoose_eyes/weremoose_eyes-6.png" width="87" height="66" pivot_x="-0.7341954022988506" pivot_y="0.5056818181818181" />
+		<file id="7" name="weremoose_eyes/weremoose_eyes-7.png" width="119" height="69" pivot_x="-0.5401260632426799" pivot_y="0.4826086949611056" />
+		<file id="8" name="weremoose_eyes/weremoose_eyes-8.png" width="86" height="66" pivot_x="-0.7645348837209303" pivot_y="0.4878787849888657" />
+		<file id="9" name="weremoose_eyes/weremoose_eyes-9.png" width="78" height="74" pivot_x="-0.9153846349471655" pivot_y="0.5540540540540541" />
+		<file id="10" name="weremoose_eyes/weremoose_eyes-10.png" width="169" height="93" pivot_x="0.47855029585798814" pivot_y="0.23763441270397556" />
+		<file id="11" name="weremoose_eyes/weremoose_eyes-11.png" width="148" height="68" pivot_x="0.5461148700198611" pivot_y="0.5088235350216137" />
+		<file id="12" name="weremoose_eyes/weremoose_eyes-12.png" width="159" height="58" pivot_x="0.5007861635220126" pivot_y="0.4212284499201281" />
+		<file id="13" name="weremoose_eyes/weremoose_eyes-13.png" width="174" height="59" pivot_x="0.5231321734943609" pivot_y="0.46949152623192736" />
+		<file id="14" name="weremoose_eyes/weremoose_eyes-14.png" width="176" height="72" pivot_x="0.5237215865742076" pivot_y="0.4069444470935397" />
+		<file id="15" name="weremoose_eyes/weremoose_eyes-15.png" width="170" height="56" pivot_x="0.5358823411604937" pivot_y="0.3017857074737549" />
+	</folder>
+	<folder id="13" name="skid_puff_side01" dst_hash="3430967718">
+		<file id="0" name="skid_puff_side01/skid_puff_side01-0.png" width="161" height="103" pivot_x="0.18105591009862676" pivot_y="0.17087377159340866" />
+		<file id="1" name="skid_puff_side01/skid_puff_side01-1.png" width="226" height="143" pivot_x="0.12389380530973451" pivot_y="0.16048951582475146" />
+		<file id="2" name="skid_puff_side01/skid_puff_side01-2.png" width="254" height="203" pivot_x="0.0654527559055118" pivot_y="0.12371457856276935" />
+		<file id="3" name="skid_puff_side01/skid_puff_side01-3.png" width="262" height="209" pivot_x="0.03616411631343929" pivot_y="0.1315565702447481" />
+		<file id="4" name="skid_puff_side01/skid_puff_side01-4.png" width="249" height="219" pivot_x="-0.034337361653645836" pivot_y="0.15714897957022333" />
+		<file id="5" name="skid_puff_side01/skid_puff_side01-5.png" width="230" height="224" pivot_x="-0.14576084302819292" pivot_y="0.16847794396536686" />
+		<file id="6" name="skid_puff_side01/skid_puff_side01-6.png" width="212" height="224" pivot_x="-0.24693399105431899" pivot_y="0.17488840648106163" />
+		<file id="7" name="skid_puff_side01/skid_puff_side01-7.png" width="209" height="229" pivot_x="-0.28456940719385465" pivot_y="0.1939956465142263" />
+		<file id="8" name="skid_puff_side01/skid_puff_side01-8.png" width="203" height="216" pivot_x="-0.33645321700373304" pivot_y="0.20567129276416918" />
+		<file id="9" name="skid_puff_side01/skid_puff_side01-9.png" width="193" height="217" pivot_x="-0.4037564924961545" pivot_y="0.2066460358931722" />
+		<file id="10" name="skid_puff_side01/skid_puff_side01-10.png" width="187" height="187" pivot_x="-0.4675133853035177" pivot_y="0.21931818589807195" />
+		<file id="11" name="skid_puff_side01/skid_puff_side01-11.png" width="156" height="185" pivot_x="-0.7607371990497296" pivot_y="0.2013513513513514" />
+		<file id="12" name="skid_puff_side01/skid_puff_side01-12.png" width="150" height="165" pivot_x="-0.8295000203450521" pivot_y="0.1178030303030303" />
+		<file id="13" name="skid_puff_side01/skid_puff_side01-13.png" width="144" height="149" pivot_x="-0.9121528201633029" pivot_y="0.03053693323327389" />
+		<file id="14" name="skid_puff_side01/skid_puff_side01-14.png" width="89" height="139" pivot_x="-2.0587079337473666" pivot_y="-0.025517141218665662" />
+		<file id="15" name="skid_puff_side01/skid_puff_side01-15.png" width="47" height="99" pivot_x="-4.093085106382978" pivot_y="-0.03775251754606623" />
+		<file id="16" name="skid_puff_side01/skid_puff_side01-16.png" width="12" height="12" pivot_x="-18.868750254313152" pivot_y="-0.5291666984558105" />
+	</folder>
+	<folder id="14" name="weremoose_foot" dst_hash="3840683439">
+		<file id="0" name="weremoose_foot/weremoose_foot-0.png" width="102" height="85" pivot_x="0.8007352866378485" pivot_y="0.7806617736816406" />
+		<file id="1" name="weremoose_foot/weremoose_foot-1.png" width="96" height="88" pivot_x="0.3313802083333333" pivot_y="0.8049005595120516" />
+		<file id="2" name="weremoose_foot/weremoose_foot-2.png" width="101" height="81" pivot_x="0.3438118849650468" pivot_y="0.8382716002287688" />
+		<file id="3" name="weremoose_foot/weremoose_foot-3.png" width="100" height="99" pivot_x="0.781875" pivot_y="0.8010100933036419" />
+		<file id="5" name="weremoose_foot/weremoose_foot-5.png" width="105" height="82" pivot_x="0.40404762086414153" pivot_y="1.1280487804878048" />
+		<file id="8" name="weremoose_foot/weremoose_foot-8.png" width="84" height="103" pivot_x="0.5372023809523809" pivot_y="0.22876213592233008" />
+		<file id="9" name="weremoose_foot/weremoose_foot-9.png" width="102" height="85" pivot_x="0.8007352866378485" pivot_y="0.7806617736816406" />
+	</folder>
+	<folder id="15" name="weremoose_headbase" dst_hash="3880375634">
+		<file id="0" name="weremoose_headbase/weremoose_headbase-0.png" width="307" height="190" pivot_x="0.5210097620463915" pivot_y="0.38236841904489616" />
+		<file id="1" name="weremoose_headbase/weremoose_headbase-1.png" width="207" height="197" pivot_x="0.2545893756663742" pivot_y="0.3771256383905556" />
+		<file id="2" name="weremoose_headbase/weremoose_headbase-2.png" width="307" height="354" pivot_x="0.5210097620463915" pivot_y="0.667725988700565" />
+		<file id="3" name="weremoose_headbase/weremoose_headbase-3.png" width="307" height="191" pivot_x="0.5210097620463915" pivot_y="0.38219895287958117" />
+		<file id="6" name="weremoose_headbase/weremoose_headbase-6.png" width="288" height="167" pivot_x="0.5330729219648573" pivot_y="0.19565867806623083" />
+	</folder>
+	<folder id="16" name="skid_puff_up01" dst_hash="3967033642">
+		<file id="0" name="skid_puff_up01/skid_puff_up01-0.png" width="64" height="130" pivot_x="0.435546875" pivot_y="0.066249994131235" />
+		<file id="1" name="skid_puff_up01/skid_puff_up01-1.png" width="110" height="200" pivot_x="0.4465909090909091" pivot_y="-0.035304489135742134" />
+		<file id="2" name="skid_puff_up01/skid_puff_up01-2.png" width="178" height="208" pivot_x="0.5168539325842697" pivot_y="-0.09044471153846145" />
+		<file id="3" name="skid_puff_up01/skid_puff_up01-3.png" width="178" height="180" pivot_x="0.4728932755716731" pivot_y="-0.29013002183702263" />
+		<file id="4" name="skid_puff_up01/skid_puff_up01-4.png" width="191" height="171" pivot_x="0.4856020942408377" pivot_y="-0.4012063902023939" />
+		<file id="5" name="skid_puff_up01/skid_puff_up01-5.png" width="203" height="169" pivot_x="0.4979064078460186" pivot_y="-0.46716922556860196" />
+		<file id="6" name="skid_puff_up01/skid_puff_up01-6.png" width="202" height="166" pivot_x="0.4997524790060107" pivot_y="-0.5329819644790097" />
+		<file id="7" name="skid_puff_up01/skid_puff_up01-7.png" width="202" height="162" pivot_x="0.49591583751215795" pivot_y="-0.6118728260935089" />
+		<file id="8" name="skid_puff_up01/skid_puff_up01-8.png" width="199" height="155" pivot_x="0.4860552663180097" pivot_y="-0.7059677616242439" />
+		<file id="9" name="skid_puff_up01/skid_puff_up01-9.png" width="178" height="153" pivot_x="0.5254213381349371" pivot_y="-0.757516299977022" />
+		<file id="10" name="skid_puff_up01/skid_puff_up01-10.png" width="111" height="83" pivot_x="0.6722972972972973" pivot_y="-2.237349360822195" />
+		<file id="11" name="skid_puff_up01/skid_puff_up01-11.png" width="95" height="77" pivot_x="0.7576315829628393" pivot_y="-2.5189934272270698" />
+		<file id="12" name="skid_puff_up01/skid_puff_up01-12.png" width="64" height="39" pivot_x="0.772265613079071" pivot_y="-5.999520326272036" />
+		<file id="13" name="skid_puff_up01/skid_puff_up01-13.png" width="21" height="24" pivot_x="0.7154761950174967" pivot_y="-10.227083841959635" />
+		<file id="14" name="skid_puff_up01/skid_puff_up01-14.png" width="16" height="20" pivot_x="0.890625" pivot_y="-12.486564636230469" />
+	</folder>
+	<entity id="0" name="weremoose_build" />
+</spriter_data>

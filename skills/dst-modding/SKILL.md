@@ -61,8 +61,8 @@
 
 ## 贴图与美术
 
-- 新画、改画或评审模组美术（世界物件、角色、生物、装备、图标、地皮、动画帧、特效）时，默认使用 [../dst-canvas-art/SKILL.md](../dst-canvas-art/SKILL.md)。它用 JS + Canvas 原创手绘，产出可编辑画源，不调用生图模型。
-- 用户明确要求 AI 生图或改图时，改用 [../image-gen/SKILL.md](../image-gen/SKILL.md)，并按 mod-skills 的 `dst-texture-style` 把风格要求写进提示词。
+- 生成或改画模组贴图时，按[生成/编辑位图](../image-gen/SKILL.md)使用 ImageGen 生成位图素材，并按 mod-skills 的 `dst-texture-style` 把风格要求写进提示词。根据三视图制作角色贴图时，将三视图作为参考，按需要生成各朝向和透明分件。
+- SVG、Canvas 和其他程序绘图仅在用户明确要求相应画源时用于绘制贴图主体。生图后的裁剪、对齐、合成预览和打包可以用脚本完成。维护既有 Canvas 画源或校样时，参照[饥荒手绘美术](../dst-canvas-art/SKILL.md)。
 - 解析、转换 `.tex`、`build.bin`、`anim.bin`，或打包图集，用 [../dst-asset-tools/SKILL.md](../dst-asset-tools/SKILL.md)。
 
 ## 全局对象访问

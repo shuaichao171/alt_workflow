@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    "catalog.json": "a4616927c0f5871069d37e481aef6a1640a9682758409c8aeccbd5e97d39e3d9",
+    "roster_plan.json": "a4f0fd1638446bc8ee275000b91ea4dcbec7e4ea0a166dacfb8f20f4ad156f4f",
+    "extraction_report.json": "c39f3688bf4ff16b13dc2a16bd0eabab059ac937ecc456fa8c3110f54a484d04",
+    "audit_summary.json": "28b9cc72d05744c1c8cf62eb8b94f8a8721b2fc716d7bd0bb7d4207e2faf47d3",
+    "_tools/audit_reference_library.py": "0f7b034bcdacb59ca6fd15c6ef78c3a8584e30115cac72f11f8d53b435fc869a",
+    "_tools/decode_dyn.py": "c646229a5c50d84a0b08e19155ddea1eac1fdc2edd1cadeb4c1a85e5de455e4b",
+    "_tools/decode_dyn_LICENSE.txt": "ac3a3933ecd605d1ad221ffc46a4b457b1e4fce6dc51d67071d6f13454a688da",
+    "_tools/decode_dyn_sources.txt": "5719e0b7f01afe688e076922072c33eb45d1ba7fb8dc231a81ff187ecec89cac",
+    "_tools/decode_dyn_validation.json": "2df4b30a5c83e90f25ecfa92ec7fd3489a715bd89d59d6ee9dfb52c30dca91e4",
+    "_tools/export_character_library.py": "1422a866e49e575fc2df8f48d299f196dd098141a918be7c7510ec1e40f49b18",
+    "_tools/finalize_reference_library.py": "9967972c4fc336277a459efddb362689134564b4494d243aa8a66823a3991cd2"
+  }
+}

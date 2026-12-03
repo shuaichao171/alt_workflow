@@ -1,0 +1,39 @@
+{
+  "character_id": "wurt",
+  "build": "wurt",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/wurt.zip",
+    "zip_sha256": "c9d7749574209546f23d6162c401bb9792539aed14e6faac93e259df52ec5bd0",
+    "zip_bytes": 13353,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/wurt.dyn",
+    "texture_sha256": "395f5b183529d9f1638a1aa87281c1cfb866f96cdcafdc09064a1d2106c8511e",
+    "texture_bytes": 473083
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 20685,
+      "skin_prefab": "wurt_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/wurt.zip",
+  "normalized_sha256": "1d8589c4868971d22d24cb6f2b502e812c9b92f08d2f363c40645243a17ac1e8",
+  "material_count": 1,
+  "symbol_count": 14,
+  "source_frames": 140,
+  "expanded_frames": 146,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 146,
+  "warnings": [],
+  "scml": "wurt.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

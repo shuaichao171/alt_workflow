@@ -1,0 +1,1997 @@
+{
+  "schema_version": 1,
+  "scope": "Installed DST official playable roster, default non-collection skins and naturally reachable base forms; default ghosts and beard-growth overlays included. Items, skill FX, companion creatures and cosmetic skins excluded.",
+  "source_snapshot": {
+    "scripts_zip": "databundles/scripts.zip",
+    "scripts_sha256": "c29a5b6965c713665eaee2fd24cc18a1c499ae5569a3d93fe4b71dec062f07ba",
+    "dynamic_archive": "databundles/anim_dynamic.zip",
+    "dynamic_archive_sha256": "5083ed9dda8d2c2821684ba9cdb7a6a14ec0fd9aff26aa0325020bc7b907defd"
+  },
+  "roster_evidence": {
+    "source_member": "scripts/constants.lua",
+    "start_line": 444,
+    "end_line": 465,
+    "field": "DST_CHARACTERLIST",
+    "hidden_character_note": {
+      "source_member": "scripts/constants.lua",
+      "start_line": 467,
+      "end_line": 471,
+      "field": "SEAMLESSSWAP_CHARACTERLIST"
+    }
+  },
+  "counts": {
+    "default": 19,
+    "state": 11,
+    "ghost": 22,
+    "overlay": 2,
+    "characters": 19,
+    "builds": 54
+  },
+  "characters": [
+    {
+      "id": "wilson",
+      "roster_line": 446,
+      "hidden_internal": false,
+      "default_skin_prefab": "wilson_none",
+      "builds": [
+        "ghost_wilson_build",
+        "wilson",
+        "beard"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 446,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "willow",
+      "roster_line": 447,
+      "hidden_internal": false,
+      "default_skin_prefab": "willow_none",
+      "builds": [
+        "ghost_willow_build",
+        "willow"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 447,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wolfgang",
+      "roster_line": 448,
+      "hidden_internal": false,
+      "default_skin_prefab": "wolfgang_none",
+      "builds": [
+        "ghost_wolfgang_build",
+        "wolfgang_mighty",
+        "wolfgang",
+        "wolfgang_skinny"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 448,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wendy",
+      "roster_line": 449,
+      "hidden_internal": false,
+      "default_skin_prefab": "wendy_none",
+      "builds": [
+        "ghost_wendy_build",
+        "wendy"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 449,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wx78",
+      "roster_line": 450,
+      "hidden_internal": false,
+      "default_skin_prefab": "wx78_none",
+      "builds": [
+        "ghost_wx78_build",
+        "wx78"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 450,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wickerbottom",
+      "roster_line": 451,
+      "hidden_internal": false,
+      "default_skin_prefab": "wickerbottom_none",
+      "builds": [
+        "ghost_wickerbottom_build",
+        "wickerbottom"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 451,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "woodie",
+      "roster_line": 452,
+      "hidden_internal": false,
+      "default_skin_prefab": "woodie_none",
+      "builds": [
+        "ghost_woodie_build",
+        "ghost_werebeaver_build",
+        "ghost_weregoose_build",
+        "ghost_weremoose_build",
+        "woodie",
+        "werebeaver_build",
+        "weregoose_build",
+        "weremoose_build"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 452,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wes",
+      "roster_line": 453,
+      "hidden_internal": false,
+      "default_skin_prefab": "wes_none",
+      "builds": [
+        "ghost_wes_build",
+        "wes"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 453,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "waxwell",
+      "roster_line": 454,
+      "hidden_internal": false,
+      "default_skin_prefab": "waxwell_none",
+      "builds": [
+        "ghost_waxwell_build",
+        "waxwell"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 454,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wathgrithr",
+      "roster_line": 455,
+      "hidden_internal": false,
+      "default_skin_prefab": "wathgrithr_none",
+      "builds": [
+        "ghost_wathgrithr_build",
+        "wathgrithr"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 455,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "webber",
+      "roster_line": 456,
+      "hidden_internal": false,
+      "default_skin_prefab": "webber_none",
+      "builds": [
+        "ghost_webber_build",
+        "webber",
+        "beard_silk"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 456,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "winona",
+      "roster_line": 457,
+      "hidden_internal": false,
+      "default_skin_prefab": "winona_none",
+      "builds": [
+        "ghost_winona_build",
+        "winona"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 457,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "warly",
+      "roster_line": 458,
+      "hidden_internal": false,
+      "default_skin_prefab": "warly_none",
+      "builds": [
+        "ghost_warly_build",
+        "warly"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 458,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wortox",
+      "roster_line": 459,
+      "hidden_internal": false,
+      "default_skin_prefab": "wortox_none",
+      "builds": [
+        "ghost_wortox_build",
+        "wortox"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 459,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wormwood",
+      "roster_line": 460,
+      "hidden_internal": false,
+      "default_skin_prefab": "wormwood_none",
+      "builds": [
+        "ghost_wormwood_build",
+        "wormwood",
+        "wormwood_stage_2",
+        "wormwood_stage_3",
+        "wormwood_stage_4"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 460,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wurt",
+      "roster_line": 461,
+      "hidden_internal": false,
+      "default_skin_prefab": "wurt_none",
+      "builds": [
+        "ghost_wurt",
+        "wurt",
+        "wurt_powerup"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 461,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "walter",
+      "roster_line": 462,
+      "hidden_internal": false,
+      "default_skin_prefab": "walter_none",
+      "builds": [
+        "ghost_walter",
+        "walter"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 462,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wanda",
+      "roster_line": 463,
+      "hidden_internal": false,
+      "default_skin_prefab": "wanda_none",
+      "builds": [
+        "ghost_wanda_build",
+        "wanda",
+        "wanda_old",
+        "wanda_young"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 463,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    },
+    {
+      "id": "wonkey",
+      "roster_line": 464,
+      "hidden_internal": true,
+      "default_skin_prefab": "wonkey_none",
+      "builds": [
+        "ghost_wonkey_build",
+        "wonkey"
+      ],
+      "evidence": [
+        {
+          "source_member": "scripts/constants.lua",
+          "line": 464,
+          "field": "DST_CHARACTERLIST"
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "character": "wilson",
+      "build": "ghost_wilson_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_wilson_build.zip",
+        "zip_sha256": "a62b2bf1deb5ab2e3c86f67b8e622f56e20c5beb721a1de1f2ff8cb0721652eb",
+        "zip_bytes": 251766,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 18206,
+          "skin_prefab": "wilson_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wilson_build",
+      "character_id": "wilson",
+      "source_type": "static",
+      "source_rel": "anim/ghost_wilson_build.zip"
+    },
+    {
+      "character": "wilson",
+      "build": "wilson",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/wilson.zip",
+        "zip_sha256": "ca0e14b244a1ea4da0866638d68668895e2ef747b60550f49b71d1a64fbe645b",
+        "zip_bytes": 402172,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 18206,
+          "skin_prefab": "wilson_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wilson",
+      "character_id": "wilson",
+      "source_type": "static",
+      "source_rel": "anim/wilson.zip"
+    },
+    {
+      "character": "willow",
+      "build": "ghost_willow_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_willow_build.zip",
+        "zip_sha256": "ccbc0a21e005fb85a9f06348cb8c6675d757320ba5b679a88f39311d6f7d2371",
+        "zip_bytes": 253158,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 17904,
+          "skin_prefab": "willow_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_willow_build",
+      "character_id": "willow",
+      "source_type": "static",
+      "source_rel": "anim/ghost_willow_build.zip"
+    },
+    {
+      "character": "willow",
+      "build": "willow",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/willow.zip",
+        "zip_sha256": "3ccb7c84c19568581dc646915bdab76dd99c8da85c3fd020214685d6f7a7cfab",
+        "zip_bytes": 394974,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 17904,
+          "skin_prefab": "willow_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "willow",
+      "character_id": "willow",
+      "source_type": "static",
+      "source_rel": "anim/willow.zip"
+    },
+    {
+      "character": "wolfgang",
+      "build": "ghost_wolfgang_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_wolfgang_build.zip",
+        "zip_sha256": "63b6c2ca9a3ab49e25b8f2a1c86672df8a8d65eb54e42179de6667385228049e",
+        "zip_bytes": 251475,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19277,
+          "skin_prefab": "wolfgang_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wolfgang_build",
+      "character_id": "wolfgang",
+      "source_type": "static",
+      "source_rel": "anim/ghost_wolfgang_build.zip"
+    },
+    {
+      "character": "wolfgang",
+      "build": "wolfgang_mighty",
+      "kind": "state",
+      "mode": "mighty_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/wolfgang_mighty.zip",
+        "zip_sha256": "c8e12ad9c480ddb454ffabd8ab5bf16e77dc8e60b3447e10ca11115fa6866be0",
+        "zip_bytes": 479240,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19277,
+          "skin_prefab": "wolfgang_none",
+          "skin_mode": "mighty_skin"
+        }
+      ],
+      "name": "wolfgang_mighty",
+      "character_id": "wolfgang",
+      "source_type": "static",
+      "source_rel": "anim/wolfgang_mighty.zip"
+    },
+    {
+      "character": "wolfgang",
+      "build": "wolfgang",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/wolfgang.zip",
+        "zip_sha256": "1f8bf0e22c00e5665e98908c9b918c39deffff6865efc8e523adf289b81db351",
+        "zip_bytes": 413776,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19277,
+          "skin_prefab": "wolfgang_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wolfgang",
+      "character_id": "wolfgang",
+      "source_type": "static",
+      "source_rel": "anim/wolfgang.zip"
+    },
+    {
+      "character": "wolfgang",
+      "build": "wolfgang_skinny",
+      "kind": "state",
+      "mode": "wimpy_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/wolfgang_skinny.zip",
+        "zip_sha256": "3518ba14bbc2aac032c57bfeb69d01a2116a24bb5593a6cdfe0152de95be44ad",
+        "zip_bytes": 379990,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19277,
+          "skin_prefab": "wolfgang_none",
+          "skin_mode": "wimpy_skin"
+        }
+      ],
+      "name": "wolfgang_skinny",
+      "character_id": "wolfgang",
+      "source_type": "static",
+      "source_rel": "anim/wolfgang_skinny.zip"
+    },
+    {
+      "character": "wendy",
+      "build": "ghost_wendy_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_wendy_build.zip",
+        "zip_sha256": "24e4760a9e9a99bda7698cd333ae5af287a2bee40353a969530c1a0bdd0c8655",
+        "zip_bytes": 251954,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 16773,
+          "skin_prefab": "wendy_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wendy_build",
+      "character_id": "wendy",
+      "source_type": "static",
+      "source_rel": "anim/ghost_wendy_build.zip"
+    },
+    {
+      "character": "wendy",
+      "build": "wendy",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/wendy.zip",
+        "zip_sha256": "506d45100f59d29ad2a90e4bd556ce88056a3666d9ba6fc3769318076c21c807",
+        "zip_bytes": 425039,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 16773,
+          "skin_prefab": "wendy_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wendy",
+      "character_id": "wendy",
+      "source_type": "static",
+      "source_rel": "anim/wendy.zip"
+    },
+    {
+      "character": "wx78",
+      "build": "ghost_wx78_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_wx78_build.zip",
+        "zip_sha256": "e1fc4945c969a7249a5b2dc9517dd20c9d3f71a2d0935cded02aef43a178ec4c",
+        "zip_bytes": 182740,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 21232,
+          "skin_prefab": "wx78_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wx78_build",
+      "character_id": "wx78",
+      "source_type": "static",
+      "source_rel": "anim/ghost_wx78_build.zip"
+    },
+    {
+      "character": "wx78",
+      "build": "wx78",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/wx78.zip",
+        "zip_sha256": "959ae6b4e19e4feddfd7c9695f5d41d09d5186284c21605c0b492cdeca3da075",
+        "zip_bytes": 333661,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 21232,
+          "skin_prefab": "wx78_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wx78",
+      "character_id": "wx78",
+      "source_type": "static",
+      "source_rel": "anim/wx78.zip"
+    },
+    {
+      "character": "wickerbottom",
+      "build": "ghost_wickerbottom_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_wickerbottom_build.zip",
+        "zip_sha256": "7284d9d0d83032633482c9798baee7279ba2084f782d9477d04425be84db3c71",
+        "zip_bytes": 251301,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 17503,
+          "skin_prefab": "wickerbottom_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wickerbottom_build",
+      "character_id": "wickerbottom",
+      "source_type": "static",
+      "source_rel": "anim/ghost_wickerbottom_build.zip"
+    },
+    {
+      "character": "wickerbottom",
+      "build": "wickerbottom",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/wickerbottom.zip",
+        "zip_sha256": "95285c32ec824b4529b492605d640ccd67b8da084e653ad115512982a6d866e4",
+        "zip_bytes": 465210,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 17503,
+          "skin_prefab": "wickerbottom_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wickerbottom",
+      "character_id": "wickerbottom",
+      "source_type": "static",
+      "source_rel": "anim/wickerbottom.zip"
+    },
+    {
+      "character": "woodie",
+      "build": "ghost_woodie_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_woodie_build.zip",
+        "zip_sha256": "4b9c07c59b6e4c806aef6f008658f24a5d54db579b2a9ba1bf1086586d49d1f6",
+        "zip_bytes": 322245,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19799,
+          "skin_prefab": "woodie_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_woodie_build",
+      "character_id": "woodie",
+      "source_type": "static",
+      "source_rel": "anim/ghost_woodie_build.zip"
+    },
+    {
+      "character": "woodie",
+      "build": "ghost_werebeaver_build",
+      "kind": "ghost",
+      "mode": "ghost_werebeaver_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_werebeaver_build.zip",
+        "zip_sha256": "a61048cec5a35409f25c759b945e954af34b0dbeb9dafa01591a7e821ace8e0a",
+        "zip_bytes": 312244,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19799,
+          "skin_prefab": "woodie_none",
+          "skin_mode": "ghost_werebeaver_skin"
+        }
+      ],
+      "name": "ghost_werebeaver_build",
+      "character_id": "woodie",
+      "source_type": "static",
+      "source_rel": "anim/ghost_werebeaver_build.zip"
+    },
+    {
+      "character": "woodie",
+      "build": "ghost_weregoose_build",
+      "kind": "ghost",
+      "mode": "ghost_weregoose_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/ghost_weregoose_build.zip",
+        "zip_sha256": "3dbb7b099eb6aea9a884bfaf051b316d1fbd1906b17ea00642ae74f6e3593e5d",
+        "zip_bytes": 20855,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/ghost_weregoose_build.dyn",
+        "texture_sha256": "b06a87ee971d1401372fc86a3763e6e03238dc8208aea05efcd66b7d1756e687",
+        "texture_bytes": 976204
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19799,
+          "skin_prefab": "woodie_none",
+          "skin_mode": "ghost_weregoose_skin"
+        }
+      ],
+      "name": "ghost_weregoose_build",
+      "character_id": "woodie",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/ghost_weregoose_build.zip"
+    },
+    {
+      "character": "woodie",
+      "build": "ghost_weremoose_build",
+      "kind": "ghost",
+      "mode": "ghost_weremoose_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/ghost_weremoose_build.zip",
+        "zip_sha256": "5966544f8d99febc9c91bd179d425611c733c243daa1807790bbe130b2dad739",
+        "zip_bytes": 28265,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/ghost_weremoose_build.dyn",
+        "texture_sha256": "15e7ddfc3b1a96cb075bf73e4c330e0e1182c6cdb3ce78f3a04e5ee53d0f9346",
+        "texture_bytes": 1215033
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19799,
+          "skin_prefab": "woodie_none",
+          "skin_mode": "ghost_weremoose_skin"
+        }
+      ],
+      "name": "ghost_weremoose_build",
+      "character_id": "woodie",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/ghost_weremoose_build.zip"
+    },
+    {
+      "character": "woodie",
+      "build": "woodie",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/woodie.zip",
+        "zip_sha256": "3f488e57571a701dfab7bd3b6e635cead177294e8787a0c263e4810388b07150",
+        "zip_bytes": 433943,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19799,
+          "skin_prefab": "woodie_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "woodie",
+      "character_id": "woodie",
+      "source_type": "static",
+      "source_rel": "anim/woodie.zip"
+    },
+    {
+      "character": "woodie",
+      "build": "werebeaver_build",
+      "kind": "state",
+      "mode": "werebeaver_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/werebeaver_build.zip",
+        "zip_sha256": "6dfe093f4d26cd7582fdb15b7f2d9b3a4ffd408a9be7dc380539e90473a2a375",
+        "zip_bytes": 536796,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19799,
+          "skin_prefab": "woodie_none",
+          "skin_mode": "werebeaver_skin"
+        }
+      ],
+      "name": "werebeaver_build",
+      "character_id": "woodie",
+      "source_type": "static",
+      "source_rel": "anim/werebeaver_build.zip"
+    },
+    {
+      "character": "woodie",
+      "build": "weregoose_build",
+      "kind": "state",
+      "mode": "weregoose_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/weregoose_build.zip",
+        "zip_sha256": "635ef77e7174851d8417c1bf2ef4883c3cfdf12453ce95f0a788e543cb761b53",
+        "zip_bytes": 7447,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/weregoose_build.dyn",
+        "texture_sha256": "916d7ccbeddb4f9b90bf8585daee587289c548fdc09f586ac7b8622a0107f0ff",
+        "texture_bytes": 218421
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19799,
+          "skin_prefab": "woodie_none",
+          "skin_mode": "weregoose_skin"
+        }
+      ],
+      "name": "weregoose_build",
+      "character_id": "woodie",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/weregoose_build.zip"
+    },
+    {
+      "character": "woodie",
+      "build": "weremoose_build",
+      "kind": "state",
+      "mode": "weremoose_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/weremoose_build.zip",
+        "zip_sha256": "ac12b8719b9d9c774f15d2a607f23c56632edc2aed56a8ab0e2783c3e62b25b4",
+        "zip_bytes": 39431,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/weremoose_build.dyn",
+        "texture_sha256": "4c7556b1b549e84248ad91b3ec755bc90bf80744d8761f476b0c2e04a2068a5e",
+        "texture_bytes": 1467493
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19799,
+          "skin_prefab": "woodie_none",
+          "skin_mode": "weremoose_skin"
+        }
+      ],
+      "name": "weremoose_build",
+      "character_id": "woodie",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/weremoose_build.zip"
+    },
+    {
+      "character": "wes",
+      "build": "ghost_wes_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_wes_build.zip",
+        "zip_sha256": "cc4353b67fbd4ea23200228f4376e825ccaadc11a75e7dff2d7bad42bdfb85ac",
+        "zip_bytes": 249125,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 17114,
+          "skin_prefab": "wes_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wes_build",
+      "character_id": "wes",
+      "source_type": "static",
+      "source_rel": "anim/ghost_wes_build.zip"
+    },
+    {
+      "character": "wes",
+      "build": "wes",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/wes.zip",
+        "zip_sha256": "db1b45b0633b0a73b4ed3755852097ff6e95d22ed89acbf4151dc80d420b92b3",
+        "zip_bytes": 376921,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 17114,
+          "skin_prefab": "wes_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wes",
+      "character_id": "wes",
+      "source_type": "static",
+      "source_rel": "anim/wes.zip"
+    },
+    {
+      "character": "waxwell",
+      "build": "ghost_waxwell_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_waxwell_build.zip",
+        "zip_sha256": "2e052d93757641495669197158d7c931cf9d17bd1badda43b920b76899c800dd",
+        "zip_bytes": 273498,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 15987,
+          "skin_prefab": "waxwell_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_waxwell_build",
+      "character_id": "waxwell",
+      "source_type": "static",
+      "source_rel": "anim/ghost_waxwell_build.zip"
+    },
+    {
+      "character": "waxwell",
+      "build": "waxwell",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/waxwell.zip",
+        "zip_sha256": "309cb65319a3cd320476f51524cff66de656fd5c10eca35a47039a6bea92e2ba",
+        "zip_bytes": 306809,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 15987,
+          "skin_prefab": "waxwell_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "waxwell",
+      "character_id": "waxwell",
+      "source_type": "static",
+      "source_rel": "anim/waxwell.zip"
+    },
+    {
+      "character": "wathgrithr",
+      "build": "ghost_wathgrithr_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_wathgrithr_build.zip",
+        "zip_sha256": "d9e654f6c9e5ec75c3686e68553259bd742539e6bd76b83d4c6431a48751b793",
+        "zip_bytes": 250456,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 15594,
+          "skin_prefab": "wathgrithr_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wathgrithr_build",
+      "character_id": "wathgrithr",
+      "source_type": "static",
+      "source_rel": "anim/ghost_wathgrithr_build.zip"
+    },
+    {
+      "character": "wathgrithr",
+      "build": "wathgrithr",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/wathgrithr.zip",
+        "zip_sha256": "a31b173b5b514984e2fdab078a59eb837aef23bcef09aa896660f99978bc3828",
+        "zip_bytes": 383335,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 15594,
+          "skin_prefab": "wathgrithr_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wathgrithr",
+      "character_id": "wathgrithr",
+      "source_type": "static",
+      "source_rel": "anim/wathgrithr.zip"
+    },
+    {
+      "character": "webber",
+      "build": "ghost_webber_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_webber_build.zip",
+        "zip_sha256": "c3e9490340c56c502b7b05fec5cd798f3fc286de2444ab26d5bf2a085490252f",
+        "zip_bytes": 249719,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 16373,
+          "skin_prefab": "webber_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_webber_build",
+      "character_id": "webber",
+      "source_type": "static",
+      "source_rel": "anim/ghost_webber_build.zip"
+    },
+    {
+      "character": "webber",
+      "build": "webber",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/webber.zip",
+        "zip_sha256": "101ef47f7f91a2916607c501e18768792d21519844fe31633e6b1ab346860b27",
+        "zip_bytes": 398382,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 16373,
+          "skin_prefab": "webber_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "webber",
+      "character_id": "webber",
+      "source_type": "static",
+      "source_rel": "anim/webber.zip"
+    },
+    {
+      "character": "winona",
+      "build": "ghost_winona_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/ghost_winona_build.zip",
+        "zip_sha256": "95d06a045613247316fdbecb419ec361991a441d4375bb80ac824f99d554d632",
+        "zip_bytes": 251589,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 18659,
+          "skin_prefab": "winona_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_winona_build",
+      "character_id": "winona",
+      "source_type": "static",
+      "source_rel": "anim/ghost_winona_build.zip"
+    },
+    {
+      "character": "winona",
+      "build": "winona",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/winona.zip",
+        "zip_sha256": "9e5028ec86fc9fbaffb3c71b0fb79f2a39e9d211a76c82b66e942b4b613c35b4",
+        "zip_bytes": 371384,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 18659,
+          "skin_prefab": "winona_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "winona",
+      "character_id": "winona",
+      "source_type": "static",
+      "source_rel": "anim/winona.zip"
+    },
+    {
+      "character": "warly",
+      "build": "ghost_warly_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/ghost_warly_build.zip",
+        "zip_sha256": "35840600471a70e9b893aca14c058d7bf0d71a52d404dc45bf50a6a2de404a2c",
+        "zip_bytes": 19041,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/ghost_warly_build.dyn",
+        "texture_sha256": "646c00c68164c81d00d3107daabc0880d96d87a0e78862d392be171eb9dbd68d",
+        "texture_bytes": 777755
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 15217,
+          "skin_prefab": "warly_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_warly_build",
+      "character_id": "warly",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/ghost_warly_build.zip"
+    },
+    {
+      "character": "warly",
+      "build": "warly",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/warly.zip",
+        "zip_sha256": "99f6addc37e477896bff1b8b949ef00d4895f77fe7cefdbb47792d6ef0ad6554",
+        "zip_bytes": 10270,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/warly.dyn",
+        "texture_sha256": "ca0634811d401b0f002133906c1b53d264316aa103150793296b0c0c4e435ccc",
+        "texture_bytes": 466217
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 15217,
+          "skin_prefab": "warly_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "warly",
+      "character_id": "warly",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/warly.zip"
+    },
+    {
+      "character": "wortox",
+      "build": "ghost_wortox_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/ghost_wortox_build.zip",
+        "zip_sha256": "60bf47d658c4c87b353d0ee2852063e04cd8e70d00c447f31a5da275f6ba976e",
+        "zip_bytes": 19657,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/ghost_wortox_build.dyn",
+        "texture_sha256": "e334520618c21107c8f942fb272097238f9e9376a7a48cf989f20384d8c877f0",
+        "texture_bytes": 778066
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20448,
+          "skin_prefab": "wortox_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wortox_build",
+      "character_id": "wortox",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/ghost_wortox_build.zip"
+    },
+    {
+      "character": "wortox",
+      "build": "wortox",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wortox.zip",
+        "zip_sha256": "b4f2cda8e9156542b6166f7a552b907f4fc7909704766e7a02cf025cdcf15da8",
+        "zip_bytes": 11596,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wortox.dyn",
+        "texture_sha256": "ba01b73fabeffbbbe07db496872dd99fb12145c790ef7ecce6a2fa64a4ec5712",
+        "texture_bytes": 452800
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20448,
+          "skin_prefab": "wortox_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wortox",
+      "character_id": "wortox",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wortox.zip"
+    },
+    {
+      "character": "wormwood",
+      "build": "ghost_wormwood_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/ghost_wormwood_build.zip",
+        "zip_sha256": "9ca616bf2a43f9e726e6a5c3bc2f8f4125ed5601357881380712f0b9490bab4a",
+        "zip_bytes": 19492,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/ghost_wormwood_build.dyn",
+        "texture_sha256": "f014824b3f1af9dfff3c96d38860c2a0e0cd16201926b0fa4f974cea464a2b84",
+        "texture_bytes": 768884
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20127,
+          "skin_prefab": "wormwood_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wormwood_build",
+      "character_id": "wormwood",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/ghost_wormwood_build.zip"
+    },
+    {
+      "character": "wormwood",
+      "build": "wormwood",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wormwood.zip",
+        "zip_sha256": "7fd08b4c05ca836aee0302c06ed542af11ebd1ec90937784365d8c7bb9b157a1",
+        "zip_bytes": 14309,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wormwood.dyn",
+        "texture_sha256": "38941752c276a9af03d887e74c29d4a4c7ca7c00eae4c879d8e6286be6358580",
+        "texture_bytes": 447437
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20127,
+          "skin_prefab": "wormwood_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wormwood",
+      "character_id": "wormwood",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wormwood.zip"
+    },
+    {
+      "character": "wormwood",
+      "build": "wormwood_stage_2",
+      "kind": "state",
+      "mode": "stage_2",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wormwood_stage_2.zip",
+        "zip_sha256": "c84ab5c900b19f8f209187977261142a28e4d55f70563477886f4c6b8108904d",
+        "zip_bytes": 13651,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wormwood_stage_2.dyn",
+        "texture_sha256": "763487f5e2669384de1591156df49360008cd705a398e7fcd43c6e95249ee65d",
+        "texture_bytes": 439791
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20127,
+          "skin_prefab": "wormwood_none",
+          "skin_mode": "stage_2"
+        }
+      ],
+      "name": "wormwood_stage_2",
+      "character_id": "wormwood",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wormwood_stage_2.zip"
+    },
+    {
+      "character": "wormwood",
+      "build": "wormwood_stage_3",
+      "kind": "state",
+      "mode": "stage_3",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wormwood_stage_3.zip",
+        "zip_sha256": "51e3becceb94e6cd29fe5b0b8df9639026094afba9886d5d83eb208f2101bbd2",
+        "zip_bytes": 14692,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wormwood_stage_3.dyn",
+        "texture_sha256": "3f8a28b4af4b240cdc74dec5f22215c90a1425e8330f0d168eaec17baedf2134",
+        "texture_bytes": 522968
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20127,
+          "skin_prefab": "wormwood_none",
+          "skin_mode": "stage_3"
+        }
+      ],
+      "name": "wormwood_stage_3",
+      "character_id": "wormwood",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wormwood_stage_3.zip"
+    },
+    {
+      "character": "wormwood",
+      "build": "wormwood_stage_4",
+      "kind": "state",
+      "mode": "stage_4",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wormwood_stage_4.zip",
+        "zip_sha256": "35c4dc8aa785abba6564364693e4be95c2a74454005cd1cb1b8e7b7905b2172f",
+        "zip_bytes": 13967,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wormwood_stage_4.dyn",
+        "texture_sha256": "8fdceaa147d6f4b8e040cfd2742e7c898384abed1fee265c554134949e039a9f",
+        "texture_bytes": 508573
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20127,
+          "skin_prefab": "wormwood_none",
+          "skin_mode": "stage_4"
+        }
+      ],
+      "name": "wormwood_stage_4",
+      "character_id": "wormwood",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wormwood_stage_4.zip"
+    },
+    {
+      "character": "wurt",
+      "build": "ghost_wurt",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/ghost_wurt.zip",
+        "zip_sha256": "46ae3767cb96aefbf7da2adae2ca47f6c608b50c0776eaad5596a571b667df4e",
+        "zip_bytes": 19482,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/ghost_wurt.dyn",
+        "texture_sha256": "da85909b2a019f579ebc3509a312c275616b25784a0df064b0e7f0c1cd92827a",
+        "texture_bytes": 775133
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20685,
+          "skin_prefab": "wurt_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wurt",
+      "character_id": "wurt",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/ghost_wurt.zip"
+    },
+    {
+      "character": "wurt",
+      "build": "wurt",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wurt.zip",
+        "zip_sha256": "c9d7749574209546f23d6162c401bb9792539aed14e6faac93e259df52ec5bd0",
+        "zip_bytes": 13353,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wurt.dyn",
+        "texture_sha256": "395f5b183529d9f1638a1aa87281c1cfb866f96cdcafdc09064a1d2106c8511e",
+        "texture_bytes": 473083
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20685,
+          "skin_prefab": "wurt_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wurt",
+      "character_id": "wurt",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wurt.zip"
+    },
+    {
+      "character": "wurt",
+      "build": "wurt_powerup",
+      "kind": "state",
+      "mode": "powerup",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wurt_powerup.zip",
+        "zip_sha256": "1887136294b55ef4d4382b7d847f094da2c32cbde855b4eac704d5571e720ed0",
+        "zip_bytes": 12918,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wurt_powerup.dyn",
+        "texture_sha256": "ae00865745cdcd6a6466d614dd7e2d5e3ec14e7defc9960cb4ec1d8a0d6e47f3",
+        "texture_bytes": 468699
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 20685,
+          "skin_prefab": "wurt_none",
+          "skin_mode": "powerup"
+        }
+      ],
+      "name": "wurt_powerup",
+      "character_id": "wurt",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wurt_powerup.zip"
+    },
+    {
+      "character": "walter",
+      "build": "ghost_walter",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/ghost_walter.zip",
+        "zip_sha256": "89a8a4e8db3812dd76aff98af7486d1b6c8e5d9c9fa70e87c62488c2d6046886",
+        "zip_bytes": 19783,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/ghost_walter.dyn",
+        "texture_sha256": "795c1ad05d9699ab0e2987917acb89caa27003d5fe3fa1d16fd183868e2b5987",
+        "texture_bytes": 777030
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 14444,
+          "skin_prefab": "walter_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_walter",
+      "character_id": "walter",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/ghost_walter.zip"
+    },
+    {
+      "character": "walter",
+      "build": "walter",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/walter.zip",
+        "zip_sha256": "94318b486cd39ed3b4c2fb44107e8f3433f16d53aa273550119ae1287d254f48",
+        "zip_bytes": 11709,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/walter.dyn",
+        "texture_sha256": "429dfec0739b12d254e8f24b472ca942ef010351619e35fd28f44bca7d1efbad",
+        "texture_bytes": 441684
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 14444,
+          "skin_prefab": "walter_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "walter",
+      "character_id": "walter",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/walter.zip"
+    },
+    {
+      "character": "wanda",
+      "build": "ghost_wanda_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/ghost_wanda_build.zip",
+        "zip_sha256": "a9333d1ca1b504e499abb6ccff9084c53db7056cc58c031c0a998d51f73c93dc",
+        "zip_bytes": 19418,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/ghost_wanda_build.dyn",
+        "texture_sha256": "17351e33deff6f6a28712b666d8f8f6c1fe300251e85de0d0cd41885be38744c",
+        "texture_bytes": 816532
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 14850,
+          "skin_prefab": "wanda_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wanda_build",
+      "character_id": "wanda",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/ghost_wanda_build.zip"
+    },
+    {
+      "character": "wanda",
+      "build": "wanda",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wanda.zip",
+        "zip_sha256": "76f06f18ed7a496a11b567fa374980dfc75c939c9023e57a4dbd0218b6ada654",
+        "zip_bytes": 13002,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wanda.dyn",
+        "texture_sha256": "a9a0bdfa4ccb83f36b11cdad6e46e3c475821a4405f364d7ecaa7cb43b885cba",
+        "texture_bytes": 495279
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 14850,
+          "skin_prefab": "wanda_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wanda",
+      "character_id": "wanda",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wanda.zip"
+    },
+    {
+      "character": "wanda",
+      "build": "wanda_old",
+      "kind": "state",
+      "mode": "old_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wanda_old.zip",
+        "zip_sha256": "fc8f1b908147e8b7788c669afe8cc6dc4fc605bbc374d57284526cc740de5899",
+        "zip_bytes": 13717,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wanda_old.dyn",
+        "texture_sha256": "549401cbdafc83a354b89017e97d0c22f0a4225ddf3eb1cfce8f19f9e8de116a",
+        "texture_bytes": 579045
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 14850,
+          "skin_prefab": "wanda_none",
+          "skin_mode": "old_skin"
+        }
+      ],
+      "name": "wanda_old",
+      "character_id": "wanda",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wanda_old.zip"
+    },
+    {
+      "character": "wanda",
+      "build": "wanda_young",
+      "kind": "state",
+      "mode": "young_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wanda_young.zip",
+        "zip_sha256": "9b27587fd5f189530efe8b1589374125cfd4eede99ac9bff025347b9fdc25e31",
+        "zip_bytes": 12996,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wanda_young.dyn",
+        "texture_sha256": "b8454f5b2fe57db1f1d3255c54106d4c363a9729b4027c76069e505684793f25",
+        "texture_bytes": 469090
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 14850,
+          "skin_prefab": "wanda_none",
+          "skin_mode": "young_skin"
+        }
+      ],
+      "name": "wanda_young",
+      "character_id": "wanda",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wanda_young.zip"
+    },
+    {
+      "character": "wonkey",
+      "build": "ghost_wonkey_build",
+      "kind": "ghost",
+      "mode": "ghost_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/ghost_wonkey_build.zip",
+        "zip_sha256": "e6a489215eb55b30a0d5550996512ad93d2ed76d415e81d2b8de19dedd56ad0e",
+        "zip_bytes": 26267,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/ghost_wonkey_build.dyn",
+        "texture_sha256": "671ae65b2a5a7b6ece912346914ed8be27b36e0e44f0ba40cb0a33b228059086",
+        "texture_bytes": 795982
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19490,
+          "skin_prefab": "wonkey_none",
+          "skin_mode": "ghost_skin"
+        }
+      ],
+      "name": "ghost_wonkey_build",
+      "character_id": "wonkey",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/ghost_wonkey_build.zip"
+    },
+    {
+      "character": "wonkey",
+      "build": "wonkey",
+      "kind": "default",
+      "mode": "normal_skin",
+      "source": {
+        "storage": "nested_dynamic",
+        "archive_path": "databundles/anim_dynamic.zip",
+        "zip_member": "anim/dynamic/wonkey.zip",
+        "zip_sha256": "dc65da394b89d48257c6aca66a5251c8f2481495a9719671448e16891f24f442",
+        "zip_bytes": 9938,
+        "zip_members": [
+          "build.bin"
+        ],
+        "texture_path": "anim/dynamic/wonkey.dyn",
+        "texture_sha256": "0f096f646c22a46122b070a090b0711c08d31a8e0d6b8e61836bfde65eae6718",
+        "texture_bytes": 395672
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/skinprefabs.lua",
+          "line": 19490,
+          "skin_prefab": "wonkey_none",
+          "skin_mode": "normal_skin"
+        }
+      ],
+      "name": "wonkey",
+      "character_id": "wonkey",
+      "source_type": "dynamic",
+      "source_rel": "anim/dynamic/wonkey.zip"
+    },
+    {
+      "character": "wilson",
+      "build": "beard",
+      "kind": "overlay",
+      "mode": "beard_growth",
+      "target_symbol": "beard",
+      "source_symbols": [
+        "beard_short",
+        "beard_medium",
+        "beard_long"
+      ],
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/beard.zip",
+        "zip_sha256": "982d5197ef5fd1008932b5665a388b558a1df2fc4f08ec0d8358c8077adbf908",
+        "zip_bytes": 167175,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/wilson.lua",
+          "line": 105,
+          "call": "inst.AnimState:OverrideSymbol(\"beard\", \"beard\", \"beard_short\")"
+        },
+        {
+          "source_member": "scripts/prefabs/wilson.lua",
+          "line": 115,
+          "call": "inst.AnimState:OverrideSymbol(\"beard\", \"beard\", \"beard_medium\")"
+        },
+        {
+          "source_member": "scripts/prefabs/wilson.lua",
+          "line": 125,
+          "call": "inst.AnimState:OverrideSymbol(\"beard\", \"beard\", \"beard_long\")"
+        }
+      ],
+      "name": "beard",
+      "character_id": "wilson",
+      "source_type": "static",
+      "source_rel": "anim/beard.zip"
+    },
+    {
+      "character": "webber",
+      "build": "beard_silk",
+      "kind": "overlay",
+      "mode": "beard_growth",
+      "target_symbol": "beard",
+      "source_symbols": [
+        "beardsilk_short",
+        "beardsilk_medium",
+        "beardsilk_long"
+      ],
+      "source": {
+        "storage": "file",
+        "zip_path": "anim/beard_silk.zip",
+        "zip_sha256": "9648a3ae6dcd064b650b4d6cb76a48505231ce366f45009348796eb3c2c8b7d9",
+        "zip_bytes": 74373,
+        "zip_members": [
+          "atlas-0.tex",
+          "build.bin"
+        ]
+      },
+      "evidence": [
+        {
+          "source_member": "scripts/prefabs/webber.lua",
+          "line": 75,
+          "call": "inst.AnimState:OverrideSymbol(\"beard\", \"beard_silk\", \"beardsilk_short\")"
+        },
+        {
+          "source_member": "scripts/prefabs/webber.lua",
+          "line": 84,
+          "call": "inst.AnimState:OverrideSymbol(\"beard\", \"beard_silk\", \"beardsilk_medium\")"
+        },
+        {
+          "source_member": "scripts/prefabs/webber.lua",
+          "line": 93,
+          "call": "inst.AnimState:OverrideSymbol(\"beard\", \"beard_silk\", \"beardsilk_long\")"
+        }
+      ],
+      "name": "beard_silk",
+      "character_id": "webber",
+      "source_type": "static",
+      "source_rel": "anim/beard_silk.zip"
+    }
+  ],
+  "notes": [
+    "Sources are read from installed databundles/scripts.zip, not the older loose scripts directory.",
+    "Dynamic package ZIP members contain build.bin; texture_path identifies the separately stored .dyn container needed to recover the atlases.",
+    "Skin modes are mapped from the official character_none prefab skins table; filename-prefix matching is not used.",
+    "Wanda normal_skin is wanda; age states are wanda_young and wanda_old.",
+    "Wormwood bloom stages are full state builds rather than optional overlays.",
+    "Wurt normal/powerup mapping comes from wurt_none. Do not replace wurt_powerup with the legacy fallback string wurt_stage2.",
+    "Ghost builds are kept as kind=ghost and not confused with living character anatomy.",
+    "Shared core player animations, item-held symbols and skill FX are not included in this texture-only roster."
+  ]
+}

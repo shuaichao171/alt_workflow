@@ -1,0 +1,36 @@
+{
+  "character_id": "wilson",
+  "build": "wilson",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/wilson.zip",
+    "zip_sha256": "ca0e14b244a1ea4da0866638d68668895e2ef747b60550f49b71d1a64fbe645b",
+    "zip_bytes": 402172,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 18206,
+      "skin_prefab": "wilson_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/wilson.zip",
+  "normalized_sha256": "6495aa1f8aab6b342c806a3aef23b32e9b352f161b55e39cd6863fa50af6b6de",
+  "material_count": 1,
+  "symbol_count": 15,
+  "source_frames": 132,
+  "expanded_frames": 132,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 132,
+  "warnings": [],
+  "scml": "wilson.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

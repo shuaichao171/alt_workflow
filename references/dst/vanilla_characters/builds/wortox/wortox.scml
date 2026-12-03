@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='utf-8'?>
+<spriter_data scml_version="1.0" generator="dst-asset-tools" generator_version="1">
+	<folder id="0" name="arm_lower" dst_hash="344763966">
+		<file id="0" name="arm_lower/arm_lower-0.png" width="23" height="51" pivot_x="0.5391304389290188" pivot_y="0.8294117497462852" />
+		<file id="1" name="arm_lower/arm_lower-1.png" width="24" height="65" pivot_x="0.5395833253860474" pivot_y="0.8496153904841497" />
+		<file id="2" name="arm_lower/arm_lower-2.png" width="61" height="36" pivot_x="0.7723360530665664" pivot_y="0.6731770833333333" />
+		<file id="3" name="arm_lower/arm_lower-3.png" width="23" height="51" pivot_x="0.5391304389290188" pivot_y="0.8294117497462852" />
+		<file id="4" name="arm_lower/arm_lower-4.png" width="24" height="65" pivot_x="0.5395833253860474" pivot_y="0.8496153904841497" />
+		<file id="5" name="arm_lower/arm_lower-5.png" width="22" height="52" pivot_x="0.5181818319992586" pivot_y="0.7548076923076923" />
+		<file id="6" name="arm_lower/arm_lower-6.png" width="60" height="35" pivot_x="0.7793750127156576" pivot_y="0.7414285932268415" />
+	</folder>
+	<folder id="1" name="hand" dst_hash="385272047">
+		<file id="0" name="hand/hand-0.png" width="45" height="41" pivot_x="0.5105555421776242" pivot_y="0.8189024343723204" />
+		<file id="1" name="hand/hand-1.png" width="57" height="47" pivot_x="0.4609649139538146" pivot_y="0.8175531955475503" />
+		<file id="2" name="hand/hand-2.png" width="48" height="43" pivot_x="0.47343750049670535" pivot_y="0.7726744274760402" />
+		<file id="3" name="hand/hand-3.png" width="45" height="40" pivot_x="0.5394444439146254" pivot_y="0.7775000095367431" />
+		<file id="4" name="hand/hand-4.png" width="61" height="53" pivot_x="0.43811475253496013" pivot_y="0.8316830329175265" />
+		<file id="5" name="hand/hand-5.png" width="48" height="38" pivot_x="0.5333333114782969" pivot_y="0.7934210425929019" />
+		<file id="6" name="hand/hand-6.png" width="63" height="56" pivot_x="0.7559523809523809" pivot_y="0.8696428707667759" />
+		<file id="7" name="hand/hand-7.png" width="59" height="55" pivot_x="0.33008475222830047" pivot_y="0.8900000138716264" />
+		<file id="8" name="hand/hand-8.png" width="46" height="57" pivot_x="0.20543477846228558" pivot_y="0.8846491094221148" />
+		<file id="9" name="hand/hand-9.png" width="60" height="44" pivot_x="0.3285416603088379" pivot_y="0.7937500043348833" />
+		<file id="10" name="hand/hand-10.png" width="56" height="62" pivot_x="0.421205392905644" pivot_y="0.8087701489848476" />
+		<file id="11" name="hand/hand-11.png" width="45" height="41" pivot_x="0.5105555421776242" pivot_y="0.8189024343723204" />
+		<file id="12" name="hand/hand-12.png" width="57" height="47" pivot_x="0.4609649139538146" pivot_y="0.8175531955475503" />
+		<file id="13" name="hand/hand-13.png" width="74" height="68" pivot_x="0.5895270141395362" pivot_y="0.8483455882352942" />
+		<file id="14" name="hand/hand-14.png" width="61" height="53" pivot_x="0.43811475253496013" pivot_y="0.8316830329175265" />
+		<file id="15" name="hand/hand-15.png" width="91" height="157" pivot_x="0.4085164960924086" pivot_y="0.9553934571090018" />
+		<file id="16" name="hand/hand-16.png" width="46" height="57" pivot_x="0.20543477846228558" pivot_y="0.8846491094221148" />
+		<file id="17" name="hand/hand-17.png" width="74" height="68" pivot_x="0.5895270141395362" pivot_y="0.8483455882352942" />
+		<file id="18" name="hand/hand-18.png" width="60" height="60" pivot_x="0.5454166650772094" pivot_y="0.6162499984105427" />
+		<file id="19" name="hand/hand-19.png" width="74" height="55" pivot_x="0.473479730051917" pivot_y="0.47522727359424943" />
+	</folder>
+	<folder id="2" name="torso" dst_hash="740660083">
+		<file id="0" name="torso/torso-0.png" width="74" height="78" pivot_x="0.4978040742713052" pivot_y="-0.01891023684770632" />
+		<file id="1" name="torso/torso-1.png" width="77" height="79" pivot_x="0.5795454421600739" pivot_y="0.002531655227081653" />
+		<file id="2" name="torso/torso-2.png" width="76" height="77" pivot_x="0.4069078846981651" pivot_y="-0.016152617219206578" />
+		<file id="3" name="torso/torso-3.png" width="70" height="78" pivot_x="0.44089285986764093" pivot_y="-0.10624998043744993" />
+		<file id="4" name="torso/torso-4.png" width="85" height="79" pivot_x="0.3372058868408203" pivot_y="-0.09430380712581576" />
+		<file id="5" name="torso/torso-5.png" width="76" height="84" pivot_x="0.5746710425929019" pivot_y="-0.0994047437395369" />
+		<file id="6" name="torso/torso-6.png" width="63" height="83" pivot_x="0.5071428697260599" pivot_y="-0.06671684908579634" />
+		<file id="7" name="torso/torso-7.png" width="78" height="82" pivot_x="0.6362179487179487" pivot_y="-0.07347562836437693" />
+		<file id="8" name="torso/torso-8.png" width="75" height="83" pivot_x="0.4578333346048991" pivot_y="-0.06890060240963858" />
+		<file id="9" name="torso/torso-9.png" width="85" height="66" pivot_x="0.4117647058823529" pivot_y="0.37045455701423413" />
+		<file id="10" name="torso/torso-10.png" width="70" height="77" pivot_x="0.5403571571622576" pivot_y="0.016477262818968108" />
+	</folder>
+	<folder id="3" name="torso_pelvis_wide" dst_hash="776729181">
+		<file id="0" name="torso_pelvis_wide/torso_pelvis_wide-0.png" width="64" height="43" pivot_x="0.50390625" pivot_y="0.4139534872631694" />
+		<file id="1" name="torso_pelvis_wide/torso_pelvis_wide-1.png" width="67" height="48" pivot_x="0.46977611797959057" pivot_y="0.3989583353201548" />
+		<file id="2" name="torso_pelvis_wide/torso_pelvis_wide-2.png" width="67" height="48" pivot_x="0.512499994306422" pivot_y="0.3781250218550364" />
+		<file id="3" name="torso_pelvis_wide/torso_pelvis_wide-3.png" width="62" height="44" pivot_x="0.5" pivot_y="0.3829545432871039" />
+		<file id="4" name="torso_pelvis_wide/torso_pelvis_wide-4.png" width="60" height="46" pivot_x="0.5" pivot_y="0.3739130393318508" />
+		<file id="5" name="torso_pelvis_wide/torso_pelvis_wide-5.png" width="61" height="46" pivot_x="0.5114754233203951" pivot_y="0.35461956521739135" />
+		<file id="6" name="torso_pelvis_wide/torso_pelvis_wide-6.png" width="63" height="47" pivot_x="0.5079365079365079" pivot_y="0.37765957446808507" />
+		<file id="7" name="torso_pelvis_wide/torso_pelvis_wide-7.png" width="65" height="48" pivot_x="0.521730769597567" pivot_y="0.37187499801317847" />
+		<file id="8" name="torso_pelvis_wide/torso_pelvis_wide-8.png" width="67" height="48" pivot_x="0.5645522359591811" pivot_y="0.38125000397364295" />
+		<file id="9" name="torso_pelvis_wide/torso_pelvis_wide-9.png" width="67" height="65" pivot_x="0.5225746275773689" pivot_y="0.36423078683706434" />
+		<file id="10" name="torso_pelvis_wide/torso_pelvis_wide-10.png" width="66" height="60" pivot_x="0.4791666666666667" pivot_y="0.3570833206176758" />
+	</folder>
+	<folder id="4" name="leg" dst_hash="898868142">
+		<file id="0" name="leg/leg-0.png" width="25" height="58" pivot_x="0.64" pivot_y="0.8375000131541285" />
+		<file id="1" name="leg/leg-1.png" width="24" height="57" pivot_x="0.5885416666666666" pivot_y="0.8442982456140351" />
+		<file id="2" name="leg/leg-2.png" width="22" height="57" pivot_x="0.5443181991577148" pivot_y="0.8697368554901659" />
+		<file id="3" name="leg/leg-3.png" width="23" height="59" pivot_x="0.6934782525767451" pivot_y="0.8955508409920385" />
+		<file id="4" name="leg/leg-4.png" width="44" height="42" pivot_x="0.7272727272727273" pivot_y="0.8842262086414155" />
+		<file id="5" name="leg/leg-5.png" width="21" height="59" pivot_x="0.6369047619047619" pivot_y="0.8989406844316903" />
+		<file id="6" name="leg/leg-6.png" width="44" height="49" pivot_x="0.8863636363636364" pivot_y="0.7211712233874263" />
+		<file id="7" name="leg/leg-7.png" width="37" height="42" pivot_x="0.6722972972972973" pivot_y="0.8102678571428572" />
+		<file id="8" name="leg/leg-8.png" width="28" height="57" pivot_x="0.49107142857142855" pivot_y="0.881578947368421" />
+		<file id="9" name="leg/leg-9.png" width="25" height="58" pivot_x="0.64" pivot_y="0.8375000131541285" />
+		<file id="10" name="leg/leg-10.png" width="25" height="58" pivot_x="0.64" pivot_y="0.8375000131541285" />
+	</folder>
+	<folder id="5" name="headbase_hat" dst_hash="1111815181">
+		<file id="0" name="headbase_hat/headbase_hat-0.png" width="225" height="194" pivot_x="0.5285555521647135" pivot_y="0.2123711379532961" />
+		<file id="1" name="headbase_hat/headbase_hat-1.png" width="203" height="187" pivot_x="0.6038177377484703" pivot_y="0.19919786096256686" />
+		<file id="2" name="headbase_hat/headbase_hat-2.png" width="225" height="194" pivot_x="0.5285555521647135" pivot_y="0.2122422641085595" />
+		<file id="3" name="headbase_hat/headbase_hat-3.png" width="225" height="192" pivot_x="0.5285555521647135" pivot_y="0.21438801288604736" />
+	</folder>
+	<folder id="6" name="tail" dst_hash="1162055856">
+		<file id="0" name="tail/tail-0.png" width="91" height="26" pivot_x="0.8233516399676983" pivot_y="0.5115384505345271" />
+		<file id="1" name="tail/tail-1.png" width="90" height="28" pivot_x="0.9283333248562283" pivot_y="0.5026785646166121" />
+		<file id="2" name="tail/tail-2.png" width="86" height="25" pivot_x="0.8970930409985919" pivot_y="0.48700000762939455" />
+		<file id="3" name="tail/tail-3.png" width="46" height="25" pivot_x="0.8222826045492421" pivot_y="0.585" />
+		<file id="4" name="tail/tail-4.png" width="49" height="24" pivot_x="0.8719387832953005" pivot_y="0.5093749960263569" />
+		<file id="5" name="tail/tail-5.png" width="64" height="51" pivot_x="0.7738281190395355" pivot_y="0.5553921577977199" />
+		<file id="6" name="tail/tail-6.png" width="91" height="26" pivot_x="0.8233516399676983" pivot_y="0.5115384505345271" />
+		<file id="7" name="tail/tail-7.png" width="90" height="28" pivot_x="0.9283333248562283" pivot_y="0.5026785646166121" />
+		<file id="8" name="tail/tail-8.png" width="86" height="25" pivot_x="0.8970930409985919" pivot_y="0.48700000762939455" />
+		<file id="9" name="tail/tail-9.png" width="46" height="25" pivot_x="0.8222826045492421" pivot_y="0.585" />
+		<file id="10" name="tail/tail-10.png" width="49" height="24" pivot_x="0.8719387832953005" pivot_y="0.5093749960263569" />
+		<file id="11" name="tail/tail-11.png" width="49" height="24" pivot_x="0.8719387832953005" pivot_y="0.5093749960263569" />
+		<file id="12" name="tail/tail-12.png" width="64" height="51" pivot_x="0.7738281190395355" pivot_y="0.5553921577977199" />
+	</folder>
+	<folder id="7" name="torso_wide" dst_hash="1566350175">
+		<file id="0" name="torso_wide/torso_wide-0.png" width="74" height="78" pivot_x="0.4978040742713052" pivot_y="-0.01891023684770632" />
+		<file id="1" name="torso_wide/torso_wide-1.png" width="77" height="79" pivot_x="0.5795454421600739" pivot_y="0.002531655227081653" />
+		<file id="2" name="torso_wide/torso_wide-2.png" width="76" height="77" pivot_x="0.40230261652093185" pivot_y="-0.016152617219206578" />
+		<file id="3" name="torso_wide/torso_wide-3.png" width="70" height="79" pivot_x="0.44089285986764093" pivot_y="-0.09588608560682843" />
+		<file id="4" name="torso_wide/torso_wide-4.png" width="86" height="80" pivot_x="0.33982558583104333" pivot_y="-0.08195924758911133" />
+		<file id="5" name="torso_wide/torso_wide-5.png" width="76" height="84" pivot_x="0.5746710425929019" pivot_y="-0.09895833333333326" />
+		<file id="6" name="torso_wide/torso_wide-6.png" width="63" height="84" pivot_x="0.5077380982656328" pivot_y="-0.05693131401425311" />
+		<file id="7" name="torso_wide/torso_wide-7.png" width="78" height="82" pivot_x="0.6346153846153846" pivot_y="-0.07073169801293355" />
+		<file id="8" name="torso_wide/torso_wide-8.png" width="75" height="84" pivot_x="0.4583333333333333" pivot_y="-0.0574886685325986" />
+		<file id="9" name="torso_wide/torso_wide-9.png" width="85" height="66" pivot_x="0.4117647058823529" pivot_y="0.37045455701423413" />
+		<file id="10" name="torso_wide/torso_wide-10.png" width="70" height="77" pivot_x="0.5403571571622576" pivot_y="0.016477262818968108" />
+	</folder>
+	<folder id="8" name="arm_upper_skin" dst_hash="2371334557">
+		<file id="0" name="arm_upper_skin/arm_upper_skin-0.png" width="24" height="59" pivot_x="0.5864583353201548" pivot_y="0.8228813430010262" />
+		<file id="1" name="arm_upper_skin/arm_upper_skin-1.png" width="23" height="33" pivot_x="0.5119565258855405" pivot_y="0.7651515151515151" />
+		<file id="2" name="arm_upper_skin/arm_upper_skin-2.png" width="22" height="53" pivot_x="0.6181818138469349" pivot_y="0.839622641509434" />
+	</folder>
+	<folder id="9" name="arm_upper" dst_hash="2733664639">
+		<file id="0" name="arm_upper/arm_upper-0.png" width="42" height="66" pivot_x="0.5839285736992246" pivot_y="0.8162878787878788" />
+		<file id="1" name="arm_upper/arm_upper-1.png" width="46" height="66" pivot_x="0.5163043478260869" pivot_y="0.8130681875980261" />
+		<file id="2" name="arm_upper/arm_upper-2.png" width="43" height="66" pivot_x="0.48357560052428133" pivot_y="0.8021780360828746" />
+		<file id="3" name="arm_upper/arm_upper-3.png" width="45" height="65" pivot_x="0.5427777767181396" pivot_y="0.8119230710543119" />
+		<file id="4" name="arm_upper/arm_upper-4.png" width="44" height="41" pivot_x="0.5136363723061301" pivot_y="0.6774390499766281" />
+		<file id="5" name="arm_upper/arm_upper-5.png" width="42" height="66" pivot_x="0.5839285736992246" pivot_y="0.8162878787878788" />
+		<file id="6" name="arm_upper/arm_upper-6.png" width="46" height="66" pivot_x="0.5163043478260869" pivot_y="0.8130681875980261" />
+	</folder>
+	<folder id="10" name="headbase" dst_hash="2904107377">
+		<file id="0" name="headbase/headbase-0.png" width="225" height="307" pivot_x="0.5285555521647135" pivot_y="0.13298044608547943" />
+		<file id="1" name="headbase/headbase-1.png" width="203" height="294" pivot_x="0.6038177377484703" pivot_y="0.12712585034013602" />
+		<file id="2" name="headbase/headbase-2.png" width="225" height="300" pivot_x="0.5285555521647135" pivot_y="0.13600001017252605" />
+		<file id="3" name="headbase/headbase-3.png" width="225" height="307" pivot_x="0.5285555521647135" pivot_y="0.13298044608547943" />
+	</folder>
+	<folder id="11" name="cheeks" dst_hash="3095906253">
+		<file id="0" name="cheeks/cheeks-0.png" width="64" height="60" pivot_x="0.5402343757450581" pivot_y="0.36708333492279055" />
+		<file id="1" name="cheeks/cheeks-1.png" width="64" height="60" pivot_x="0.50390625" pivot_y="0.3762499809265136" />
+	</folder>
+	<folder id="12" name="face" dst_hash="3118343357">
+		<file id="0" name="face/face-0.png" width="114" height="136" pivot_x="0.5956140317414936" pivot_y="0.5753676470588236" />
+		<file id="1" name="face/face-1.png" width="113" height="133" pivot_x="0.6042035364471705" pivot_y="0.5859022570731944" />
+		<file id="2" name="face/face-2.png" width="128" height="131" pivot_x="0.5305664055049419" pivot_y="0.5958015281735486" />
+		<file id="3" name="face/face-3.png" width="113" height="134" pivot_x="0.6033185857587156" pivot_y="0.583955223880597" />
+		<file id="4" name="face/face-4.png" width="105" height="130" pivot_x="0.6585714249383836" pivot_y="0.5807692307692307" />
+		<file id="5" name="face/face-5.png" width="105" height="128" pivot_x="0.6592857179187593" pivot_y="0.58984375" />
+		<file id="6" name="face/face-6.png" width="105" height="126" pivot_x="0.65999999273391" pivot_y="0.5992063492063492" />
+		<file id="7" name="face/face-7.png" width="105" height="128" pivot_x="0.6590476263137091" pivot_y="0.587890625" />
+		<file id="8" name="face/face-8.png" width="114" height="136" pivot_x="0.5956140317414936" pivot_y="0.5753676470588236" />
+		<file id="9" name="face/face-9.png" width="114" height="142" pivot_x="0.5956140317414936" pivot_y="0.593133805503308" />
+		<file id="10" name="face/face-10.png" width="114" height="146" pivot_x="0.5956140317414936" pivot_y="0.6054794494419882" />
+		<file id="11" name="face/face-11.png" width="119" height="131" pivot_x="0.6105041984750443" pivot_y="0.5717557222788571" />
+		<file id="12" name="face/face-12.png" width="111" height="155" pivot_x="0.593918920637251" pivot_y="0.5701612903225807" />
+		<file id="13" name="face/face-13.png" width="116" height="150" pivot_x="0.6120689655172413" pivot_y="0.5596666590372721" />
+		<file id="14" name="face/face-14.png" width="76" height="38" pivot_x="0.6141447393517745" pivot_y="-0.023725258676629224" />
+		<file id="15" name="face/face-15.png" width="111" height="157" pivot_x="0.593918920637251" pivot_y="0.5689490433711155" />
+		<file id="16" name="face/face-16.png" width="111" height="140" pivot_x="0.593918920637251" pivot_y="0.6012500013623918" />
+		<file id="17" name="face/face-17.png" width="121" height="135" pivot_x="0.6018595025559103" pivot_y="0.5988888917145906" />
+		<file id="18" name="face/face-18.png" width="121" height="139" pivot_x="0.6018595025559103" pivot_y="0.6125899253131675" />
+		<file id="19" name="face/face-19.png" width="112" height="134" pivot_x="0.6102678605488369" pivot_y="0.5598880568547036" />
+		<file id="20" name="face/face-20.png" width="111" height="137" pivot_x="0.6058558558558559" pivot_y="0.5863138672209134" />
+		<file id="21" name="face/face-21.png" width="112" height="133" pivot_x="0.6069196462631226" pivot_y="0.6013157923418777" />
+		<file id="22" name="face/face-22.png" width="111" height="138" pivot_x="0.6058558558558559" pivot_y="0.586775365083114" />
+		<file id="23" name="face/face-23.png" width="122" height="174" pivot_x="0.4831559091317849" pivot_y="0.44584717147651765" />
+		<file id="24" name="face/face-24.png" width="111" height="156" pivot_x="0.593918920637251" pivot_y="0.5653846141619561" />
+		<file id="25" name="face/face-25.png" width="118" height="153" pivot_x="0.612394066180213" pivot_y="0.6725490171145769" />
+		<file id="26" name="face/face-26.png" width="113" height="145" pivot_x="0.5967807938567306" pivot_y="0.6531034535375135" />
+		<file id="27" name="face/face-27.png" width="108" height="137" pivot_x="0.5780092698556406" pivot_y="0.635036496350365" />
+		<file id="28" name="face/face-28.png" width="110" height="140" pivot_x="0.5986363671042703" pivot_y="0.5602678707667759" />
+		<file id="29" name="face/face-29.png" width="128" height="141" pivot_x="0.5305664055049419" pivot_y="0.6242907774363848" />
+		<file id="30" name="face/face-30.png" width="110" height="144" pivot_x="0.5986363671042703" pivot_y="0.5699652764532301" />
+		<file id="31" name="face/face-31.png" width="115" height="136" pivot_x="0.5893478227698284" pivot_y="0.5845588235294117" />
+		<file id="32" name="face/face-32.png" width="128" height="145" pivot_x="0.5305664055049419" pivot_y="0.6486206843935209" />
+		<file id="33" name="face/face-33.png" width="128" height="145" pivot_x="0.5305664055049419" pivot_y="0.6486206843935209" />
+		<file id="34" name="face/face-34.png" width="128" height="145" pivot_x="0.5305664055049419" pivot_y="0.6486206843935209" />
+		<file id="35" name="face/face-35.png" width="128" height="145" pivot_x="0.5305664055049419" pivot_y="0.6486206843935209" />
+		<file id="36" name="face/face-36.png" width="128" height="145" pivot_x="0.5305664055049419" pivot_y="0.6486206843935209" />
+		<file id="37" name="face/face-37.png" width="128" height="145" pivot_x="0.5305664055049419" pivot_y="0.6486206843935209" />
+		<file id="38" name="face/face-38.png" width="128" height="145" pivot_x="0.5305664055049419" pivot_y="0.6486206843935209" />
+		<file id="39" name="face/face-39.png" width="128" height="145" pivot_x="0.5305664055049419" pivot_y="0.6486206843935209" />
+		<file id="40" name="face/face-40.png" width="105" height="140" pivot_x="0.6585714249383836" pivot_y="0.611970853805542" />
+		<file id="41" name="face/face-41.png" width="105" height="142" pivot_x="0.6585714249383836" pivot_y="0.6165863359478159" />
+	</folder>
+	<folder id="13" name="foot" dst_hash="3234791630">
+		<file id="0" name="foot/foot-0.png" width="40" height="29" pivot_x="0.7875" pivot_y="0.9060344696044922" />
+		<file id="1" name="foot/foot-1.png" width="42" height="30" pivot_x="0.36547618820553734" pivot_y="1.0242236773173015" />
+		<file id="2" name="foot/foot-2.png" width="41" height="26" pivot_x="0.2865853658536585" pivot_y="0.9894230915949895" />
+		<file id="3" name="foot/foot-3.png" width="36" height="32" pivot_x="0.7986111111111112" pivot_y="0.946093738079071" />
+		<file id="4" name="foot/foot-4.png" width="32" height="35" pivot_x="1.375" pivot_y="0.5157142622130257" />
+		<file id="5" name="foot/foot-5.png" width="39" height="24" pivot_x="0.34615384615384615" pivot_y="1.0947916507720947" />
+		<file id="6" name="foot/foot-6.png" width="37" height="30" pivot_x="0.794594584284602" pivot_y="1.0141666730244954" />
+		<file id="7" name="foot/foot-7.png" width="43" height="27" pivot_x="0.35813953710156815" pivot_y="0.872916680795175" />
+	</folder>
+	<folder id="14" name="torso_pelvis" dst_hash="3281870581">
+		<file id="0" name="torso_pelvis/torso_pelvis-0.png" width="63" height="37" pivot_x="0.5079365079365079" pivot_y="0.48074324066574514" />
+		<file id="1" name="torso_pelvis/torso_pelvis-1.png" width="67" height="43" pivot_x="0.4652985067509893" pivot_y="0.4499999756036803" />
+		<file id="2" name="torso_pelvis/torso_pelvis-2.png" width="67" height="42" pivot_x="0.512499994306422" pivot_y="0.43511907259623206" />
+		<file id="3" name="torso_pelvis/torso_pelvis-3.png" width="62" height="40" pivot_x="0.5" pivot_y="0.42124999761581416" />
+		<file id="4" name="torso_pelvis/torso_pelvis-4.png" width="60" height="42" pivot_x="0.5" pivot_y="0.4113095260801769" />
+		<file id="5" name="torso_pelvis/torso_pelvis-5.png" width="61" height="45" pivot_x="0.5114754233203951" pivot_y="0.36138888465033636" />
+		<file id="6" name="torso_pelvis/torso_pelvis-6.png" width="63" height="43" pivot_x="0.5079365079365079" pivot_y="0.4197674407515415" />
+		<file id="7" name="torso_pelvis/torso_pelvis-7.png" width="67" height="44" pivot_x="0.5111940298507462" pivot_y="0.40596591342579236" />
+		<file id="8" name="torso_pelvis/torso_pelvis-8.png" width="67" height="44" pivot_x="0.5645522359591811" pivot_y="0.42357954653826624" />
+		<file id="9" name="torso_pelvis/torso_pelvis-9.png" width="67" height="65" pivot_x="0.5225746275773689" pivot_y="0.36423078683706434" />
+		<file id="10" name="torso_pelvis/torso_pelvis-10.png" width="66" height="60" pivot_x="0.4791666666666667" pivot_y="0.3570833206176758" />
+	</folder>
+	<folder id="15" name="SWAP_ICON" dst_hash="4138393349">
+		<file id="0" name="SWAP_ICON/SWAP_ICON-0.png" width="156" height="196" pivot_x="0.5369391349645761" pivot_y="0.500892872941129" />
+	</folder>
+	<entity id="0" name="wortox" />
+</spriter_data>

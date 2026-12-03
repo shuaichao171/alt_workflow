@@ -1,0 +1,1300 @@
+{
+  "schema_version": 1,
+  "build_name": "beard",
+  "build_directory": "builds/beard",
+  "scml": {
+    "file": "beard.scml",
+    "sha256": "02b3461306da8c09899a65cd54aa6c8189cb6cae728316f634c22138581581da",
+    "entity_count": 1,
+    "animation_count": 0,
+    "animations": [],
+    "mainline_key_count": 0,
+    "timeline_count": 0,
+    "bone_ref_count": 0,
+    "object_ref_count": 0,
+    "content": "build_only"
+  },
+  "symbols": [
+    {
+      "id": "0",
+      "name": "beard_long",
+      "png_count": 9,
+      "blank_png_count": 0
+    },
+    {
+      "id": "1",
+      "name": "beard_short",
+      "png_count": 9,
+      "blank_png_count": 0
+    },
+    {
+      "id": "2",
+      "name": "beard_medium",
+      "png_count": 9,
+      "blank_png_count": 0
+    }
+  ],
+  "files": [
+    {
+      "symbol": "beard_long",
+      "folder_id": "0",
+      "file_id": "0",
+      "file": "beard_long/beard_long-0.png",
+      "declared_size": [
+        171,
+        182
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6803baa3593e13cb53ceab31b70e6cd0cb65e3ad97f989ffa7437f45ed118a0c",
+      "issues": [],
+      "pivot": [
+        0.5422514725846854,
+        0.9961538629217462
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13987,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        171,
+        182
+      ],
+      "bbox": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16176,
+      "effective_visible_pixels": 15960,
+      "partial_alpha_pixels": 1942,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_long",
+      "folder_id": "0",
+      "file_id": "1",
+      "file": "beard_long/beard_long-1.png",
+      "declared_size": [
+        151,
+        216
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d3b6c0ace0869c112720b3c7e502184f59ea48d45bd2b54deb5a8f86a105e1bd",
+      "issues": [],
+      "pivot": [
+        0.8223509883249043,
+        0.9909791593198423
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 11454,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        151,
+        216
+      ],
+      "bbox": [
+        4,
+        4,
+        147,
+        212
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        147,
+        184
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 14021,
+      "effective_visible_pixels": 13833,
+      "partial_alpha_pixels": 1521,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_long",
+      "folder_id": "0",
+      "file_id": "2",
+      "file": "beard_long/beard_long-2.png",
+      "declared_size": [
+        171,
+        182
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9d766e4373cb3a9e210f78aa8a83956703372da7b767503f4a0de636be82f649",
+      "issues": [],
+      "pivot": [
+        0.5422514725846854,
+        0.9961538629217462
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13546,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        171,
+        182
+      ],
+      "bbox": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 15704,
+      "effective_visible_pixels": 15496,
+      "partial_alpha_pixels": 1842,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_long",
+      "folder_id": "0",
+      "file_id": "3",
+      "file": "beard_long/beard_long-3.png",
+      "declared_size": [
+        174,
+        232
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2a62f3f328936bccc52272ec3a6dc311a46d7adc11c65d679c7092bf35b64020",
+      "issues": [],
+      "pivot": [
+        0.5343390908734552,
+        0.7481411572160392
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 14966,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        174,
+        232
+      ],
+      "bbox": [
+        4,
+        4,
+        170,
+        228
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        170,
+        228
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16993,
+      "effective_visible_pixels": 16812,
+      "partial_alpha_pixels": 2141,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_long",
+      "folder_id": "0",
+      "file_id": "4",
+      "file": "beard_long/beard_long-4.png",
+      "declared_size": [
+        171,
+        182
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "eaa79824fc341bb925ebdbeafa56d10d4d68b89d9cc2f38de0c698282f74394b",
+      "issues": [],
+      "pivot": [
+        0.5422514725846854,
+        0.9961538629217462
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13164,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        171,
+        182
+      ],
+      "bbox": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 15052,
+      "effective_visible_pixels": 14870,
+      "partial_alpha_pixels": 1673,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_long",
+      "folder_id": "0",
+      "file_id": "5",
+      "file": "beard_long/beard_long-5.png",
+      "declared_size": [
+        171,
+        182
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b34df50cfa85289c3277c9a86bd1082700b878fb9de4cae7bd46a342f61e55f1",
+      "issues": [],
+      "pivot": [
+        0.5422514725846854,
+        0.9934066101744935
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13549,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        171,
+        182
+      ],
+      "bbox": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16167,
+      "effective_visible_pixels": 15918,
+      "partial_alpha_pixels": 2127,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_long",
+      "folder_id": "0",
+      "file_id": "6",
+      "file": "beard_long/beard_long-6.png",
+      "declared_size": [
+        171,
+        182
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2216da683578d4979b3c616277128757f9accaffbd3f4345c9ca498a79015519",
+      "issues": [],
+      "pivot": [
+        0.5422514725846854,
+        0.9961538629217462
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13419,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        171,
+        182
+      ],
+      "bbox": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 15551,
+      "effective_visible_pixels": 15378,
+      "partial_alpha_pixels": 1768,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_long",
+      "folder_id": "0",
+      "file_id": "7",
+      "file": "beard_long/beard_long-7.png",
+      "declared_size": [
+        171,
+        182
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "5d2a108d994fee2a6bba0665e4b642679c25241041522955af8a46345e8aef52",
+      "issues": [],
+      "pivot": [
+        0.5422514725846854,
+        0.9961538629217462
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13915,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        171,
+        182
+      ],
+      "bbox": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16434,
+      "effective_visible_pixels": 16256,
+      "partial_alpha_pixels": 1717,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_long",
+      "folder_id": "0",
+      "file_id": "8",
+      "file": "beard_long/beard_long-8.png",
+      "declared_size": [
+        171,
+        182
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d44c4bc9d08c1652d1c64a55c9102a2f5c8d65fa69a8fa3a0c9461ea5744a5c7",
+      "issues": [],
+      "pivot": [
+        0.5422514725846854,
+        0.9961538629217462
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13955,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        171,
+        182
+      ],
+      "bbox": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        167,
+        178
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16255,
+      "effective_visible_pixels": 16047,
+      "partial_alpha_pixels": 1826,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_short",
+      "folder_id": "1",
+      "file_id": "0",
+      "file": "beard_short/beard_short-0.png",
+      "declared_size": [
+        124,
+        91
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b807ef5f12439848a355c2552eb7f0833b216a6221016addd122eccd5e5edf93",
+      "issues": [],
+      "pivot": [
+        0.5764112780171056,
+        1.019368140252082
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 3122,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        124,
+        91
+      ],
+      "bbox": [
+        4,
+        4,
+        120,
+        87
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        120,
+        87
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3823,
+      "effective_visible_pixels": 3700,
+      "partial_alpha_pixels": 1472,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_short",
+      "folder_id": "1",
+      "file_id": "1",
+      "file": "beard_short/beard_short-1.png",
+      "declared_size": [
+        93,
+        106
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7c0154aceec7b47da3acc9475ac97c0c1465d51309a3eb0a35bf1a92eca54111",
+      "issues": [],
+      "pivot": [
+        1.046774177141087,
+        0.9380896226415094
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2994,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        93,
+        106
+      ],
+      "bbox": [
+        4,
+        4,
+        89,
+        102
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        89,
+        102
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3797,
+      "effective_visible_pixels": 3733,
+      "partial_alpha_pixels": 1474,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_short",
+      "folder_id": "1",
+      "file_id": "2",
+      "file": "beard_short/beard_short-2.png",
+      "declared_size": [
+        124,
+        91
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "523fd67b08a7ebfc0c27f2101b7d0117567ac5d537270f43ee0f731721b5236c",
+      "issues": [],
+      "pivot": [
+        0.5764112780171056,
+        1.019368140252082
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2956,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        124,
+        91
+      ],
+      "bbox": [
+        4,
+        4,
+        120,
+        87
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        120,
+        87
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3272,
+      "effective_visible_pixels": 3128,
+      "partial_alpha_pixels": 1336,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_short",
+      "folder_id": "1",
+      "file_id": "3",
+      "file": "beard_short/beard_short-3.png",
+      "declared_size": [
+        134,
+        151
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b2ebfa44fa825208e341b716776bc3a8ed9b1030db51b9f1e0003e7e743cb86e",
+      "issues": [],
+      "pivot": [
+        0.5658582146488019,
+        0.616556293917018
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4669,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        134,
+        151
+      ],
+      "bbox": [
+        4,
+        4,
+        132,
+        147
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        130,
+        147
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5194,
+      "effective_visible_pixels": 5054,
+      "partial_alpha_pixels": 2087,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_short",
+      "folder_id": "1",
+      "file_id": "4",
+      "file": "beard_short/beard_short-4.png",
+      "declared_size": [
+        126,
+        96
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6567f5f2ad223292ddbd1315040ec4b271e8c0ea2d66473785274597717523a0",
+      "issues": [],
+      "pivot": [
+        0.5750000060550751,
+        0.999218742052714
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2615,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        126,
+        96
+      ],
+      "bbox": [
+        4,
+        4,
+        122,
+        92
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        122,
+        92
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2737,
+      "effective_visible_pixels": 2698,
+      "partial_alpha_pixels": 1171,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_short",
+      "folder_id": "1",
+      "file_id": "5",
+      "file": "beard_short/beard_short-5.png",
+      "declared_size": [
+        128,
+        95
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "c348eefff4d71c527b82d0fe6bb02a5fa0364badb9e0b86f173a2795e4b18bc2",
+      "issues": [],
+      "pivot": [
+        0.5597656257450581,
+        1.0047368501362048
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2741,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        128,
+        95
+      ],
+      "bbox": [
+        4,
+        4,
+        124,
+        91
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        124,
+        91
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4012,
+      "effective_visible_pixels": 3881,
+      "partial_alpha_pixels": 1166,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_short",
+      "folder_id": "1",
+      "file_id": "6",
+      "file": "beard_short/beard_short-6.png",
+      "declared_size": [
+        128,
+        95
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4aa7711adc9e28f4d8129c8094b4be38ad0bd1eb732d9cb5808c2a41ed2a05e5",
+      "issues": [],
+      "pivot": [
+        0.5597656257450581,
+        1.0047368501362048
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 3077,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        128,
+        95
+      ],
+      "bbox": [
+        4,
+        4,
+        124,
+        91
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        124,
+        91
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3528,
+      "effective_visible_pixels": 3384,
+      "partial_alpha_pixels": 1383,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_short",
+      "folder_id": "1",
+      "file_id": "7",
+      "file": "beard_short/beard_short-7.png",
+      "declared_size": [
+        124,
+        91
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9d5d91fc605f4a1ffa795058658922bfe9f469209a1bf82d675846a0c813cbcb",
+      "issues": [],
+      "pivot": [
+        0.5764112780171056,
+        1.019368140252082
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2759,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        124,
+        91
+      ],
+      "bbox": [
+        4,
+        4,
+        120,
+        87
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        120,
+        87
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4056,
+      "effective_visible_pixels": 3939,
+      "partial_alpha_pixels": 1240,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_short",
+      "folder_id": "1",
+      "file_id": "8",
+      "file": "beard_short/beard_short-8.png",
+      "declared_size": [
+        123,
+        91
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ca8990dea3c0f71510d0072ea2a647004147b34f45b7beb6be23e51b8727442c",
+      "issues": [],
+      "pivot": [
+        0.5813008130081301,
+        1.0184065850226434
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 3586,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        123,
+        91
+      ],
+      "bbox": [
+        4,
+        4,
+        120,
+        87
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        119,
+        87
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3744,
+      "effective_visible_pixels": 3616,
+      "partial_alpha_pixels": 1786,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_medium",
+      "folder_id": "2",
+      "file_id": "0",
+      "file": "beard_medium/beard_medium-0.png",
+      "declared_size": [
+        127,
+        126
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e0cdbe4050c50118285e3bf84325c5b1ca04e2d9a074c8949d1e68abfc810217",
+      "issues": [],
+      "pivot": [
+        0.5834645699328325,
+        1.0263888646685888
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6824,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        127,
+        126
+      ],
+      "bbox": [
+        4,
+        4,
+        124,
+        122
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        123,
+        122
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7684,
+      "effective_visible_pixels": 7615,
+      "partial_alpha_pixels": 1003,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_medium",
+      "folder_id": "2",
+      "file_id": "1",
+      "file": "beard_medium/beard_medium-1.png",
+      "declared_size": [
+        127,
+        137
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "88ad7682c37ea0226213c9394d29fc98df024c036da24817161711be34c007a0",
+      "issues": [],
+      "pivot": [
+        0.8537401514729177,
+        1.0195298020857093
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5631,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        127,
+        137
+      ],
+      "bbox": [
+        4,
+        4,
+        123,
+        133
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        123,
+        133
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8056,
+      "effective_visible_pixels": 8007,
+      "partial_alpha_pixels": 1011,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_medium",
+      "folder_id": "2",
+      "file_id": "2",
+      "file": "beard_medium/beard_medium-2.png",
+      "declared_size": [
+        127,
+        126
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d7a533aa9a57d960fcc2155a98683d6d8a768ee909f13e7b563e6799b990ecf1",
+      "issues": [],
+      "pivot": [
+        0.5834645699328325,
+        1.0263888646685888
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6634,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        127,
+        126
+      ],
+      "bbox": [
+        4,
+        4,
+        124,
+        122
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        123,
+        122
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7131,
+      "effective_visible_pixels": 7006,
+      "partial_alpha_pixels": 1167,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_medium",
+      "folder_id": "2",
+      "file_id": "3",
+      "file": "beard_medium/beard_medium-3.png",
+      "declared_size": [
+        135,
+        179
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0521562cceef67ebdca0bb3508edd05bf58a4bc27019ba3590ed22818c059716",
+      "issues": [],
+      "pivot": [
+        0.56333332768193,
+        0.6772346390026242
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 8197,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        135,
+        179
+      ],
+      "bbox": [
+        4,
+        4,
+        131,
+        176
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        131,
+        175
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8163,
+      "effective_visible_pixels": 7985,
+      "partial_alpha_pixels": 1459,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_medium",
+      "folder_id": "2",
+      "file_id": "4",
+      "file": "beard_medium/beard_medium-4.png",
+      "declared_size": [
+        128,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4c15c5bd1e2752dffe41137d9de95ff796c8b279d89a2f4c9b445b5d5e39c49d",
+      "issues": [],
+      "pivot": [
+        0.5802734345197678,
+        0.9940384498009315
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 6131,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        128,
+        130
+      ],
+      "bbox": [
+        4,
+        4,
+        124,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        124,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6597,
+      "effective_visible_pixels": 6525,
+      "partial_alpha_pixels": 1037,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_medium",
+      "folder_id": "2",
+      "file_id": "5",
+      "file": "beard_medium/beard_medium-5.png",
+      "declared_size": [
+        130,
+        127
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1a61c3dced191ca90c12286aef67b5858609d874d8a480015ecb230bde7dc1ec",
+      "issues": [],
+      "pivot": [
+        0.5719230651855469,
+        1.0175196730245755
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6972,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        130,
+        127
+      ],
+      "bbox": [
+        4,
+        4,
+        126,
+        123
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        126,
+        123
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7653,
+      "effective_visible_pixels": 7565,
+      "partial_alpha_pixels": 1044,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_medium",
+      "folder_id": "2",
+      "file_id": "6",
+      "file": "beard_medium/beard_medium-6.png",
+      "declared_size": [
+        130,
+        129
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6d48473e98784b7da352657576ef61c424052d222c5c558d72bafc479907b798",
+      "issues": [],
+      "pivot": [
+        0.5711538461538461,
+        1.002713166466055
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6182,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        130,
+        129
+      ],
+      "bbox": [
+        4,
+        4,
+        126,
+        125
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        126,
+        125
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7226,
+      "effective_visible_pixels": 7117,
+      "partial_alpha_pixels": 1090,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_medium",
+      "folder_id": "2",
+      "file_id": "7",
+      "file": "beard_medium/beard_medium-7.png",
+      "declared_size": [
+        129,
+        126
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4c8351ca153d392aafd88e5fc117fd73ec616efd185bb3df7408741b63fd9088",
+      "issues": [],
+      "pivot": [
+        0.5767441683037337,
+        1.0263888646685888
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6879,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        129,
+        126
+      ],
+      "bbox": [
+        4,
+        4,
+        125,
+        122
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        125,
+        122
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7911,
+      "effective_visible_pixels": 7827,
+      "partial_alpha_pixels": 1034,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beard_medium",
+      "folder_id": "2",
+      "file_id": "8",
+      "file": "beard_medium/beard_medium-8.png",
+      "declared_size": [
+        127,
+        126
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "97b215ff7465377f634f0cc0e7886a3f45c89002c456c56a6cbeacd0efd673fd",
+      "issues": [],
+      "pivot": [
+        0.5834645699328325,
+        1.0263888646685888
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6909,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        127,
+        126
+      ],
+      "bbox": [
+        4,
+        4,
+        124,
+        122
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        123,
+        122
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7767,
+      "effective_visible_pixels": 7694,
+      "partial_alpha_pixels": 1013,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    }
+  ],
+  "issues": [],
+  "counts": {
+    "symbol_count": 3,
+    "png_count": 27,
+    "unique_png_paths": 27,
+    "decoded_png_count": 27,
+    "blank_png_count": 0,
+    "effectively_blank_png_count": 0,
+    "outside_pivot_count": 14,
+    "error_count": 0,
+    "warning_count": 0
+  },
+  "overview_part": {
+    "build_name": "beard",
+    "file": "beard_long/beard_long-0.png",
+    "selection": "first_nonempty_part"
+  },
+  "passed": true,
+  "scope": "File/XML/PNG metadata and decode audit only; not visual anatomy, animation, compilation, or game validation."
+}

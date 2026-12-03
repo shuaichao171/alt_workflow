@@ -1,10 +1,16 @@
 # 生成或编辑位图
 
-> 何时使用：需要生成、修改图片，制作贴图、图标、插画、透明素材。
+> 何时使用：需要生成、修改图片，制作贴图、图标、插画、透明素材。此技能是《饥荒》/《饥荒联机版》模组贴图的默认入口。
 
-## 调用方式
+## 饥荒模组贴图
 
-统一通过画图子代理 `painter`（定义见 [../../agents/painter/](../../agents/painter/)）：
+- Codex 先读取宿主的 `imagegen` 技能，再调用内置 `image_gen` 工具生成或编辑位图。把用户提供的三视图或设定图作为参考，分件需要透明时请求透明背景。
+- 画人物分件前，使用 [DST 人物拆件](../dst-modding/mod-skills/dst-character-parts/SKILL.md)，从[原版全角色参考库](../dst-modding/mod-skills/dst-character-parts/references/vanilla-character-library.md)按实际结构选看 PNG 与 SCML。头部止于完整下颌，不得带脖子、颈柱、衣领或肩膀；不要把“接头覆盖余量”写成给头部增加一截脖子。旺达与 Wilson 的边界对照由人物拆件技能提供。
+- 无宿主 `imagegen` 技能时，通过下文的 `painter` 并指定 `--backend codex_image`，让 Codex CLI 调用其内置生图工具。生图能力不可用时，向用户说明情况。贴图主体由 ImageGen 生成，脚本用于裁剪、透明边缘修整、对齐、预览及打包。
+
+## painter 调用方式
+
+使用画图子代理 `painter` 时，调用方式如下。代理定义见 [agents/painter](../../agents/painter/)。
 
 ```
 python <工作流根目录>/scripts/call_agent.py painter "<英文提示词>" -i 参考图1.png -i 参考图2.png --transparent -o <输出目录>

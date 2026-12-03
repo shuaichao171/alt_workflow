@@ -1,0 +1,2744 @@
+{
+  "schema_version": 1,
+  "build_name": "werebeaver_build",
+  "build_directory": "builds/werebeaver_build",
+  "scml": {
+    "file": "werebeaver_build.scml",
+    "sha256": "127f7fd37b630b1ee31e03d6aa673064ce6775be287e239e9c01524dbf713fd0",
+    "entity_count": 1,
+    "animation_count": 0,
+    "animations": [],
+    "mainline_key_count": 0,
+    "timeline_count": 0,
+    "bone_ref_count": 0,
+    "object_ref_count": 0,
+    "content": "build_only"
+  },
+  "symbols": [
+    {
+      "id": "0",
+      "name": "beaver_head",
+      "png_count": 12,
+      "blank_png_count": 0
+    },
+    {
+      "id": "1",
+      "name": "beaver_arm",
+      "png_count": 11,
+      "blank_png_count": 0
+    },
+    {
+      "id": "2",
+      "name": "beaver_leg",
+      "png_count": 8,
+      "blank_png_count": 0
+    },
+    {
+      "id": "3",
+      "name": "torso",
+      "png_count": 9,
+      "blank_png_count": 0
+    },
+    {
+      "id": "4",
+      "name": "beaver_tail",
+      "png_count": 4,
+      "blank_png_count": 0
+    },
+    {
+      "id": "5",
+      "name": "were_fur",
+      "png_count": 14,
+      "blank_png_count": 0
+    }
+  ],
+  "files": [
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "0",
+      "file": "beaver_head/beaver_head-0.png",
+      "declared_size": [
+        248,
+        240
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bc43659e024759eb3ee6b2ecc0c5754e8d9a38200e2ef169c0667ec10cee6ee8",
+      "issues": [],
+      "pivot": [
+        0.3467721785268476,
+        0.49135624965031943
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17936,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        248,
+        240
+      ],
+      "bbox": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 33890,
+      "effective_visible_pixels": 33889,
+      "partial_alpha_pixels": 1107,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "1",
+      "file": "beaver_head/beaver_head-1.png",
+      "declared_size": [
+        176,
+        228
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "70997f781a22bf34fb33c9a8f4e71ab032db4f6e00e0cfaa2769487d03f05580",
+      "issues": [],
+      "pivot": [
+        0.30681534246964887,
+        0.5168881583632084
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10561,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        176,
+        228
+      ],
+      "bbox": [
+        5,
+        7,
+        171,
+        221
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        171,
+        221
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 25577,
+      "effective_visible_pixels": 25577,
+      "partial_alpha_pixels": 795,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "2",
+      "file": "beaver_head/beaver_head-2.png",
+      "declared_size": [
+        248,
+        236
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "5377d671a0f0baacdffc7f1a8bf9b3c13c4a0e749d26b15ae397ca136d24dffb",
+      "issues": [],
+      "pivot": [
+        0.3385060525709583,
+        0.49502330513323767
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7269,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        248,
+        236
+      ],
+      "bbox": [
+        5,
+        6,
+        243,
+        230
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        243,
+        230
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 33891,
+      "effective_visible_pixels": 33891,
+      "partial_alpha_pixels": 1131,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "3",
+      "file": "beaver_head/beaver_head-3.png",
+      "declared_size": [
+        192,
+        268
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "34233c54be84ab80e6bf83539c108a4eda470207603c8a69edc97dfed07cd204",
+      "issues": [],
+      "pivot": [
+        0.33333073059717816,
+        0.4614757459555099
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 20638,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        192,
+        268
+      ],
+      "bbox": [
+        7,
+        7,
+        185,
+        262
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        185,
+        262
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 32286,
+      "effective_visible_pixels": 32285,
+      "partial_alpha_pixels": 1036,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "4",
+      "file": "beaver_head/beaver_head-4.png",
+      "declared_size": [
+        196,
+        252
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "081cf08b93eea95babb627c1778def0b441476fdcba7886fe9ca787985d3260d",
+      "issues": [],
+      "pivot": [
+        0.30114541734967915,
+        0.5387916678474063
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13672,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        196,
+        252
+      ],
+      "bbox": [
+        6,
+        11,
+        190,
+        245
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        11,
+        190,
+        245
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 29118,
+      "effective_visible_pixels": 29118,
+      "partial_alpha_pixels": 1009,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "5",
+      "file": "beaver_head/beaver_head-5.png",
+      "declared_size": [
+        176,
+        224
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "003c95308a272d747f5d58f97cedab1deeea4ef50fe3c308fa77c69216014034",
+      "issues": [],
+      "pivot": [
+        0.2887755740772594,
+        0.5678593729223524
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 11243,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        176,
+        224
+      ],
+      "bbox": [
+        6,
+        6,
+        170,
+        218
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        170,
+        218
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 23910,
+      "effective_visible_pixels": 23910,
+      "partial_alpha_pixels": 789,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "6",
+      "file": "beaver_head/beaver_head-6.png",
+      "declared_size": [
+        248,
+        240
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4b9f5e4abce3cd56b34b707f669e2122a415a969775bdc4cfd194a67afdafd21",
+      "issues": [],
+      "pivot": [
+        0.3467721785268476,
+        0.49135624965031943
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 18062,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        248,
+        240
+      ],
+      "bbox": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 33966,
+      "effective_visible_pixels": 33965,
+      "partial_alpha_pixels": 1087,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "7",
+      "file": "beaver_head/beaver_head-7.png",
+      "declared_size": [
+        248,
+        240
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4f36f1dd776fb39797897938107a1c9ee576c9db743e51ca4e6e862c92de13fc",
+      "issues": [],
+      "pivot": [
+        0.3467721785268476,
+        0.49135624965031943
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17310,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        248,
+        240
+      ],
+      "bbox": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 33890,
+      "effective_visible_pixels": 33889,
+      "partial_alpha_pixels": 1107,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "8",
+      "file": "beaver_head/beaver_head-8.png",
+      "declared_size": [
+        248,
+        240
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "728e07caed1111f50823aea2c4021a04bbb0e36ca6ed0517f27564097e8dabea",
+      "issues": [],
+      "pivot": [
+        0.3467721785268476,
+        0.49135624965031943
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17822,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        248,
+        240
+      ],
+      "bbox": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 33890,
+      "effective_visible_pixels": 33889,
+      "partial_alpha_pixels": 1107,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "9",
+      "file": "beaver_head/beaver_head-9.png",
+      "declared_size": [
+        248,
+        240
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "52b107e00ea63535234962281e87b271fcb06eea72677a5148f56fa98137b92f",
+      "issues": [],
+      "pivot": [
+        0.3467721785268476,
+        0.49135624965031943
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 16893,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        248,
+        240
+      ],
+      "bbox": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        241,
+        233
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 33890,
+      "effective_visible_pixels": 33889,
+      "partial_alpha_pixels": 1110,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "10",
+      "file": "beaver_head/beaver_head-10.png",
+      "declared_size": [
+        192,
+        268
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "53aa2a10cdde1f2a6c983d48b2a49f686842c2b90134ac99c171b6bcc951b862",
+      "issues": [],
+      "pivot": [
+        0.33333073059717816,
+        0.4614757459555099
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10185,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        192,
+        268
+      ],
+      "bbox": [
+        7,
+        7,
+        185,
+        262
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        185,
+        262
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 32286,
+      "effective_visible_pixels": 32286,
+      "partial_alpha_pixels": 1032,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_head",
+      "folder_id": "0",
+      "file_id": "11",
+      "file": "beaver_head/beaver_head-11.png",
+      "declared_size": [
+        176,
+        228
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "662c90df37554ff53bb13bab70ace778a0a08054b14fd22d4737d2ea5ddb750a",
+      "issues": [],
+      "pivot": [
+        0.30681534246964887,
+        0.5168881583632084
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10441,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        176,
+        228
+      ],
+      "bbox": [
+        5,
+        7,
+        171,
+        221
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        171,
+        221
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 25577,
+      "effective_visible_pixels": 25577,
+      "partial_alpha_pixels": 795,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "0",
+      "file": "beaver_arm/beaver_arm-0.png",
+      "declared_size": [
+        148,
+        212
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a82d3eca5221d70f8d2ccf1b41b3ab7c9b4bcbc893d75e2b1808f08181e17475",
+      "issues": [],
+      "pivot": [
+        0.6449290481773583,
+        0.846346693218879
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 6817,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        148,
+        212
+      ],
+      "bbox": [
+        7,
+        6,
+        141,
+        206
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        141,
+        206
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16478,
+      "effective_visible_pixels": 16478,
+      "partial_alpha_pixels": 730,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "1",
+      "file": "beaver_arm/beaver_arm-1.png",
+      "declared_size": [
+        148,
+        212
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a82d3eca5221d70f8d2ccf1b41b3ab7c9b4bcbc893d75e2b1808f08181e17475",
+      "issues": [],
+      "pivot": [
+        0.6449290481773583,
+        0.846346693218879
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 6817,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        148,
+        212
+      ],
+      "bbox": [
+        7,
+        6,
+        141,
+        206
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        141,
+        206
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16478,
+      "effective_visible_pixels": 16478,
+      "partial_alpha_pixels": 730,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "2",
+      "file": "beaver_arm/beaver_arm-2.png",
+      "declared_size": [
+        132,
+        164
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0734a4acb3f0f1b563c8fcbb3450b94e95c1f0072f6cfd70da7a79ccaf504e52",
+      "issues": [],
+      "pivot": [
+        0.43768560525142786,
+        0.8722591400146484
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 5435,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        132,
+        164
+      ],
+      "bbox": [
+        6,
+        6,
+        126,
+        158
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        126,
+        158
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11494,
+      "effective_visible_pixels": 11493,
+      "partial_alpha_pixels": 708,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "3",
+      "file": "beaver_arm/beaver_arm-3.png",
+      "declared_size": [
+        164,
+        168
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "dbf86bb99b77db3ff86e4a69a74a9a2c29bdc138a59b72364f770882246d97d5",
+      "issues": [],
+      "pivot": [
+        0.4573140231574454,
+        0.7784256026858375
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 6394,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        164,
+        168
+      ],
+      "bbox": [
+        6,
+        7,
+        157,
+        161
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        157,
+        161
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11894,
+      "effective_visible_pixels": 11894,
+      "partial_alpha_pixels": 802,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "4",
+      "file": "beaver_arm/beaver_arm-4.png",
+      "declared_size": [
+        216,
+        172
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "f819a57769200867389852f3cccb1416027d882b82b6148930f984d4b2c038cd",
+      "issues": [],
+      "pivot": [
+        0.6574050938641584,
+        0.8361947702807049
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4609,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        216,
+        172
+      ],
+      "bbox": [
+        5,
+        7,
+        210,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        210,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11323,
+      "effective_visible_pixels": 11323,
+      "partial_alpha_pixels": 590,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "5",
+      "file": "beaver_arm/beaver_arm-5.png",
+      "declared_size": [
+        128,
+        176
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "f6cac0649bfb866a65e065c85ebb4569af2e355b98056140cea59b6182d43d07",
+      "issues": [],
+      "pivot": [
+        0.545113280415535,
+        0.8345198848030784
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 5651,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        128,
+        176
+      ],
+      "bbox": [
+        6,
+        5,
+        122,
+        170
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        5,
+        122,
+        170
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11538,
+      "effective_visible_pixels": 11538,
+      "partial_alpha_pixels": 606,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "6",
+      "file": "beaver_arm/beaver_arm-6.png",
+      "declared_size": [
+        100,
+        160
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "99ea9f18f92f454d799676117fe29279bc7078dfd991cedbdb090649d7ad2bfd",
+      "issues": [],
+      "pivot": [
+        0.6872450065612793,
+        0.7798468828201294
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 5139,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        100,
+        160
+      ],
+      "bbox": [
+        6,
+        6,
+        94,
+        154
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        94,
+        154
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8485,
+      "effective_visible_pixels": 8484,
+      "partial_alpha_pixels": 584,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "7",
+      "file": "beaver_arm/beaver_arm-7.png",
+      "declared_size": [
+        128,
+        180
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9faabfc8be819c97c58d9ce5e132bc2752fe5a90b66a313c5f0fd06f1c0c66b1",
+      "issues": [],
+      "pivot": [
+        0.545308593660593,
+        0.8377805497911242
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 5807,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        128,
+        180
+      ],
+      "bbox": [
+        6,
+        6,
+        122,
+        174
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        122,
+        174
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 14202,
+      "effective_visible_pixels": 14202,
+      "partial_alpha_pixels": 921,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "8",
+      "file": "beaver_arm/beaver_arm-8.png",
+      "declared_size": [
+        100,
+        128
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9743c8a1f4e659a2a4a4c4283a4fcba739f3bda3269361dbe4a1473bf104e2c3",
+      "issues": [],
+      "pivot": [
+        0.627495002746582,
+        0.9449257850646973
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3208,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        100,
+        128
+      ],
+      "bbox": [
+        6,
+        5,
+        93,
+        123
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        5,
+        93,
+        123
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6843,
+      "effective_visible_pixels": 6840,
+      "partial_alpha_pixels": 528,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "9",
+      "file": "beaver_arm/beaver_arm-9.png",
+      "declared_size": [
+        128,
+        180
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "df8e4f49a59aef53705ee4982e7a8d0cb382d924fce29d2a3d0ac01fa074db6c",
+      "issues": [],
+      "pivot": [
+        0.545308593660593,
+        0.8377805497911242
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4510,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        128,
+        180
+      ],
+      "bbox": [
+        6,
+        6,
+        122,
+        174
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        122,
+        174
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 14081,
+      "effective_visible_pixels": 14081,
+      "partial_alpha_pixels": 1360,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_arm",
+      "folder_id": "1",
+      "file_id": "10",
+      "file": "beaver_arm/beaver_arm-10.png",
+      "declared_size": [
+        128,
+        152
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "c0cc30795cb0b398a68636c62c7465bb916359bb78eddc5ef7b3d6580d39aa50",
+      "issues": [],
+      "pivot": [
+        0.42167577892541885,
+        0.9473717338160464
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3645,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        128,
+        152
+      ],
+      "bbox": [
+        5,
+        7,
+        122,
+        145
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        122,
+        145
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 10664,
+      "effective_visible_pixels": 10664,
+      "partial_alpha_pixels": 601,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_leg",
+      "folder_id": "2",
+      "file_id": "0",
+      "file": "beaver_leg/beaver_leg-0.png",
+      "declared_size": [
+        72,
+        84
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "dc61626479b6877748450578c57c6ec08ab02082d6adb1e591aa75fa324f7b71",
+      "issues": [],
+      "pivot": [
+        0.6180486149258084,
+        0.7205416588556199
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1731,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        72,
+        84
+      ],
+      "bbox": [
+        5,
+        6,
+        67,
+        78
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        67,
+        78
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2399,
+      "effective_visible_pixels": 2399,
+      "partial_alpha_pixels": 270,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_leg",
+      "folder_id": "2",
+      "file_id": "1",
+      "file": "beaver_leg/beaver_leg-1.png",
+      "declared_size": [
+        68,
+        80
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d0611f3bc19f27c8bb9a2a0d787c5bad61810a6b2e859f4dbffefd2ada201332",
+      "issues": [],
+      "pivot": [
+        0.5882279382032507,
+        0.7081312417984009
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1491,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        68,
+        80
+      ],
+      "bbox": [
+        5,
+        5,
+        62,
+        75
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        5,
+        62,
+        75
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2289,
+      "effective_visible_pixels": 2285,
+      "partial_alpha_pixels": 231,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_leg",
+      "folder_id": "2",
+      "file_id": "2",
+      "file": "beaver_leg/beaver_leg-2.png",
+      "declared_size": [
+        44,
+        72
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "55a11bb7f263a882cba039a086d75233ba76ce0d72b755aaec0b872766b5c002",
+      "issues": [],
+      "pivot": [
+        0.5653295462781732,
+        0.6638958321677314
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1224,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        44,
+        72
+      ],
+      "bbox": [
+        6,
+        6,
+        38,
+        66
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        38,
+        66
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1504,
+      "effective_visible_pixels": 1504,
+      "partial_alpha_pixels": 195,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_leg",
+      "folder_id": "2",
+      "file_id": "3",
+      "file": "beaver_leg/beaver_leg-3.png",
+      "declared_size": [
+        72,
+        44
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "660a9ab4cc616b69676d31cbac20d43e7f2c638aed7d59865686d50e66ad920e",
+      "issues": [],
+      "pivot": [
+        0.5416597227255503,
+        0.7801249894228849
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 926,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        72,
+        44
+      ],
+      "bbox": [
+        5,
+        7,
+        67,
+        37
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        67,
+        37
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1156,
+      "effective_visible_pixels": 1156,
+      "partial_alpha_pixels": 156,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_leg",
+      "folder_id": "2",
+      "file_id": "4",
+      "file": "beaver_leg/beaver_leg-4.png",
+      "declared_size": [
+        68,
+        36
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "57068edb828374e47018d1d0493f00cb58bcd3a724d3dacf44fb7e58a669bc7d",
+      "issues": [],
+      "pivot": [
+        0.5882279382032507,
+        0.9006944497426351
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 671,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        68,
+        36
+      ],
+      "bbox": [
+        5,
+        6,
+        62,
+        30
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        62,
+        30
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1024,
+      "effective_visible_pixels": 1024,
+      "partial_alpha_pixels": 99,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_leg",
+      "folder_id": "2",
+      "file_id": "5",
+      "file": "beaver_leg/beaver_leg-5.png",
+      "declared_size": [
+        64,
+        88
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bc7bf88e5187f27fbd14f1014e97bc56790bb92aed8acbd7a2a71eb0dbd54274",
+      "issues": [],
+      "pivot": [
+        0.6113203093409538,
+        0.7321079644289883
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1587,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        64,
+        88
+      ],
+      "bbox": [
+        5,
+        5,
+        59,
+        83
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        5,
+        59,
+        83
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2491,
+      "effective_visible_pixels": 2491,
+      "partial_alpha_pixels": 206,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_leg",
+      "folder_id": "2",
+      "file_id": "6",
+      "file": "beaver_leg/beaver_leg-6.png",
+      "declared_size": [
+        60,
+        96
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "558a4b2bb2f2daea4be260f2392250dff2e9017f703910e38a235866bda6ae65",
+      "issues": [],
+      "pivot": [
+        0.682075007756551,
+        0.6898489594459534
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1808,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        60,
+        96
+      ],
+      "bbox": [
+        5,
+        7,
+        55,
+        90
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        55,
+        90
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2785,
+      "effective_visible_pixels": 2785,
+      "partial_alpha_pixels": 245,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_leg",
+      "folder_id": "2",
+      "file_id": "7",
+      "file": "beaver_leg/beaver_leg-7.png",
+      "declared_size": [
+        72,
+        84
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4342b21ea4fbe9b35d9c58efe93220989cbd7266deb908bb2a47dafe6c79fb85",
+      "issues": [],
+      "pivot": [
+        0.6180486149258084,
+        0.7256011962890625
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1693,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        72,
+        84
+      ],
+      "bbox": [
+        5,
+        6,
+        67,
+        78
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        67,
+        78
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2384,
+      "effective_visible_pixels": 2384,
+      "partial_alpha_pixels": 265,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "torso",
+      "folder_id": "3",
+      "file_id": "0",
+      "file": "torso/torso-0.png",
+      "declared_size": [
+        300,
+        396
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "45c07a316c33f0360c68fc68a89bf3c397b029ce5b7905b38d386552844a6ee0",
+      "issues": [],
+      "pivot": [
+        0.4802483336130778,
+        0.2604179382324219
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 22488,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        300,
+        396
+      ],
+      "bbox": [
+        6,
+        7,
+        294,
+        389
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        294,
+        389
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 78900,
+      "effective_visible_pixels": 78899,
+      "partial_alpha_pixels": 1787,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "torso",
+      "folder_id": "3",
+      "file_id": "1",
+      "file": "torso/torso-1.png",
+      "declared_size": [
+        264,
+        392
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "fe786db5a00c816332cbec7c50765646a1b1c9d244e714025cbf235e6eef67a1",
+      "issues": [],
+      "pivot": [
+        0.5056799243796956,
+        0.2679859667408223
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17746,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        264,
+        392
+      ],
+      "bbox": [
+        5,
+        6,
+        259,
+        386
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        259,
+        386
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 70704,
+      "effective_visible_pixels": 70699,
+      "partial_alpha_pixels": 1847,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "torso",
+      "folder_id": "3",
+      "file_id": "2",
+      "file": "torso/torso-2.png",
+      "declared_size": [
+        300,
+        396
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "67241ee76b3e64dd96a54aa4dd8fa29e3c7a434e79b9f78e6fab87d64e44d47d",
+      "issues": [],
+      "pivot": [
+        0.5104150001207988,
+        0.2604179382324219
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 22972,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        300,
+        396
+      ],
+      "bbox": [
+        5,
+        7,
+        294,
+        389
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        294,
+        389
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 78858,
+      "effective_visible_pixels": 78856,
+      "partial_alpha_pixels": 1782,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "torso",
+      "folder_id": "3",
+      "file_id": "3",
+      "file": "torso/torso-3.png",
+      "declared_size": [
+        264,
+        392
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "fe786db5a00c816332cbec7c50765646a1b1c9d244e714025cbf235e6eef67a1",
+      "issues": [],
+      "pivot": [
+        0.5056799243796956,
+        0.2679859667408223
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17746,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        264,
+        392
+      ],
+      "bbox": [
+        5,
+        6,
+        259,
+        386
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        259,
+        386
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 70704,
+      "effective_visible_pixels": 70699,
+      "partial_alpha_pixels": 1847,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "torso",
+      "folder_id": "3",
+      "file_id": "4",
+      "file": "torso/torso-4.png",
+      "declared_size": [
+        228,
+        392
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "56eed4c9fa27eb99f534118141ee1498f6d6997a3e2abbffa624fb18325404d3",
+      "issues": [],
+      "pivot": [
+        0.5476951766432377,
+        0.2789553622810208
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 16047,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        228,
+        392
+      ],
+      "bbox": [
+        7,
+        6,
+        221,
+        386
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        221,
+        386
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 60030,
+      "effective_visible_pixels": 60030,
+      "partial_alpha_pixels": 1359,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "torso",
+      "folder_id": "3",
+      "file_id": "5",
+      "file": "torso/torso-5.png",
+      "declared_size": [
+        304,
+        396
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2c98570ad486b97bad58a17966431a3a623c1e5ddbd3130af82e1df5000e304e",
+      "issues": [],
+      "pivot": [
+        0.48239967070127787,
+        0.2604179382324219
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 20448,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        304,
+        396
+      ],
+      "bbox": [
+        7,
+        7,
+        297,
+        389
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        7,
+        297,
+        389
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 79188,
+      "effective_visible_pixels": 79185,
+      "partial_alpha_pixels": 1861,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "torso",
+      "folder_id": "3",
+      "file_id": "6",
+      "file": "torso/torso-6.png",
+      "declared_size": [
+        276,
+        392
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6afbad31a17e8571f37775db5aa7f52655b46e076185e04a34e1eadd9a57f479",
+      "issues": [],
+      "pivot": [
+        0.5178423912628837,
+        0.2679859667408223
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 18844,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        276,
+        392
+      ],
+      "bbox": [
+        5,
+        6,
+        271,
+        386
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        271,
+        386
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 74002,
+      "effective_visible_pixels": 73998,
+      "partial_alpha_pixels": 1973,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "torso",
+      "folder_id": "3",
+      "file_id": "7",
+      "file": "torso/torso-7.png",
+      "declared_size": [
+        264,
+        392
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "70c1c6ddfbd8a821677d8b3ee40c2f6c69f48a522f92d391ad571bad94acfb09",
+      "issues": [],
+      "pivot": [
+        0.5056799243796956,
+        0.2679859667408223
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17157,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        264,
+        392
+      ],
+      "bbox": [
+        5,
+        6,
+        259,
+        386
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        259,
+        386
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 70700,
+      "effective_visible_pixels": 70695,
+      "partial_alpha_pixels": 1842,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "torso",
+      "folder_id": "3",
+      "file_id": "8",
+      "file": "torso/torso-8.png",
+      "declared_size": [
+        300,
+        392
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0c05739a9d6b99d11187f2cb37baf64ce96249c9a8eb5e9bd58353e7cf1a521d",
+      "issues": [],
+      "pivot": [
+        0.4802483336130778,
+        0.25669771311234457
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 18268,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        300,
+        392
+      ],
+      "bbox": [
+        6,
+        5,
+        294,
+        387
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        5,
+        294,
+        387
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 78841,
+      "effective_visible_pixels": 78841,
+      "partial_alpha_pixels": 1759,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_tail",
+      "folder_id": "4",
+      "file_id": "0",
+      "file": "beaver_tail/beaver_tail-0.png",
+      "declared_size": [
+        196,
+        336
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0b04ece6ded05e7a259013e30e91fc830b4cf1a9fc00dc581bd3303dc545a250",
+      "issues": [],
+      "pivot": [
+        0.482140306307345,
+        0.09940624237060547
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 22340,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        196,
+        336
+      ],
+      "bbox": [
+        6,
+        5,
+        190,
+        314
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        5,
+        190,
+        314
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 39537,
+      "effective_visible_pixels": 39536,
+      "partial_alpha_pixels": 910,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_tail",
+      "folder_id": "4",
+      "file_id": "1",
+      "file": "beaver_tail/beaver_tail-1.png",
+      "declared_size": [
+        164,
+        348
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7ff4de5c3aac643d6d7d54311a12da4dce90137d663d5e2ed425694ff223b492",
+      "issues": [],
+      "pivot": [
+        0.8553323280520555,
+        0.10811926304608921
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 15554,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        164,
+        348
+      ],
+      "bbox": [
+        5,
+        7,
+        159,
+        341
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        159,
+        341
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 24688,
+      "effective_visible_pixels": 24687,
+      "partial_alpha_pixels": 1002,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_tail",
+      "folder_id": "4",
+      "file_id": "2",
+      "file": "beaver_tail/beaver_tail-2.png",
+      "declared_size": [
+        156,
+        348
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b0558f7280e366478fc11c973d54fc44f33abcc13da4079d48197cb399047e4b",
+      "issues": [],
+      "pivot": [
+        0.8535224474393405,
+        0.11652444422930142
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 14789,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        156,
+        348
+      ],
+      "bbox": [
+        6,
+        6,
+        150,
+        341
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        150,
+        341
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 27607,
+      "effective_visible_pixels": 27607,
+      "partial_alpha_pixels": 777,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beaver_tail",
+      "folder_id": "4",
+      "file_id": "3",
+      "file": "beaver_tail/beaver_tail-3.png",
+      "declared_size": [
+        192,
+        348
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "663ef190ef74fcd7bc8c14c1e0046155d5943d2b6645cc89caf5841a4a141555",
+      "issues": [],
+      "pivot": [
+        0.8878880341847738,
+        0.10761638071345192
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 15088,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        192,
+        348
+      ],
+      "bbox": [
+        6,
+        7,
+        185,
+        341
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        185,
+        341
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 26154,
+      "effective_visible_pixels": 26151,
+      "partial_alpha_pixels": 1066,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "0",
+      "file": "were_fur/were_fur-0.png",
+      "declared_size": [
+        84,
+        144
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "c98f5fe20a9048657cef531b3a9a35fd61872706090edab62799867749462ab4",
+      "issues": [],
+      "pivot": [
+        0.5946369057609922,
+        0.6810798645019531
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4518,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        84,
+        144
+      ],
+      "bbox": [
+        6,
+        7,
+        78,
+        137
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        78,
+        137
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4305,
+      "effective_visible_pixels": 4305,
+      "partial_alpha_pixels": 775,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "1",
+      "file": "were_fur/were_fur-1.png",
+      "declared_size": [
+        64,
+        116
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0240fc4b2f1d977e75bbd5910e7c466f50375d019354d5622cc9bc08a28f8a93",
+      "issues": [],
+      "pivot": [
+        0.5496015623211861,
+        0.6015129335995378
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3092,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        64,
+        116
+      ],
+      "bbox": [
+        6,
+        7,
+        58,
+        109
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        58,
+        109
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1821,
+      "effective_visible_pixels": 1821,
+      "partial_alpha_pixels": 643,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "2",
+      "file": "were_fur/were_fur-2.png",
+      "declared_size": [
+        40,
+        92
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1a173762f8f692691e7b965332f8b67efded0815d1a101b9ccf01d5fbcb23126",
+      "issues": [],
+      "pivot": [
+        0.3531124949455261,
+        0.5304402164790941
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 782,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        40,
+        92
+      ],
+      "bbox": [
+        6,
+        6,
+        34,
+        85
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        34,
+        85
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 496,
+      "effective_visible_pixels": 496,
+      "partial_alpha_pixels": 320,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "3",
+      "file": "were_fur/were_fur-3.png",
+      "declared_size": [
+        64,
+        92
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7b8fb8801ea714fc1408ca734d8f38a0abb79a9888d639ef44fb8216d94bdd37",
+      "issues": [],
+      "pivot": [
+        0.59022656083107,
+        0.5657663034356158
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2216,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        64,
+        92
+      ],
+      "bbox": [
+        7,
+        6,
+        56,
+        85
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        56,
+        85
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1616,
+      "effective_visible_pixels": 1616,
+      "partial_alpha_pixels": 412,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "4",
+      "file": "were_fur/were_fur-4.png",
+      "declared_size": [
+        44,
+        60
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4d20a6f93b62b647907a8012a38355bf2c71ad52764f25f544f9c80d8d3f433c",
+      "issues": [],
+      "pivot": [
+        0.39885227246717975,
+        0.5195916672547658
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 775,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        44,
+        60
+      ],
+      "bbox": [
+        7,
+        6,
+        37,
+        55
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        37,
+        55
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 382,
+      "effective_visible_pixels": 382,
+      "partial_alpha_pixels": 171,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "5",
+      "file": "were_fur/were_fur-5.png",
+      "declared_size": [
+        116,
+        68
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "c23cb21d8b4b6985c7a1cb5530419ee194dc9f180f2c5dbf7bd104e1e8a72f06",
+      "issues": [],
+      "pivot": [
+        0.41896120433149664,
+        0.5739044091280769
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1745,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        116,
+        68
+      ],
+      "bbox": [
+        7,
+        5,
+        109,
+        63
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        5,
+        109,
+        63
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1023,
+      "effective_visible_pixels": 1023,
+      "partial_alpha_pixels": 403,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "6",
+      "file": "were_fur/were_fur-6.png",
+      "declared_size": [
+        116,
+        84
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "95a22edcde59d70debc60c0a6460162512bb7d78e327bbd6a0852ad40582b2d3",
+      "issues": [],
+      "pivot": [
+        0.43038362470166436,
+        0.6276845250810896
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2649,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        116,
+        84
+      ],
+      "bbox": [
+        5,
+        7,
+        111,
+        78
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        111,
+        78
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1827,
+      "effective_visible_pixels": 1827,
+      "partial_alpha_pixels": 491,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "7",
+      "file": "were_fur/were_fur-7.png",
+      "declared_size": [
+        160,
+        108
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0f2e574a0200fc8958956c6d4c242f792397316025cfa58c7f09d290ac274bbb",
+      "issues": [],
+      "pivot": [
+        0.5240593746304512,
+        0.6657453642951118
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 6137,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        160,
+        108
+      ],
+      "bbox": [
+        5,
+        7,
+        154,
+        101
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        7,
+        154,
+        101
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4238,
+      "effective_visible_pixels": 4238,
+      "partial_alpha_pixels": 1185,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "8",
+      "file": "were_fur/were_fur-8.png",
+      "declared_size": [
+        176,
+        108
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b753297d990daa407da166ba3d774cef28fdd457d8e2aae0a48b500dc5fef73b",
+      "issues": [],
+      "pivot": [
+        0.5374971601096067,
+        0.669217586517334
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7554,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        176,
+        108
+      ],
+      "bbox": [
+        6,
+        6,
+        169,
+        102
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        169,
+        102
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6393,
+      "effective_visible_pixels": 6393,
+      "partial_alpha_pixels": 1362,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "9",
+      "file": "were_fur/were_fur-9.png",
+      "declared_size": [
+        128,
+        76
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e2f3cf3f42a2bc0c7b25810d499259f41600f391e0eb52677dc1a42422de852f",
+      "issues": [],
+      "pivot": [
+        0.4302695319056511,
+        0.270730269582648
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3278,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        128,
+        76
+      ],
+      "bbox": [
+        7,
+        6,
+        121,
+        70
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        121,
+        70
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3398,
+      "effective_visible_pixels": 3398,
+      "partial_alpha_pixels": 540,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "10",
+      "file": "were_fur/were_fur-10.png",
+      "declared_size": [
+        136,
+        88
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b4bf7fde183d6b1b370c578e0866bb3e6dcc83e9f01f34e75cb19d3729428ded",
+      "issues": [],
+      "pivot": [
+        0.4566139719065498,
+        0.32415341247211804
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3422,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        136,
+        88
+      ],
+      "bbox": [
+        7,
+        6,
+        130,
+        82
+      ],
+      "effective_bbox_alpha_gt_8": [
+        7,
+        6,
+        130,
+        82
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5073,
+      "effective_visible_pixels": 5073,
+      "partial_alpha_pixels": 586,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "11",
+      "file": "were_fur/were_fur-11.png",
+      "declared_size": [
+        156,
+        92
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bf0cf0db598d354b8bb3c0969e9ee53219002b7b65a05b935bcd4f46fd04108b",
+      "issues": [],
+      "pivot": [
+        0.4814070509030269,
+        0.308157609856647
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3829,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        156,
+        92
+      ],
+      "bbox": [
+        6,
+        6,
+        150,
+        86
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        6,
+        150,
+        86
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5920,
+      "effective_visible_pixels": 5920,
+      "partial_alpha_pixels": 631,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "12",
+      "file": "were_fur/were_fur-12.png",
+      "declared_size": [
+        28,
+        52
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "adde6dc2fccae52b315b91892f93d8ba8e08fd615e976a723bbe9503d7840c32",
+      "issues": [],
+      "pivot": [
+        0.6169464247567313,
+        0.6153942346572876
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 636,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        28,
+        52
+      ],
+      "bbox": [
+        6,
+        7,
+        22,
+        45
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        7,
+        22,
+        45
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 266,
+      "effective_visible_pixels": 266,
+      "partial_alpha_pixels": 129,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "were_fur",
+      "folder_id": "5",
+      "file_id": "13",
+      "file": "were_fur/were_fur-13.png",
+      "declared_size": [
+        28,
+        60
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "222bd81ac23ca49bef5ab6c121601f902b873dd830a629967ad2fcb23ad0934c",
+      "issues": [],
+      "pivot": [
+        0.6133749995912824,
+        0.6358416716257731
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 887,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        28,
+        60
+      ],
+      "bbox": [
+        5,
+        6,
+        22,
+        54
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        6,
+        22,
+        54
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 517,
+      "effective_visible_pixels": 517,
+      "partial_alpha_pixels": 187,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    }
+  ],
+  "issues": [],
+  "counts": {
+    "symbol_count": 6,
+    "png_count": 58,
+    "unique_png_paths": 58,
+    "decoded_png_count": 58,
+    "blank_png_count": 0,
+    "effectively_blank_png_count": 0,
+    "outside_pivot_count": 0,
+    "error_count": 0,
+    "warning_count": 0
+  },
+  "overview_part": {
+    "build_name": "werebeaver_build",
+    "file": "beaver_head/beaver_head-0.png",
+    "selection": "first_nonempty_part"
+  },
+  "passed": true,
+  "scope": "File/XML/PNG metadata and decode audit only; not visual anatomy, animation, compilation, or game validation."
+}

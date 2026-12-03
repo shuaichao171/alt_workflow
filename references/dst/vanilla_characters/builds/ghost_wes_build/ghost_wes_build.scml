@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<spriter_data scml_version="1.0" generator="dst-asset-tools" generator_version="1">
+	<folder id="0" name="ghost_FX" dst_hash="37794050">
+		<file id="0" name="ghost_FX/ghost_FX-0.png" width="184" height="136" pivot_x="1.3124945267387058" pivot_y="0.32684191535500917" />
+		<file id="1" name="ghost_FX/ghost_FX-1.png" width="216" height="140" pivot_x="1.1944397820366754" pivot_y="0.31232500076293945" />
+		<file id="2" name="ghost_FX/ghost_FX-2.png" width="284" height="140" pivot_x="1.0950668764785982" pivot_y="0.2860750062125069" />
+		<file id="3" name="ghost_FX/ghost_FX-3.png" width="280" height="148" pivot_x="1.2203535897391182" pivot_y="0.1891925657117689" />
+		<file id="4" name="ghost_FX/ghost_FX-4.png" width="272" height="176" pivot_x="1.3979742386761833" pivot_y="0.16349716620011767" />
+		<file id="5" name="ghost_FX/ghost_FX-5.png" width="188" height="184" pivot_x="2.135632941063414" pivot_y="0.125682084456734" />
+		<file id="6" name="ghost_FX/ghost_FX-6.png" width="52" height="28" pivot_x="7.983153709998498" pivot_y="-3.7856785910470148" />
+		<file id="8" name="ghost_FX/ghost_FX-8.png" width="240" height="424" pivot_x="0.472914582490921" pivot_y="-0.22181370573223758" />
+		<file id="9" name="ghost_FX/ghost_FX-9.png" width="236" height="456" pivot_x="0.4724555076178858" pivot_y="-0.1697894983124315" />
+		<file id="10" name="ghost_FX/ghost_FX-10.png" width="248" height="496" pivot_x="0.4677399204623315" pivot_y="-0.13543147425497737" />
+		<file id="11" name="ghost_FX/ghost_FX-11.png" width="268" height="576" pivot_x="0.49440111953820753" pivot_y="0.014497386084662556" />
+		<file id="12" name="ghost_FX/ghost_FX-12.png" width="272" height="676" pivot_x="0.514704044250881" pivot_y="0.07230101816752954" />
+		<file id="13" name="ghost_FX/ghost_FX-13.png" width="248" height="708" pivot_x="0.5060463711138694" pivot_y="0.04664620437191036" />
+		<file id="14" name="ghost_FX/ghost_FX-14.png" width="156" height="532" pivot_x="0.7291634632990911" pivot_y="-0.29473498351591876" />
+		<file id="15" name="ghost_FX/ghost_FX-15.png" width="32" height="172" pivot_x="0.109375" pivot_y="-0.36060466322787965" />
+		<file id="16" name="ghost_FX/ghost_FX-16.png" width="32" height="84" pivot_x="0.19453126192092896" pivot_y="-0.16427380698067795" />
+		<file id="17" name="ghost_FX/ghost_FX-17.png" width="204" height="356" pivot_x="0.505512255079606" pivot_y="0.09269804365179513" />
+		<file id="18" name="ghost_FX/ghost_FX-18.png" width="220" height="552" pivot_x="0.44192954410206187" pivot_y="0.078352361485578" />
+		<file id="20" name="ghost_FX/ghost_FX-20.png" width="424" height="292" pivot_x="0.5212252364968354" pivot_y="-0.3116403867120612" />
+		<file id="21" name="ghost_FX/ghost_FX-21.png" width="484" height="284" pivot_x="0.508831611349563" pivot_y="-0.390841524365922" />
+		<file id="22" name="ghost_FX/ghost_FX-22.png" width="452" height="344" pivot_x="0.5257179209616332" pivot_y="-0.37238081111464383" />
+		<file id="23" name="ghost_FX/ghost_FX-23.png" width="384" height="356" pivot_x="0.49309765609602135" pivot_y="-0.3975392888101299" />
+		<file id="24" name="ghost_FX/ghost_FX-24.png" width="228" height="408" pivot_x="0.4484627205028869" pivot_y="-0.27800002752565867" />
+		<file id="25" name="ghost_FX/ghost_FX-25.png" width="376" height="388" pivot_x="0.463097075198559" pivot_y="-0.4072138992781491" />
+		<file id="26" name="ghost_FX/ghost_FX-26.png" width="352" height="376" pivot_x="0.4691747156056491" pivot_y="-0.5023244492551113" />
+		<file id="27" name="ghost_FX/ghost_FX-27.png" width="380" height="408" pivot_x="0.4783539470873381" pivot_y="-0.4905612421970742" />
+		<file id="28" name="ghost_FX/ghost_FX-28.png" width="360" height="452" pivot_x="0.43548472192552357" pivot_y="-0.3367787589014104" />
+		<file id="29" name="ghost_FX/ghost_FX-29.png" width="360" height="716" pivot_x="0.43513749970330134" pivot_y="0.05446995570006985" />
+		<file id="30" name="ghost_FX/ghost_FX-30.png" width="344" height="812" pivot_x="0.45733866303466086" pivot_y="0.04178018053176957" />
+		<file id="31" name="ghost_FX/ghost_FX-31.png" width="48" height="212" pivot_x="0.09895833333333333" pivot_y="-0.7457499953935731" />
+		<file id="32" name="ghost_FX/ghost_FX-32.png" width="32" height="172" pivot_x="0.109375" pivot_y="-0.36060466322787965" />
+		<file id="33" name="ghost_FX/ghost_FX-33.png" width="32" height="84" pivot_x="0.19453126192092896" pivot_y="-0.16427380698067795" />
+		<file id="34" name="ghost_FX/ghost_FX-34.png" width="184" height="136" pivot_x="1.3124945267387058" pivot_y="0.32684191535500917" />
+		<file id="35" name="ghost_FX/ghost_FX-35.png" width="216" height="140" pivot_x="1.1944397820366754" pivot_y="0.31232500076293945" />
+		<file id="36" name="ghost_FX/ghost_FX-36.png" width="284" height="140" pivot_x="1.0950668764785982" pivot_y="0.2860750062125069" />
+		<file id="37" name="ghost_FX/ghost_FX-37.png" width="280" height="148" pivot_x="1.2203535897391182" pivot_y="0.1891925657117689" />
+		<file id="38" name="ghost_FX/ghost_FX-38.png" width="272" height="176" pivot_x="1.3979742386761833" pivot_y="0.16349716620011767" />
+		<file id="39" name="ghost_FX/ghost_FX-39.png" width="188" height="184" pivot_x="2.135632941063414" pivot_y="0.125682084456734" />
+		<file id="40" name="ghost_FX/ghost_FX-40.png" width="52" height="28" pivot_x="7.983153709998498" pivot_y="-3.7856785910470148" />
+	</folder>
+	<folder id="1" name="ghost_body" dst_hash="1305385618">
+		<file id="0" name="ghost_body/ghost_body-0.png" width="360" height="352" pivot_x="0.5153458330366346" pivot_y="0.6998593807220459" />
+	</folder>
+	<folder id="2" name="ghost_tail" dst_hash="2355720224">
+		<file id="0" name="ghost_tail/ghost_tail-0.png" width="232" height="392" pivot_x="0.46583836243070403" pivot_y="-0.32263775261080996" />
+		<file id="1" name="ghost_tail/ghost_tail-1.png" width="228" height="396" pivot_x="0.46874780613079403" pivot_y="-0.30498481519294507" />
+		<file id="2" name="ghost_tail/ghost_tail-2.png" width="232" height="408" pivot_x="0.47230387967208337" pivot_y="-0.2697892282523362" />
+		<file id="3" name="ghost_tail/ghost_tail-3.png" width="228" height="400" pivot_x="0.4975855264224504" pivot_y="-0.2934349822998046" />
+		<file id="4" name="ghost_tail/ghost_tail-4.png" width="232" height="404" pivot_x="0.5078642239858364" pivot_y="-0.27889606740215034" />
+		<file id="5" name="ghost_tail/ghost_tail-5.png" width="228" height="408" pivot_x="0.5244495617715936" pivot_y="-0.2726691002939261" />
+		<file id="6" name="ghost_tail/ghost_tail-6.png" width="236" height="412" pivot_x="0.5308241520897817" pivot_y="-0.25782524034814935" />
+		<file id="7" name="ghost_tail/ghost_tail-7.png" width="236" height="408" pivot_x="0.525421609312801" pivot_y="-0.2718112421970742" />
+		<file id="8" name="ghost_tail/ghost_tail-8.png" width="232" height="412" pivot_x="0.5100193969134627" pivot_y="-0.26170875030813856" />
+		<file id="9" name="ghost_tail/ghost_tail-9.png" width="232" height="408" pivot_x="0.5003211206981334" pivot_y="-0.2713823505476409" />
+		<file id="10" name="ghost_tail/ghost_tail-10.png" width="232" height="404" pivot_x="0.4895452589824282" pivot_y="-0.2829183446298731" />
+		<file id="11" name="ghost_tail/ghost_tail-11.png" width="224" height="404" pivot_x="0.49564508934106144" pivot_y="-0.2866312159170019" />
+		<file id="12" name="ghost_tail/ghost_tail-12.png" width="236" height="404" pivot_x="0.479129237643743" pivot_y="-0.28415596839224944" />
+		<file id="13" name="ghost_tail/ghost_tail-13.png" width="232" height="408" pivot_x="0.4806012922319873" pivot_y="-0.2723014681946998" />
+		<file id="14" name="ghost_tail/ghost_tail-14.png" width="232" height="408" pivot_x="0.485234914154842" pivot_y="-0.2710147184484146" />
+		<file id="15" name="ghost_tail/ghost_tail-15.png" width="228" height="400" pivot_x="0.47039254297289934" pivot_y="-0.2930599975585937" />
+	</folder>
+	<folder id="3" name="ghost_eyes" dst_hash="3729827858">
+		<file id="0" name="ghost_eyes/ghost_eyes-0.png" width="128" height="104" pivot_x="0.49355078116059303" pivot_y="0.6805336475372314" />
+		<file id="1" name="ghost_eyes/ghost_eyes-1.png" width="128" height="88" pivot_x="0.48964453116059303" pivot_y="0.8196079514243386" />
+		<file id="2" name="ghost_eyes/ghost_eyes-2.png" width="116" height="96" pivot_x="0.31034051960912246" pivot_y="0.6372447907924652" />
+		<file id="3" name="ghost_eyes/ghost_eyes-3.png" width="128" height="96" pivot_x="0.49745703116059303" pivot_y="0.7432343761126201" />
+	</folder>
+	<entity id="0" name="ghost_wes_build" />
+</spriter_data>

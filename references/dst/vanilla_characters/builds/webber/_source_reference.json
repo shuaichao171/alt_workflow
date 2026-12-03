@@ -1,0 +1,36 @@
+{
+  "character_id": "webber",
+  "build": "webber",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/webber.zip",
+    "zip_sha256": "101ef47f7f91a2916607c501e18768792d21519844fe31633e6b1ab346860b27",
+    "zip_bytes": 398382,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 16373,
+      "skin_prefab": "webber_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/webber.zip",
+  "normalized_sha256": "3f0b63aa5f21b471ba28206abeffd2ec97550338984b877ccefec038e7fd8fbb",
+  "material_count": 1,
+  "symbol_count": 15,
+  "source_frames": 142,
+  "expanded_frames": 142,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 142,
+  "warnings": [],
+  "scml": "webber.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

@@ -1,0 +1,39 @@
+{
+  "character_id": "wanda",
+  "build": "wanda_old",
+  "kind": "state",
+  "mode": "old_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/wanda_old.zip",
+    "zip_sha256": "fc8f1b908147e8b7788c669afe8cc6dc4fc605bbc374d57284526cc740de5899",
+    "zip_bytes": 13717,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/wanda_old.dyn",
+    "texture_sha256": "549401cbdafc83a354b89017e97d0c22f0a4225ddf3eb1cfce8f19f9e8de116a",
+    "texture_bytes": 579045
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 14850,
+      "skin_prefab": "wanda_none",
+      "skin_mode": "old_skin"
+    }
+  ],
+  "normalized_package": "_sources/wanda_old.zip",
+  "normalized_sha256": "3f59d727d35fd87555a792e71ef4b7b478c1913495aa3a43037387d3aa9c9837",
+  "material_count": 1,
+  "symbol_count": 18,
+  "source_frames": 163,
+  "expanded_frames": 176,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 176,
+  "warnings": [],
+  "scml": "wanda_old.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

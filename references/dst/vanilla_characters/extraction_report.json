@@ -1,0 +1,333 @@
+{
+  "expected_builds": 54,
+  "exported_builds": 54,
+  "total_images": 5720,
+  "results": [
+    {
+      "name": "beard",
+      "status": "exported",
+      "images": 27,
+      "warnings": []
+    },
+    {
+      "name": "beard_silk",
+      "status": "exported",
+      "images": 27,
+      "warnings": []
+    },
+    {
+      "name": "ghost_walter",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wanda_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_warly_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wathgrithr_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_waxwell_build",
+      "status": "exported",
+      "images": 107,
+      "warnings": []
+    },
+    {
+      "name": "ghost_webber_build",
+      "status": "exported",
+      "images": 60,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wendy_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_werebeaver_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_weregoose_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_weremoose_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wes_build",
+      "status": "exported",
+      "images": 60,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wickerbottom_build",
+      "status": "exported",
+      "images": 60,
+      "warnings": []
+    },
+    {
+      "name": "ghost_willow_build",
+      "status": "exported",
+      "images": 62,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wilson_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_winona_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wolfgang_build",
+      "status": "exported",
+      "images": 60,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wonkey_build",
+      "status": "exported",
+      "images": 63,
+      "warnings": []
+    },
+    {
+      "name": "ghost_woodie_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wormwood_build",
+      "status": "exported",
+      "images": 61,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wortox_build",
+      "status": "exported",
+      "images": 63,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wurt",
+      "status": "exported",
+      "images": 63,
+      "warnings": []
+    },
+    {
+      "name": "ghost_wx78_build",
+      "status": "exported",
+      "images": 60,
+      "warnings": []
+    },
+    {
+      "name": "walter",
+      "status": "exported",
+      "images": 135,
+      "warnings": []
+    },
+    {
+      "name": "wanda",
+      "status": "exported",
+      "images": 150,
+      "warnings": []
+    },
+    {
+      "name": "wanda_old",
+      "status": "exported",
+      "images": 176,
+      "warnings": []
+    },
+    {
+      "name": "wanda_young",
+      "status": "exported",
+      "images": 149,
+      "warnings": []
+    },
+    {
+      "name": "warly",
+      "status": "exported",
+      "images": 157,
+      "warnings": []
+    },
+    {
+      "name": "wathgrithr",
+      "status": "exported",
+      "images": 127,
+      "warnings": []
+    },
+    {
+      "name": "waxwell",
+      "status": "exported",
+      "images": 122,
+      "warnings": []
+    },
+    {
+      "name": "webber",
+      "status": "exported",
+      "images": 142,
+      "warnings": []
+    },
+    {
+      "name": "wendy",
+      "status": "exported",
+      "images": 159,
+      "warnings": []
+    },
+    {
+      "name": "werebeaver_build",
+      "status": "exported",
+      "images": 58,
+      "warnings": []
+    },
+    {
+      "name": "weregoose_build",
+      "status": "exported",
+      "images": 108,
+      "warnings": []
+    },
+    {
+      "name": "weremoose_build",
+      "status": "exported",
+      "images": 170,
+      "warnings": []
+    },
+    {
+      "name": "wes",
+      "status": "exported",
+      "images": 144,
+      "warnings": []
+    },
+    {
+      "name": "wickerbottom",
+      "status": "exported",
+      "images": 162,
+      "warnings": []
+    },
+    {
+      "name": "willow",
+      "status": "exported",
+      "images": 134,
+      "warnings": []
+    },
+    {
+      "name": "wilson",
+      "status": "exported",
+      "images": 132,
+      "warnings": []
+    },
+    {
+      "name": "winona",
+      "status": "exported",
+      "images": 124,
+      "warnings": []
+    },
+    {
+      "name": "wolfgang",
+      "status": "exported",
+      "images": 124,
+      "warnings": []
+    },
+    {
+      "name": "wolfgang_mighty",
+      "status": "exported",
+      "images": 123,
+      "warnings": []
+    },
+    {
+      "name": "wolfgang_skinny",
+      "status": "exported",
+      "images": 123,
+      "warnings": []
+    },
+    {
+      "name": "wonkey",
+      "status": "exported",
+      "images": 148,
+      "warnings": []
+    },
+    {
+      "name": "woodie",
+      "status": "exported",
+      "images": 122,
+      "warnings": []
+    },
+    {
+      "name": "wormwood",
+      "status": "exported",
+      "images": 175,
+      "warnings": []
+    },
+    {
+      "name": "wormwood_stage_2",
+      "status": "exported",
+      "images": 175,
+      "warnings": []
+    },
+    {
+      "name": "wormwood_stage_3",
+      "status": "exported",
+      "images": 166,
+      "warnings": []
+    },
+    {
+      "name": "wormwood_stage_4",
+      "status": "exported",
+      "images": 166,
+      "warnings": []
+    },
+    {
+      "name": "wortox",
+      "status": "exported",
+      "images": 166,
+      "warnings": []
+    },
+    {
+      "name": "wurt",
+      "status": "exported",
+      "images": 146,
+      "warnings": []
+    },
+    {
+      "name": "wurt_powerup",
+      "status": "exported",
+      "images": 145,
+      "warnings": []
+    },
+    {
+      "name": "wx78",
+      "status": "exported",
+      "images": 148,
+      "warnings": []
+    }
+  ],
+  "failures": [],
+  "elapsed_seconds": 166.04
+}

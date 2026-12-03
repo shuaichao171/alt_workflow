@@ -1,0 +1,36 @@
+{
+  "character_id": "wolfgang",
+  "build": "ghost_wolfgang_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/ghost_wolfgang_build.zip",
+    "zip_sha256": "63b6c2ca9a3ab49e25b8f2a1c86672df8a8d65eb54e42179de6667385228049e",
+    "zip_bytes": 251475,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 19277,
+      "skin_prefab": "wolfgang_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_wolfgang_build.zip",
+  "normalized_sha256": "93c416cfd5039f3b161fd335881b566f08f3d45c0f81a2c5da98cfc21dc011a6",
+  "material_count": 1,
+  "symbol_count": 4,
+  "source_frames": 60,
+  "expanded_frames": 60,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 60,
+  "warnings": [],
+  "scml": "ghost_wolfgang_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

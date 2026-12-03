@@ -1,0 +1,36 @@
+{
+  "character_id": "wx78",
+  "build": "wx78",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/wx78.zip",
+    "zip_sha256": "959ae6b4e19e4feddfd7c9695f5d41d09d5186284c21605c0b492cdeca3da075",
+    "zip_bytes": 333661,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 21232,
+      "skin_prefab": "wx78_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/wx78.zip",
+  "normalized_sha256": "39537cec30718b59215bb7fb9c4e16d45d0190a68a9af837624b9cbff309b29d",
+  "material_count": 1,
+  "symbol_count": 16,
+  "source_frames": 148,
+  "expanded_frames": 148,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 148,
+  "warnings": [],
+  "scml": "wx78.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

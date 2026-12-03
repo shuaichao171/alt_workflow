@@ -1,0 +1,36 @@
+{
+  "character_id": "waxwell",
+  "build": "waxwell",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/waxwell.zip",
+    "zip_sha256": "309cb65319a3cd320476f51524cff66de656fd5c10eca35a47039a6bea92e2ba",
+    "zip_bytes": 306809,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 15987,
+      "skin_prefab": "waxwell_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/waxwell.zip",
+  "normalized_sha256": "05221e931e566cb4b0cef97e35c72fd3997b2de4a4a6cc9ef96d0588df488296",
+  "material_count": 1,
+  "symbol_count": 13,
+  "source_frames": 122,
+  "expanded_frames": 122,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 122,
+  "warnings": [],
+  "scml": "waxwell.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

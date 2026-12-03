@@ -1,0 +1,1300 @@
+{
+  "schema_version": 1,
+  "build_name": "beard_silk",
+  "build_directory": "builds/beard_silk",
+  "scml": {
+    "file": "beard_silk.scml",
+    "sha256": "1ee0694fa071a247017c868deffc69cecc8c37c0a19932f73243f2bfd9e12137",
+    "entity_count": 1,
+    "animation_count": 0,
+    "animations": [],
+    "mainline_key_count": 0,
+    "timeline_count": 0,
+    "bone_ref_count": 0,
+    "object_ref_count": 0,
+    "content": "build_only"
+  },
+  "symbols": [
+    {
+      "id": "0",
+      "name": "beardsilk_medium",
+      "png_count": 9,
+      "blank_png_count": 0
+    },
+    {
+      "id": "1",
+      "name": "beardsilk_long",
+      "png_count": 9,
+      "blank_png_count": 0
+    },
+    {
+      "id": "2",
+      "name": "beardsilk_short",
+      "png_count": 9,
+      "blank_png_count": 0
+    }
+  ],
+  "files": [
+    {
+      "symbol": "beardsilk_medium",
+      "folder_id": "0",
+      "file_id": "0",
+      "file": "beardsilk_medium/beardsilk_medium-0.png",
+      "declared_size": [
+        168,
+        169
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "89221b429d4395e5e8636e01184c8228495152e859ec83b8ffa33b4225508b3d",
+      "issues": [],
+      "pivot": [
+        0.5592261950174967,
+        0.9096153755865154
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10494,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        168,
+        169
+      ],
+      "bbox": [
+        4,
+        4,
+        164,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        164,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11207,
+      "effective_visible_pixels": 11078,
+      "partial_alpha_pixels": 1175,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_medium",
+      "folder_id": "0",
+      "file_id": "1",
+      "file": "beardsilk_medium/beardsilk_medium-1.png",
+      "declared_size": [
+        177,
+        168
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "300af39d2d779d5b12f4f5fe6f2756c49d2e56f39beb477cfad18aae51f68131",
+      "issues": [],
+      "pivot": [
+        0.8325035612461931,
+        0.9145833424159459
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 9993,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        177,
+        168
+      ],
+      "bbox": [
+        4,
+        4,
+        173,
+        164
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        173,
+        164
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11329,
+      "effective_visible_pixels": 11197,
+      "partial_alpha_pixels": 1136,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_medium",
+      "folder_id": "0",
+      "file_id": "2",
+      "file": "beardsilk_medium/beardsilk_medium-2.png",
+      "declared_size": [
+        168,
+        169
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "8520b580b0eb243e8767e7f2013dbd51d11ba0d2e686eeaaecd7b04319163cdd",
+      "issues": [],
+      "pivot": [
+        0.5592261950174967,
+        0.9096153755865154
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10480,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        168,
+        169
+      ],
+      "bbox": [
+        4,
+        4,
+        164,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        164,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11025,
+      "effective_visible_pixels": 10892,
+      "partial_alpha_pixels": 1180,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_medium",
+      "folder_id": "0",
+      "file_id": "3",
+      "file": "beardsilk_medium/beardsilk_medium-3.png",
+      "declared_size": [
+        168,
+        169
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "89221b429d4395e5e8636e01184c8228495152e859ec83b8ffa33b4225508b3d",
+      "issues": [],
+      "pivot": [
+        0.5592261950174967,
+        0.9096153755865154
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10494,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        168,
+        169
+      ],
+      "bbox": [
+        4,
+        4,
+        164,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        164,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11207,
+      "effective_visible_pixels": 11078,
+      "partial_alpha_pixels": 1175,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_medium",
+      "folder_id": "0",
+      "file_id": "4",
+      "file": "beardsilk_medium/beardsilk_medium-4.png",
+      "declared_size": [
+        168,
+        169
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "89221b429d4395e5e8636e01184c8228495152e859ec83b8ffa33b4225508b3d",
+      "issues": [],
+      "pivot": [
+        0.5592261950174967,
+        0.9096153755865154
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10494,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        168,
+        169
+      ],
+      "bbox": [
+        4,
+        4,
+        164,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        164,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11207,
+      "effective_visible_pixels": 11078,
+      "partial_alpha_pixels": 1175,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_medium",
+      "folder_id": "0",
+      "file_id": "5",
+      "file": "beardsilk_medium/beardsilk_medium-5.png",
+      "declared_size": [
+        168,
+        169
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "89221b429d4395e5e8636e01184c8228495152e859ec83b8ffa33b4225508b3d",
+      "issues": [],
+      "pivot": [
+        0.5592261950174967,
+        0.9096153755865154
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10494,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        168,
+        169
+      ],
+      "bbox": [
+        4,
+        4,
+        164,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        164,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11207,
+      "effective_visible_pixels": 11078,
+      "partial_alpha_pixels": 1175,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_medium",
+      "folder_id": "0",
+      "file_id": "6",
+      "file": "beardsilk_medium/beardsilk_medium-6.png",
+      "declared_size": [
+        168,
+        169
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "89221b429d4395e5e8636e01184c8228495152e859ec83b8ffa33b4225508b3d",
+      "issues": [],
+      "pivot": [
+        0.5592261950174967,
+        0.9096153755865154
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10494,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        168,
+        169
+      ],
+      "bbox": [
+        4,
+        4,
+        164,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        164,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11207,
+      "effective_visible_pixels": 11078,
+      "partial_alpha_pixels": 1175,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_medium",
+      "folder_id": "0",
+      "file_id": "7",
+      "file": "beardsilk_medium/beardsilk_medium-7.png",
+      "declared_size": [
+        168,
+        169
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "89221b429d4395e5e8636e01184c8228495152e859ec83b8ffa33b4225508b3d",
+      "issues": [],
+      "pivot": [
+        0.5592261950174967,
+        0.9096153755865154
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10494,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        168,
+        169
+      ],
+      "bbox": [
+        4,
+        4,
+        164,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        164,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11207,
+      "effective_visible_pixels": 11078,
+      "partial_alpha_pixels": 1175,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_medium",
+      "folder_id": "0",
+      "file_id": "8",
+      "file": "beardsilk_medium/beardsilk_medium-8.png",
+      "declared_size": [
+        168,
+        169
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "89221b429d4395e5e8636e01184c8228495152e859ec83b8ffa33b4225508b3d",
+      "issues": [],
+      "pivot": [
+        0.5592261950174967,
+        0.9096153755865154
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10494,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        168,
+        169
+      ],
+      "bbox": [
+        4,
+        4,
+        164,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        164,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11207,
+      "effective_visible_pixels": 11078,
+      "partial_alpha_pixels": 1175,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_long",
+      "folder_id": "1",
+      "file_id": "0",
+      "file": "beardsilk_long/beardsilk_long-0.png",
+      "declared_size": [
+        167,
+        205
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "cdf6d45fd754c093db0d8a751edc664191af266db6b971868428c81d80a37d9f",
+      "issues": [],
+      "pivot": [
+        0.5608477221277659,
+        0.9246341612280868
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13646,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        205
+      ],
+      "bbox": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16204,
+      "effective_visible_pixels": 16079,
+      "partial_alpha_pixels": 1401,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_long",
+      "folder_id": "1",
+      "file_id": "1",
+      "file": "beardsilk_long/beardsilk_long-1.png",
+      "declared_size": [
+        177,
+        202
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ba10c6c62515cbf4078207978516e511f1cdbb9c5f62f4267e2c062d1da3f761",
+      "issues": [],
+      "pivot": [
+        0.8325035612461931,
+        0.9309406091671178
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 12160,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        177,
+        202
+      ],
+      "bbox": [
+        4,
+        4,
+        173,
+        198
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        173,
+        198
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 14840,
+      "effective_visible_pixels": 14741,
+      "partial_alpha_pixels": 1147,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_long",
+      "folder_id": "1",
+      "file_id": "2",
+      "file": "beardsilk_long/beardsilk_long-2.png",
+      "declared_size": [
+        167,
+        205
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "15ddc6ad95c23586720df20ddf431766b4c3413e62c2b2123834aa2f60707b1b",
+      "issues": [],
+      "pivot": [
+        0.5608477221277659,
+        0.9246341612280868
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13341,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        205
+      ],
+      "bbox": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 15831,
+      "effective_visible_pixels": 15707,
+      "partial_alpha_pixels": 1347,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_long",
+      "folder_id": "1",
+      "file_id": "3",
+      "file": "beardsilk_long/beardsilk_long-3.png",
+      "declared_size": [
+        167,
+        205
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "cdf6d45fd754c093db0d8a751edc664191af266db6b971868428c81d80a37d9f",
+      "issues": [],
+      "pivot": [
+        0.5608477221277659,
+        0.9246341612280868
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13646,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        205
+      ],
+      "bbox": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16204,
+      "effective_visible_pixels": 16079,
+      "partial_alpha_pixels": 1401,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_long",
+      "folder_id": "1",
+      "file_id": "4",
+      "file": "beardsilk_long/beardsilk_long-4.png",
+      "declared_size": [
+        167,
+        205
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "cdf6d45fd754c093db0d8a751edc664191af266db6b971868428c81d80a37d9f",
+      "issues": [],
+      "pivot": [
+        0.5608477221277659,
+        0.9246341612280868
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13646,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        205
+      ],
+      "bbox": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16204,
+      "effective_visible_pixels": 16079,
+      "partial_alpha_pixels": 1401,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_long",
+      "folder_id": "1",
+      "file_id": "5",
+      "file": "beardsilk_long/beardsilk_long-5.png",
+      "declared_size": [
+        167,
+        205
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "cdf6d45fd754c093db0d8a751edc664191af266db6b971868428c81d80a37d9f",
+      "issues": [],
+      "pivot": [
+        0.5608477221277659,
+        0.9246341612280868
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13646,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        205
+      ],
+      "bbox": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16204,
+      "effective_visible_pixels": 16079,
+      "partial_alpha_pixels": 1401,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_long",
+      "folder_id": "1",
+      "file_id": "6",
+      "file": "beardsilk_long/beardsilk_long-6.png",
+      "declared_size": [
+        167,
+        205
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "cdf6d45fd754c093db0d8a751edc664191af266db6b971868428c81d80a37d9f",
+      "issues": [],
+      "pivot": [
+        0.5608477221277659,
+        0.9246341612280868
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13646,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        205
+      ],
+      "bbox": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16204,
+      "effective_visible_pixels": 16079,
+      "partial_alpha_pixels": 1401,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_long",
+      "folder_id": "1",
+      "file_id": "7",
+      "file": "beardsilk_long/beardsilk_long-7.png",
+      "declared_size": [
+        167,
+        205
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "cdf6d45fd754c093db0d8a751edc664191af266db6b971868428c81d80a37d9f",
+      "issues": [],
+      "pivot": [
+        0.5608477221277659,
+        0.9246341612280868
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13646,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        205
+      ],
+      "bbox": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16204,
+      "effective_visible_pixels": 16079,
+      "partial_alpha_pixels": 1401,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_long",
+      "folder_id": "1",
+      "file_id": "8",
+      "file": "beardsilk_long/beardsilk_long-8.png",
+      "declared_size": [
+        167,
+        205
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "cdf6d45fd754c093db0d8a751edc664191af266db6b971868428c81d80a37d9f",
+      "issues": [],
+      "pivot": [
+        0.5608477221277659,
+        0.9246341612280868
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13646,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        205
+      ],
+      "bbox": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        163,
+        201
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 16204,
+      "effective_visible_pixels": 16079,
+      "partial_alpha_pixels": 1401,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_short",
+      "folder_id": "2",
+      "file_id": "0",
+      "file": "beardsilk_short/beardsilk_short-0.png",
+      "declared_size": [
+        167,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "98c94cc344f13bbbf1eef970cb61fc0983b96c24f302043f41ed80e1f8f9bd73",
+      "issues": [],
+      "pivot": [
+        0.5624251508427237,
+        0.8909615443303035
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7480,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        130
+      ],
+      "bbox": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7140,
+      "effective_visible_pixels": 7026,
+      "partial_alpha_pixels": 1014,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_short",
+      "folder_id": "2",
+      "file_id": "1",
+      "file": "beardsilk_short/beardsilk_short-1.png",
+      "declared_size": [
+        175,
+        122
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6938e551087f598576c1764a6b9bb24c478bafbf5fc066e46a9bdb4b662edb12",
+      "issues": [],
+      "pivot": [
+        0.8422513035365513,
+        0.8901639219190254
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7338,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        175,
+        122
+      ],
+      "bbox": [
+        4,
+        4,
+        171,
+        118
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        171,
+        118
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6978,
+      "effective_visible_pixels": 6846,
+      "partial_alpha_pixels": 1066,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_short",
+      "folder_id": "2",
+      "file_id": "2",
+      "file": "beardsilk_short/beardsilk_short-2.png",
+      "declared_size": [
+        167,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "f5f9a8b0bf3d04e6f0274c6768d6d99e96b478575066a8037df9c52c3decaed2",
+      "issues": [],
+      "pivot": [
+        0.5624251508427237,
+        0.8909615443303035
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7401,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        130
+      ],
+      "bbox": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6999,
+      "effective_visible_pixels": 6873,
+      "partial_alpha_pixels": 1010,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_short",
+      "folder_id": "2",
+      "file_id": "3",
+      "file": "beardsilk_short/beardsilk_short-3.png",
+      "declared_size": [
+        167,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d407f0cc203454d96060ba78e312d2c926fb29d800dc44cd956594f4d303823b",
+      "issues": [],
+      "pivot": [
+        0.5624251508427237,
+        0.8909615443303035
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7481,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        130
+      ],
+      "bbox": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7140,
+      "effective_visible_pixels": 7026,
+      "partial_alpha_pixels": 1014,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_short",
+      "folder_id": "2",
+      "file_id": "4",
+      "file": "beardsilk_short/beardsilk_short-4.png",
+      "declared_size": [
+        167,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d407f0cc203454d96060ba78e312d2c926fb29d800dc44cd956594f4d303823b",
+      "issues": [],
+      "pivot": [
+        0.5624251508427237,
+        0.8909615443303035
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7481,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        130
+      ],
+      "bbox": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7140,
+      "effective_visible_pixels": 7026,
+      "partial_alpha_pixels": 1014,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_short",
+      "folder_id": "2",
+      "file_id": "5",
+      "file": "beardsilk_short/beardsilk_short-5.png",
+      "declared_size": [
+        167,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d407f0cc203454d96060ba78e312d2c926fb29d800dc44cd956594f4d303823b",
+      "issues": [],
+      "pivot": [
+        0.5624251508427237,
+        0.8909615443303035
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7481,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        130
+      ],
+      "bbox": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7140,
+      "effective_visible_pixels": 7026,
+      "partial_alpha_pixels": 1014,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_short",
+      "folder_id": "2",
+      "file_id": "6",
+      "file": "beardsilk_short/beardsilk_short-6.png",
+      "declared_size": [
+        167,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d407f0cc203454d96060ba78e312d2c926fb29d800dc44cd956594f4d303823b",
+      "issues": [],
+      "pivot": [
+        0.5624251508427237,
+        0.8909615443303035
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7481,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        130
+      ],
+      "bbox": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7140,
+      "effective_visible_pixels": 7026,
+      "partial_alpha_pixels": 1014,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_short",
+      "folder_id": "2",
+      "file_id": "7",
+      "file": "beardsilk_short/beardsilk_short-7.png",
+      "declared_size": [
+        167,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d407f0cc203454d96060ba78e312d2c926fb29d800dc44cd956594f4d303823b",
+      "issues": [],
+      "pivot": [
+        0.5624251508427237,
+        0.8909615443303035
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7481,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        130
+      ],
+      "bbox": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7140,
+      "effective_visible_pixels": 7026,
+      "partial_alpha_pixels": 1014,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "beardsilk_short",
+      "folder_id": "2",
+      "file_id": "8",
+      "file": "beardsilk_short/beardsilk_short-8.png",
+      "declared_size": [
+        167,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d407f0cc203454d96060ba78e312d2c926fb29d800dc44cd956594f4d303823b",
+      "issues": [],
+      "pivot": [
+        0.5624251508427237,
+        0.8909615443303035
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 7481,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        167,
+        130
+      ],
+      "bbox": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        163,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7140,
+      "effective_visible_pixels": 7026,
+      "partial_alpha_pixels": 1014,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    }
+  ],
+  "issues": [],
+  "counts": {
+    "symbol_count": 3,
+    "png_count": 27,
+    "unique_png_paths": 27,
+    "decoded_png_count": 27,
+    "blank_png_count": 0,
+    "effectively_blank_png_count": 0,
+    "outside_pivot_count": 0,
+    "error_count": 0,
+    "warning_count": 0
+  },
+  "overview_part": {
+    "build_name": "beard_silk",
+    "file": "beardsilk_medium/beardsilk_medium-0.png",
+    "selection": "first_nonempty_part"
+  },
+  "passed": true,
+  "scope": "File/XML/PNG metadata and decode audit only; not visual anatomy, animation, compilation, or game validation."
+}

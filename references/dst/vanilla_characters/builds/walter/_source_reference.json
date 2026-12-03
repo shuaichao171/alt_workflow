@@ -1,0 +1,39 @@
+{
+  "character_id": "walter",
+  "build": "walter",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/walter.zip",
+    "zip_sha256": "94318b486cd39ed3b4c2fb44107e8f3433f16d53aa273550119ae1287d254f48",
+    "zip_bytes": 11709,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/walter.dyn",
+    "texture_sha256": "429dfec0739b12d254e8f24b472ca942ef010351619e35fd28f44bca7d1efbad",
+    "texture_bytes": 441684
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 14444,
+      "skin_prefab": "walter_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/walter.zip",
+  "normalized_sha256": "458981fce7d6bcfbe3bbc2ce4f317b0319a89c57cfa3168dae0715bbba30263a",
+  "material_count": 1,
+  "symbol_count": 14,
+  "source_frames": 129,
+  "expanded_frames": 135,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 135,
+  "warnings": [],
+  "scml": "walter.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

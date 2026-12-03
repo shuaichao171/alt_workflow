@@ -1,0 +1,38 @@
+DST default-character DYN decoding helper
+
+Purpose
+  Read installed default-character atlas archives for a local art
+  reference library. This helper does not access an account, modify the game,
+  change character ownership, or enable assets in gameplay.
+
+Primary source
+  Repository: https://github.com/UNOWEN-OwO/dyn_decrypt
+  Pinned revision: 1c61bbbd09810aeb35b72a265bc52208fdbbe081
+  Implementation:
+    https://github.com/UNOWEN-OwO/dyn_decrypt/blob/1c61bbbd09810aeb35b72a265bc52208fdbbe081/main.py
+  License:
+    https://github.com/UNOWEN-OwO/dyn_decrypt/blob/1c61bbbd09810aeb35b72a265bc52208fdbbe081/LICENSE
+  License type: MIT; full notice preserved in decode_dyn_LICENSE.txt.
+
+Adaptation
+  The source defines an eight-byte permutation and XOR transform. All complete
+  eight-byte blocks except the final block are transformed. The final one to
+  eight bytes pass through unchanged. Input beginning with PK passes through.
+  The local helper provides a byte-oriented importable API, validates ZIP
+  structure, adds an input-size bound, and has a CLI that validates member CRCs
+  and refuses to overwrite existing output. It does not include encryption.
+
+API
+  from decode_dyn import decode_dyn
+  zip_bytes = decode_dyn(dyn_bytes)
+
+Integration
+  Pair a default build ZIP from databundles/anim_dynamic.zip with its matching
+  atlas DYN from anim/dynamic. Decode the DYN, verify ZIP member CRCs, and merge
+  its texture members with the build ZIP in a new temporary ZIP. Pass that ZIP
+  to the existing decompile_zip_to_directory function. Do not rename a
+  build-only ZIP and treat missing images as a successful texture extraction.
+
+CLI
+  python decode_dyn.py input.dyn new_output.zip
+  Python standard library only. No installation required. Inputs unchanged.

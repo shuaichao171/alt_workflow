@@ -1,0 +1,39 @@
+{
+  "character_id": "wurt",
+  "build": "ghost_wurt",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/ghost_wurt.zip",
+    "zip_sha256": "46ae3767cb96aefbf7da2adae2ca47f6c608b50c0776eaad5596a571b667df4e",
+    "zip_bytes": 19482,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/ghost_wurt.dyn",
+    "texture_sha256": "da85909b2a019f579ebc3509a312c275616b25784a0df064b0e7f0c1cd92827a",
+    "texture_bytes": 775133
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 20685,
+      "skin_prefab": "wurt_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_wurt.zip",
+  "normalized_sha256": "4ee30564cc3249c0f14b9d698f6dd41a6c6e1836eaffac958a3dcd582423391f",
+  "material_count": 2,
+  "symbol_count": 6,
+  "source_frames": 63,
+  "expanded_frames": 63,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 63,
+  "warnings": [],
+  "scml": "ghost_wurt.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

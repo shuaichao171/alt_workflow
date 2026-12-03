@@ -1,0 +1,36 @@
+{
+  "character_id": "wolfgang",
+  "build": "wolfgang_mighty",
+  "kind": "state",
+  "mode": "mighty_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/wolfgang_mighty.zip",
+    "zip_sha256": "c8e12ad9c480ddb454ffabd8ab5bf16e77dc8e60b3447e10ca11115fa6866be0",
+    "zip_bytes": 479240,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 19277,
+      "skin_prefab": "wolfgang_none",
+      "skin_mode": "mighty_skin"
+    }
+  ],
+  "normalized_package": "_sources/wolfgang_mighty.zip",
+  "normalized_sha256": "9c878edbecf98acf6f20cf302767a032ba0c38870a0e186f11aa7f85f5e2130e",
+  "material_count": 1,
+  "symbol_count": 12,
+  "source_frames": 123,
+  "expanded_frames": 123,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 123,
+  "warnings": [],
+  "scml": "wolfgang_mighty.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

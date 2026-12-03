@@ -1,0 +1,7962 @@
+{
+  "schema_version": 1,
+  "build_name": "weremoose_build",
+  "build_directory": "builds/weremoose_build",
+  "scml": {
+    "file": "weremoose_build.scml",
+    "sha256": "919df8e4d17b7eee3c3eae32afcf7f26fa77abc88e138ae88b01b6eba249c90d",
+    "entity_count": 1,
+    "animation_count": 0,
+    "animations": [],
+    "mainline_key_count": 0,
+    "timeline_count": 0,
+    "bone_ref_count": 0,
+    "object_ref_count": 0,
+    "content": "build_only"
+  },
+  "symbols": [
+    {
+      "id": "0",
+      "name": "weremoose_arm_lower",
+      "png_count": 4,
+      "blank_png_count": 0
+    },
+    {
+      "id": "1",
+      "name": "weremoose_antlers01",
+      "png_count": 10,
+      "blank_png_count": 0
+    },
+    {
+      "id": "2",
+      "name": "weremoose_hand",
+      "png_count": 15,
+      "blank_png_count": 0
+    },
+    {
+      "id": "3",
+      "name": "weremoose_torso",
+      "png_count": 14,
+      "blank_png_count": 0
+    },
+    {
+      "id": "4",
+      "name": "weremoose_mouth",
+      "png_count": 8,
+      "blank_png_count": 0
+    },
+    {
+      "id": "5",
+      "name": "weremoose_torso_pelvis",
+      "png_count": 13,
+      "blank_png_count": 0
+    },
+    {
+      "id": "6",
+      "name": "weremoose_arm_upper_skin",
+      "png_count": 3,
+      "blank_png_count": 0
+    },
+    {
+      "id": "7",
+      "name": "skid_dirt01",
+      "png_count": 8,
+      "blank_png_count": 0
+    },
+    {
+      "id": "8",
+      "name": "weremoose_impact",
+      "png_count": 5,
+      "blank_png_count": 0
+    },
+    {
+      "id": "9",
+      "name": "weremoose_leg",
+      "png_count": 9,
+      "blank_png_count": 0
+    },
+    {
+      "id": "10",
+      "name": "puff_fx",
+      "png_count": 17,
+      "blank_png_count": 0
+    },
+    {
+      "id": "11",
+      "name": "weremoose_arm_upper",
+      "png_count": 4,
+      "blank_png_count": 0
+    },
+    {
+      "id": "12",
+      "name": "weremoose_eyes",
+      "png_count": 16,
+      "blank_png_count": 0
+    },
+    {
+      "id": "13",
+      "name": "skid_puff_side01",
+      "png_count": 17,
+      "blank_png_count": 0
+    },
+    {
+      "id": "14",
+      "name": "weremoose_foot",
+      "png_count": 7,
+      "blank_png_count": 0
+    },
+    {
+      "id": "15",
+      "name": "weremoose_headbase",
+      "png_count": 5,
+      "blank_png_count": 0
+    },
+    {
+      "id": "16",
+      "name": "skid_puff_up01",
+      "png_count": 15,
+      "blank_png_count": 0
+    }
+  ],
+  "files": [
+    {
+      "symbol": "weremoose_arm_lower",
+      "folder_id": "0",
+      "file_id": "0",
+      "file": "weremoose_arm_lower/weremoose_arm_lower-0.png",
+      "declared_size": [
+        60,
+        174
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "94e0cb1561ce12f2ddbadc48568cbd2492370836be9f3b9abb78a61416945751",
+      "issues": [],
+      "pivot": [
+        0.5463061332702637,
+        0.8732400214535067
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3284,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        60,
+        174
+      ],
+      "bbox": [
+        4,
+        4,
+        56,
+        170
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        56,
+        170
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6024,
+      "effective_visible_pixels": 5985,
+      "partial_alpha_pixels": 696,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_lower",
+      "folder_id": "0",
+      "file_id": "1",
+      "file": "weremoose_arm_lower/weremoose_arm_lower-1.png",
+      "declared_size": [
+        60,
+        174
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "008eb412833d484fc61723bd46feb29f9a6cd1be7917cf7d921f8ae35e327840",
+      "issues": [],
+      "pivot": [
+        0.48210938374201456,
+        0.8723778560243804
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3335,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        60,
+        174
+      ],
+      "bbox": [
+        4,
+        4,
+        56,
+        172
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        56,
+        170
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6027,
+      "effective_visible_pixels": 5984,
+      "partial_alpha_pixels": 725,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_lower",
+      "folder_id": "0",
+      "file_id": "2",
+      "file": "weremoose_arm_lower/weremoose_arm_lower-2.png",
+      "declared_size": [
+        215,
+        114
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "77ed46b6b94b9b345019a7a725f867c8c6ca76519154328b97aede571b993e95",
+      "issues": [],
+      "pivot": [
+        0.8088372163994367,
+        0.801589898895799
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4584,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        215,
+        114
+      ],
+      "bbox": [
+        4,
+        4,
+        212,
+        110
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        211,
+        110
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 11242,
+      "effective_visible_pixels": 11113,
+      "partial_alpha_pixels": 1311,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_lower",
+      "folder_id": "0",
+      "file_id": "3",
+      "file": "weremoose_arm_lower/weremoose_arm_lower-3.png",
+      "declared_size": [
+        57,
+        155
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9e61b39c1c28b1e0dd359f390084831e2c5ccee7f26d441bc37eaaec1c4877cb",
+      "issues": [],
+      "pivot": [
+        0.5333333517375746,
+        0.9257661388766381
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1965,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        57,
+        155
+      ],
+      "bbox": [
+        4,
+        4,
+        53,
+        151
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        53,
+        151
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4996,
+      "effective_visible_pixels": 4964,
+      "partial_alpha_pixels": 457,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "0",
+      "file": "weremoose_antlers01/weremoose_antlers01-0.png",
+      "declared_size": [
+        342,
+        241
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "8b36fd836890ee2e55f407b9e6a3db501425d5198a96a6dbbc0cd2c45b4d9062",
+      "issues": [],
+      "pivot": [
+        0.9091131645336485,
+        0.15280081721262317
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 19971,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        342,
+        241
+      ],
+      "bbox": [
+        4,
+        4,
+        338,
+        237
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        338,
+        237
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 33017,
+      "effective_visible_pixels": 32826,
+      "partial_alpha_pixels": 2175,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "1",
+      "file": "weremoose_antlers01/weremoose_antlers01-1.png",
+      "declared_size": [
+        272,
+        245
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "778612836d15b44cb748fb3cc393cdb872e6e3b350fac28cd48fc4f49d859a88",
+      "issues": [],
+      "pivot": [
+        0.9027573641608743,
+        0.19380100795200894
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 18446,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        272,
+        245
+      ],
+      "bbox": [
+        4,
+        4,
+        268,
+        241
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        268,
+        241
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 31031,
+      "effective_visible_pixels": 30801,
+      "partial_alpha_pixels": 2254,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "2",
+      "file": "weremoose_antlers01/weremoose_antlers01-2.png",
+      "declared_size": [
+        367,
+        243
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9326d59910c25e4c9fe96dd59c3d149cbb772f52d4f81e68916d34854969c29d",
+      "issues": [],
+      "pivot": [
+        0.9364441500047896,
+        0.25360082304526754
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17841,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        367,
+        243
+      ],
+      "bbox": [
+        4,
+        4,
+        363,
+        240
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        363,
+        239
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 40597,
+      "effective_visible_pixels": 40396,
+      "partial_alpha_pixels": 2535,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "3",
+      "file": "weremoose_antlers01/weremoose_antlers01-3.png",
+      "declared_size": [
+        227,
+        240
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "f402984310f927d360082fe84ad5969e3880eb8950ecd682836be4a08b93ed1a",
+      "issues": [],
+      "pivot": [
+        0.10308370716246214,
+        0.0847135543823242
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 16223,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        227,
+        240
+      ],
+      "bbox": [
+        4,
+        4,
+        223,
+        236
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        223,
+        236
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 26302,
+      "effective_visible_pixels": 26085,
+      "partial_alpha_pixels": 2167,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "4",
+      "file": "weremoose_antlers01/weremoose_antlers01-4.png",
+      "declared_size": [
+        342,
+        241
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "c0b59e3f224261379bbd4ab824d9cf820eda140c4ae442b06ea1e88c1d500ab7",
+      "issues": [],
+      "pivot": [
+        0.9091131645336485,
+        0.15280081721262317
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 18792,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        342,
+        241
+      ],
+      "bbox": [
+        4,
+        4,
+        338,
+        237
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        338,
+        237
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 32963,
+      "effective_visible_pixels": 32775,
+      "partial_alpha_pixels": 2087,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "5",
+      "file": "weremoose_antlers01/weremoose_antlers01-5.png",
+      "declared_size": [
+        162,
+        94
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e93b186c2f905cc495c6c7c6c1dd3da49f1078ae22be5ebdf8d9fd100871a847",
+      "issues": [],
+      "pivot": [
+        0.808641975308642,
+        0.2609042512609604
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4740,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        162,
+        94
+      ],
+      "bbox": [
+        4,
+        4,
+        160,
+        92
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        158,
+        90
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5251,
+      "effective_visible_pixels": 5120,
+      "partial_alpha_pixels": 1155,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "6",
+      "file": "weremoose_antlers01/weremoose_antlers01-6.png",
+      "declared_size": [
+        258,
+        134
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "3daf91d495c8a8007b7d4f3c659fc78157bc7261306cf9f36e135448314cc312",
+      "issues": [],
+      "pivot": [
+        0.8787306260692981,
+        0.20802238805970152
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 8763,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        258,
+        134
+      ],
+      "bbox": [
+        4,
+        4,
+        254,
+        130
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        254,
+        130
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 12012,
+      "effective_visible_pixels": 11866,
+      "partial_alpha_pixels": 1816,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "7",
+      "file": "weremoose_antlers01/weremoose_antlers01-7.png",
+      "declared_size": [
+        324,
+        195
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "840f307c2e1dc573f040f3fdd8cced12611ede0ce8a784d2764d83a7359ee788",
+      "issues": [],
+      "pivot": [
+        0.9038580435293692,
+        0.1771794832669772
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 14335,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        324,
+        195
+      ],
+      "bbox": [
+        4,
+        4,
+        320,
+        192
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        320,
+        191
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 23943,
+      "effective_visible_pixels": 23632,
+      "partial_alpha_pixels": 2916,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "8",
+      "file": "weremoose_antlers01/weremoose_antlers01-8.png",
+      "declared_size": [
+        375,
+        247
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "f85f40bb54af2990a3ae142b46c4f47162b34504e645a5e9f36ff411568eb2fc",
+      "issues": [],
+      "pivot": [
+        0.9167333170572917,
+        0.2667004048582996
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 20386,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        375,
+        247
+      ],
+      "bbox": [
+        4,
+        4,
+        372,
+        244
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        371,
+        243
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 40746,
+      "effective_visible_pixels": 40474,
+      "partial_alpha_pixels": 2813,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_antlers01",
+      "folder_id": "1",
+      "file_id": "9",
+      "file": "weremoose_antlers01/weremoose_antlers01-9.png",
+      "declared_size": [
+        342,
+        241
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bd8960107546f021c079ac5ff360d3ba118372a0452bcac366098f62c6c8e4c3",
+      "issues": [],
+      "pivot": [
+        0.9091131645336485,
+        0.15280081721262317
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10866,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        342,
+        241
+      ],
+      "bbox": [
+        4,
+        4,
+        338,
+        237
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        338,
+        237
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 32554,
+      "effective_visible_pixels": 32334,
+      "partial_alpha_pixels": 2181,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "0",
+      "file": "weremoose_hand/weremoose_hand-0.png",
+      "declared_size": [
+        111,
+        116
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "3617963b2cb8ae5299438725c0c4748519c953786b09647b66bb12ad61a8bfeb",
+      "issues": [],
+      "pivot": [
+        0.5259009009009009,
+        0.8799569031287884
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4339,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        111,
+        116
+      ],
+      "bbox": [
+        4,
+        4,
+        108,
+        112
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        107,
+        112
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8081,
+      "effective_visible_pixels": 7996,
+      "partial_alpha_pixels": 641,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "1",
+      "file": "weremoose_hand/weremoose_hand-1.png",
+      "declared_size": [
+        119,
+        110
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "8048ee2ad454322066820b1e4981072c80b8fe3b43f9b6708ea592266f6bd3ba",
+      "issues": [],
+      "pivot": [
+        0.4632352941176471,
+        0.7327272761951793
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3806,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        119,
+        110
+      ],
+      "bbox": [
+        4,
+        4,
+        115,
+        106
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        115,
+        106
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7804,
+      "effective_visible_pixels": 7783,
+      "partial_alpha_pixels": 588,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "2",
+      "file": "weremoose_hand/weremoose_hand-2.png",
+      "declared_size": [
+        114,
+        125
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e9f57d86ce6dbfe71f216374918aa7cf09061fa72a8ec82709adcae5f5f3b332",
+      "issues": [],
+      "pivot": [
+        0.6427631545485112,
+        0.86725
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4683,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        114,
+        125
+      ],
+      "bbox": [
+        4,
+        4,
+        110,
+        121
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        110,
+        121
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7550,
+      "effective_visible_pixels": 7438,
+      "partial_alpha_pixels": 814,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "3",
+      "file": "weremoose_hand/weremoose_hand-3.png",
+      "declared_size": [
+        103,
+        108
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "26d796a59e7dbd724e8552946a8e2b48a4fa0cb254178a4af6969cadbace72a7",
+      "issues": [],
+      "pivot": [
+        0.5432038909023248,
+        0.9133101922494393
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3936,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        103,
+        108
+      ],
+      "bbox": [
+        4,
+        4,
+        100,
+        104
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        99,
+        104
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6748,
+      "effective_visible_pixels": 6700,
+      "partial_alpha_pixels": 742,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "4",
+      "file": "weremoose_hand/weremoose_hand-4.png",
+      "declared_size": [
+        117,
+        110
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "833f957adf777bce999cf962c36c29a49349b6992c66c003dd11cfb2771ac94c",
+      "issues": [],
+      "pivot": [
+        0.35405982253897905,
+        0.8540909160267223
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3977,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        117,
+        110
+      ],
+      "bbox": [
+        4,
+        4,
+        113,
+        108
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        113,
+        106
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7941,
+      "effective_visible_pixels": 7866,
+      "partial_alpha_pixels": 545,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "5",
+      "file": "weremoose_hand/weremoose_hand-5.png",
+      "declared_size": [
+        109,
+        102
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "586e9abad5512604e8f66fb8fcbbf7964d2238e15e32530369845542aca2296e",
+      "issues": [],
+      "pivot": [
+        0.4279243224257723,
+        0.8477328431372549
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4174,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        109,
+        102
+      ],
+      "bbox": [
+        4,
+        4,
+        105,
+        98
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        105,
+        98
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 6960,
+      "effective_visible_pixels": 6897,
+      "partial_alpha_pixels": 580,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "6",
+      "file": "weremoose_hand/weremoose_hand-6.png",
+      "declared_size": [
+        109,
+        122
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9f77e497afc1d47cf9b13a807eaef077a5066f607a4981ffe99aae055de1c66b",
+      "issues": [],
+      "pivot": [
+        0.6291284386171113,
+        0.9480532661813205
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4321,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        109,
+        122
+      ],
+      "bbox": [
+        4,
+        4,
+        105,
+        118
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        105,
+        118
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8423,
+      "effective_visible_pixels": 8384,
+      "partial_alpha_pixels": 697,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "7",
+      "file": "weremoose_hand/weremoose_hand-7.png",
+      "declared_size": [
+        112,
+        124
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "13035fa9246efc8675f170199f3af72cbefc303a113548d1eddd6410891163eb",
+      "issues": [],
+      "pivot": [
+        0.16964285714285715,
+        0.9006048325569399
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4169,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        112,
+        124
+      ],
+      "bbox": [
+        4,
+        4,
+        108,
+        120
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        108,
+        120
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8300,
+      "effective_visible_pixels": 8202,
+      "partial_alpha_pixels": 741,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "8",
+      "file": "weremoose_hand/weremoose_hand-8.png",
+      "declared_size": [
+        119,
+        135
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d6db619b8daacc5be834e428c90a8b11a5f82b86a881968ac027b134ccbba4ac",
+      "issues": [],
+      "pivot": [
+        0.24243697799554392,
+        0.9055555555555556
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4331,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        119,
+        135
+      ],
+      "bbox": [
+        4,
+        4,
+        115,
+        131
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        115,
+        131
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8456,
+      "effective_visible_pixels": 8387,
+      "partial_alpha_pixels": 767,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "9",
+      "file": "weremoose_hand/weremoose_hand-9.png",
+      "declared_size": [
+        146,
+        122
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "634f941c84cd56bed53356c977001462be72d7e953a500ae10b2c9a0ac5bacda",
+      "issues": [],
+      "pivot": [
+        0.6190068493150684,
+        0.923155737704918
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 5053,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        146,
+        122
+      ],
+      "bbox": [
+        4,
+        4,
+        144,
+        118
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        142,
+        118
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8156,
+      "effective_visible_pixels": 8073,
+      "partial_alpha_pixels": 879,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "10",
+      "file": "weremoose_hand/weremoose_hand-10.png",
+      "declared_size": [
+        122,
+        145
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "91b2c51c57aa1ab704d214d7f3f24825dad83953b7fa9019da0c6f5cd92ef47e",
+      "issues": [],
+      "pivot": [
+        0.4032786869611896,
+        0.875689644649111
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4552,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        122,
+        145
+      ],
+      "bbox": [
+        4,
+        4,
+        118,
+        141
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        118,
+        141
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8780,
+      "effective_visible_pixels": 8665,
+      "partial_alpha_pixels": 827,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "11",
+      "file": "weremoose_hand/weremoose_hand-11.png",
+      "declared_size": [
+        98,
+        134
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "164e6b6ea2d8faa000530d98a6233c07fb622053bf7249e15306a0cf77fa84ed",
+      "issues": [],
+      "pivot": [
+        0.5053571389645947,
+        0.9287313489771601
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4318,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        98,
+        134
+      ],
+      "bbox": [
+        4,
+        4,
+        94,
+        132
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        94,
+        130
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7447,
+      "effective_visible_pixels": 7350,
+      "partial_alpha_pixels": 771,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "12",
+      "file": "weremoose_hand/weremoose_hand-12.png",
+      "declared_size": [
+        114,
+        122
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e060ce3d7075854adec033e1555d7ff17498790e2536118b401b59baac931098",
+      "issues": [],
+      "pivot": [
+        0.8276315655624658,
+        0.9153688462054144
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4252,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        114,
+        122
+      ],
+      "bbox": [
+        4,
+        4,
+        112,
+        118
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        110,
+        118
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7628,
+      "effective_visible_pixels": 7523,
+      "partial_alpha_pixels": 835,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "18",
+      "file": "weremoose_hand/weremoose_hand-18.png",
+      "declared_size": [
+        114,
+        115
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6a4807ab78dfe100f7824e135d65625790849fbbb769741de0aef0f349862df8",
+      "issues": [],
+      "pivot": [
+        0.4232456140350877,
+        0.20043477597443948
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3950,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        114,
+        115
+      ],
+      "bbox": [
+        4,
+        4,
+        112,
+        112
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        110,
+        111
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7655,
+      "effective_visible_pixels": 7597,
+      "partial_alpha_pixels": 641,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_hand",
+      "folder_id": "2",
+      "file_id": "19",
+      "file": "weremoose_hand/weremoose_hand-19.png",
+      "declared_size": [
+        121,
+        147
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a874cc70656d9946715e72e977fa694515ee80df97cf11446ebf684701e2b420",
+      "issues": [],
+      "pivot": [
+        0.40082644628099173,
+        0.8637754998239531
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3927,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        121,
+        147
+      ],
+      "bbox": [
+        4,
+        4,
+        117,
+        143
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        117,
+        143
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 8857,
+      "effective_visible_pixels": 8755,
+      "partial_alpha_pixels": 797,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "0",
+      "file": "weremoose_torso/weremoose_torso-0.png",
+      "declared_size": [
+        334,
+        357
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b5a05a6e36e66a38a9c44c6932ef6784948b574f49846c12b56606e7b8d85b3b",
+      "issues": [],
+      "pivot": [
+        0.4937125808464553,
+        0.012359961074273507
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 26676,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        334,
+        357
+      ],
+      "bbox": [
+        4,
+        4,
+        330,
+        353
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        330,
+        353
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 79412,
+      "effective_visible_pixels": 79109,
+      "partial_alpha_pixels": 6989,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "1",
+      "file": "weremoose_torso/weremoose_torso-1.png",
+      "declared_size": [
+        334,
+        357
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b5a05a6e36e66a38a9c44c6932ef6784948b574f49846c12b56606e7b8d85b3b",
+      "issues": [],
+      "pivot": [
+        0.4937125808464553,
+        0.012359961074273507
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 26676,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        334,
+        357
+      ],
+      "bbox": [
+        4,
+        4,
+        330,
+        353
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        330,
+        353
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 79412,
+      "effective_visible_pixels": 79109,
+      "partial_alpha_pixels": 6989,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "2",
+      "file": "weremoose_torso/weremoose_torso-2.png",
+      "declared_size": [
+        335,
+        357
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7f0f7608f9d84615d577f3cc16ae62f75af48064ef46b137eb805b1d27b1453c",
+      "issues": [],
+      "pivot": [
+        0.5282835775346898,
+        0.0071428656911983746
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 27205,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        335,
+        357
+      ],
+      "bbox": [
+        4,
+        4,
+        331,
+        353
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        331,
+        353
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 79467,
+      "effective_visible_pixels": 79147,
+      "partial_alpha_pixels": 6715,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "3",
+      "file": "weremoose_torso/weremoose_torso-3.png",
+      "declared_size": [
+        321,
+        382
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "cd87de28a7c56a89e63186904b502dafa36f904b9f208cebf1579c287ba9b6e5",
+      "issues": [],
+      "pivot": [
+        0.49828659466865277,
+        0.03576572278407231
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 22159,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        321,
+        382
+      ],
+      "bbox": [
+        4,
+        4,
+        317,
+        378
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        317,
+        378
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 66675,
+      "effective_visible_pixels": 66414,
+      "partial_alpha_pixels": 6940,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "4",
+      "file": "weremoose_torso/weremoose_torso-4.png",
+      "declared_size": [
+        349,
+        375
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b2871dd403536e3d2e397081e33adc66b735cf1961ea1f413a03c0a80cabb686",
+      "issues": [],
+      "pivot": [
+        0.4368015770242686,
+        0.03748319498697916
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 20971,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        349,
+        375
+      ],
+      "bbox": [
+        4,
+        4,
+        345,
+        371
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        345,
+        371
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 70655,
+      "effective_visible_pixels": 70371,
+      "partial_alpha_pixels": 6475,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "5",
+      "file": "weremoose_torso/weremoose_torso-5.png",
+      "declared_size": [
+        356,
+        353
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bd23442a252f1e50b0a296f75c8ccbadb5b1787416f4bc738b070217cd05fa00",
+      "issues": [],
+      "pivot": [
+        0.4459971899396918,
+        -0.03162183032157406
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 21193,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        356,
+        353
+      ],
+      "bbox": [
+        4,
+        4,
+        352,
+        349
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        352,
+        349
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 71415,
+      "effective_visible_pixels": 71125,
+      "partial_alpha_pixels": 7659,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "6",
+      "file": "weremoose_torso/weremoose_torso-6.png",
+      "declared_size": [
+        376,
+        307
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "90671ae467c02228ae813fb808edab9bfce1a0ba1423b3387340729e30d68d9a",
+      "issues": [],
+      "pivot": [
+        0.4990026595744681,
+        -0.10787884342553955
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 30119,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        376,
+        307
+      ],
+      "bbox": [
+        4,
+        4,
+        372,
+        304
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        372,
+        303
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 73060,
+      "effective_visible_pixels": 72804,
+      "partial_alpha_pixels": 7413,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "7",
+      "file": "weremoose_torso/weremoose_torso-7.png",
+      "declared_size": [
+        376,
+        302
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "3c6cff2e7e07330dc3088673c8d96396767aba04d2d13a582f550ce8a390b8b0",
+      "issues": [],
+      "pivot": [
+        0.5345744427214277,
+        -0.12994602026528868
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 27833,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        376,
+        302
+      ],
+      "bbox": [
+        4,
+        4,
+        372,
+        298
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        372,
+        298
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 71670,
+      "effective_visible_pixels": 71375,
+      "partial_alpha_pixels": 6295,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "8",
+      "file": "weremoose_torso/weremoose_torso-8.png",
+      "declared_size": [
+        376,
+        302
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "3c6cff2e7e07330dc3088673c8d96396767aba04d2d13a582f550ce8a390b8b0",
+      "issues": [],
+      "pivot": [
+        0.5345744427214277,
+        -0.12994602026528868
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 27833,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        376,
+        302
+      ],
+      "bbox": [
+        4,
+        4,
+        372,
+        298
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        372,
+        298
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 71670,
+      "effective_visible_pixels": 71375,
+      "partial_alpha_pixels": 6295,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "9",
+      "file": "weremoose_torso/weremoose_torso-9.png",
+      "declared_size": [
+        352,
+        291
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "07d53eefd7921da6d938cc51f01f0f43255998348288e58b569cc76e3cb82174",
+      "issues": [],
+      "pivot": [
+        0.5198153582486239,
+        -0.19725083813224864
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 27941,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        352,
+        291
+      ],
+      "bbox": [
+        4,
+        10,
+        348,
+        288
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        10,
+        348,
+        287
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 49831,
+      "effective_visible_pixels": 49521,
+      "partial_alpha_pixels": 6195,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "10",
+      "file": "weremoose_torso/weremoose_torso-10.png",
+      "declared_size": [
+        334,
+        348
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "eb9a18bd6b2050e9acde10db1305c8535154b5ed88831f8acace4d50577cf9cc",
+      "issues": [],
+      "pivot": [
+        0.4937125808464553,
+        -0.013721246828978018
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 18531,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        334,
+        348
+      ],
+      "bbox": [
+        4,
+        4,
+        330,
+        344
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        330,
+        344
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 76265,
+      "effective_visible_pixels": 75917,
+      "partial_alpha_pixels": 3183,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "11",
+      "file": "weremoose_torso/weremoose_torso-11.png",
+      "declared_size": [
+        339,
+        486
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b5fdf23f30657a00806a8a3502d74b645d696bf29aafb737b308a3564da0d0ff",
+      "issues": [],
+      "pivot": [
+        0.5018436578171092,
+        0.23922324474946954
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 32527,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        339,
+        486
+      ],
+      "bbox": [
+        4,
+        4,
+        336,
+        482
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        335,
+        482
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 110652,
+      "effective_visible_pixels": 110365,
+      "partial_alpha_pixels": 2991,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "12",
+      "file": "weremoose_torso/weremoose_torso-12.png",
+      "declared_size": [
+        324,
+        251
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1a8d8a4c17a3dc293a255503a1edbdc79cd7828964e450186dbb208b8839f148",
+      "issues": [],
+      "pivot": [
+        0.5279320846369238,
+        -0.38167331893130596
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 23145,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        324,
+        251
+      ],
+      "bbox": [
+        4,
+        4,
+        320,
+        247
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        320,
+        247
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 51195,
+      "effective_visible_pixels": 50926,
+      "partial_alpha_pixels": 6730,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso",
+      "folder_id": "3",
+      "file_id": "13",
+      "file": "weremoose_torso/weremoose_torso-13.png",
+      "declared_size": [
+        334,
+        434
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4b7c37be59a501596e352ad8bc03ed9d8c06a5df8ca7c3d32762e323df2b7c5f",
+      "issues": [],
+      "pivot": [
+        0.4976047811037052,
+        0.18672602077782974
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 28827,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        334,
+        434
+      ],
+      "bbox": [
+        4,
+        4,
+        330,
+        432
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        330,
+        430
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 94742,
+      "effective_visible_pixels": 94437,
+      "partial_alpha_pixels": 3689,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_mouth",
+      "folder_id": "4",
+      "file_id": "0",
+      "file": "weremoose_mouth/weremoose_mouth-0.png",
+      "declared_size": [
+        202,
+        253
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e3a10840039aef2833cbafee4e958b106865970c1716cbb16668aba8a391b506",
+      "issues": [],
+      "pivot": [
+        0.48948017795487203,
+        0.9358695712485332
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 16307,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        202,
+        253
+      ],
+      "bbox": [
+        4,
+        4,
+        198,
+        249
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        198,
+        249
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 30877,
+      "effective_visible_pixels": 30685,
+      "partial_alpha_pixels": 1822,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_mouth",
+      "folder_id": "4",
+      "file_id": "1",
+      "file": "weremoose_mouth/weremoose_mouth-1.png",
+      "declared_size": [
+        202,
+        252
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "33f220de1a5eca9d6f8f229b36b8fe9a7f07f087ccfbdfdb3e3b78a2101ab8e9",
+      "issues": [],
+      "pivot": [
+        -0.14987620740833849,
+        0.9204364958263579
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 15132,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        202,
+        252
+      ],
+      "bbox": [
+        4,
+        4,
+        200,
+        248
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        198,
+        248
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 27680,
+      "effective_visible_pixels": 27477,
+      "partial_alpha_pixels": 1610,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_mouth",
+      "folder_id": "4",
+      "file_id": "2",
+      "file": "weremoose_mouth/weremoose_mouth-2.png",
+      "declared_size": [
+        210,
+        245
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ed821a70d4f6f2ad8900a2b5ec1cd631e60cba3195b89065a94579d2609fcfc5",
+      "issues": [],
+      "pivot": [
+        -0.09916665213448661,
+        0.9177550958127392
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 14983,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        210,
+        245
+      ],
+      "bbox": [
+        4,
+        4,
+        206,
+        241
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        206,
+        241
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 27939,
+      "effective_visible_pixels": 27767,
+      "partial_alpha_pixels": 1485,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_mouth",
+      "folder_id": "4",
+      "file_id": "3",
+      "file": "weremoose_mouth/weremoose_mouth-3.png",
+      "declared_size": [
+        215,
+        245
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "86e2b8aa4c8ed31ce2202ab106b34f5a59369f945d537c8051a072368cb5effc",
+      "issues": [],
+      "pivot": [
+        -0.09697677257449128,
+        0.9172448917311065
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 14657,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        215,
+        245
+      ],
+      "bbox": [
+        4,
+        4,
+        212,
+        241
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        211,
+        241
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 28590,
+      "effective_visible_pixels": 28428,
+      "partial_alpha_pixels": 1448,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_mouth",
+      "folder_id": "4",
+      "file_id": "4",
+      "file": "weremoose_mouth/weremoose_mouth-4.png",
+      "declared_size": [
+        196,
+        182
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7f38b55d906b31888700a1c8f2f748aecc62913620f33de20d3e1f3c4652d1cd",
+      "issues": [],
+      "pivot": [
+        0.5438775432353117,
+        0.9907966865288033
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 9872,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        196,
+        182
+      ],
+      "bbox": [
+        4,
+        4,
+        192,
+        178
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        192,
+        171
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 21627,
+      "effective_visible_pixels": 21555,
+      "partial_alpha_pixels": 964,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_mouth",
+      "folder_id": "4",
+      "file_id": "5",
+      "file": "weremoose_mouth/weremoose_mouth-5.png",
+      "declared_size": [
+        191,
+        389
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a4eeb6a50347a009ced951e3d81db2d88e97fd642ce7d25f59cc65cc5b444f6a",
+      "issues": [],
+      "pivot": [
+        0.5049738262960424,
+        0.674895573397835
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 17312,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        191,
+        389
+      ],
+      "bbox": [
+        4,
+        4,
+        188,
+        385
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        187,
+        385
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 44998,
+      "effective_visible_pixels": 44777,
+      "partial_alpha_pixels": 2484,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_mouth",
+      "folder_id": "4",
+      "file_id": "6",
+      "file": "weremoose_mouth/weremoose_mouth-6.png",
+      "declared_size": [
+        220,
+        258
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "3b0d231c69e29942de9d59187c0c58168e5a6b4e17fd73eb9e308603fa344f6a",
+      "issues": [],
+      "pivot": [
+        0.47931818528608844,
+        0.9437015444733375
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 18815,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        220,
+        258
+      ],
+      "bbox": [
+        4,
+        4,
+        216,
+        254
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        216,
+        254
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 35214,
+      "effective_visible_pixels": 35082,
+      "partial_alpha_pixels": 1718,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_mouth",
+      "folder_id": "4",
+      "file_id": "7",
+      "file": "weremoose_mouth/weremoose_mouth-7.png",
+      "declared_size": [
+        191,
+        389
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9d0752cf3a92b43085801be225d6808765b0fc0ff05774e4cf555122e31ceba7",
+      "issues": [],
+      "pivot": [
+        0.5049738262960424,
+        0.674895573397835
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 29974,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        191,
+        389
+      ],
+      "bbox": [
+        4,
+        4,
+        188,
+        385
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        187,
+        385
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 45008,
+      "effective_visible_pixels": 44792,
+      "partial_alpha_pixels": 3212,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "0",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-0.png",
+      "declared_size": [
+        264,
+        369
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9551d0600c074616215be7ab64f359cdc63edf45f8ae0160335215bd13c1d176",
+      "issues": [],
+      "pivot": [
+        0.5132575757575758,
+        0.3058265954821413
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 33236,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        264,
+        369
+      ],
+      "bbox": [
+        4,
+        4,
+        260,
+        365
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        260,
+        365
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 66175,
+      "effective_visible_pixels": 66053,
+      "partial_alpha_pixels": 2022,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "1",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-1.png",
+      "declared_size": [
+        264,
+        369
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9551d0600c074616215be7ab64f359cdc63edf45f8ae0160335215bd13c1d176",
+      "issues": [],
+      "pivot": [
+        0.5132575757575758,
+        0.3058265954821413
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 33236,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        264,
+        369
+      ],
+      "bbox": [
+        4,
+        4,
+        260,
+        365
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        260,
+        365
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 66175,
+      "effective_visible_pixels": 66053,
+      "partial_alpha_pixels": 2022,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "2",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-2.png",
+      "declared_size": [
+        264,
+        369
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9551d0600c074616215be7ab64f359cdc63edf45f8ae0160335215bd13c1d176",
+      "issues": [],
+      "pivot": [
+        0.5132575757575758,
+        0.3058265954821413
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 33236,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        264,
+        369
+      ],
+      "bbox": [
+        4,
+        4,
+        260,
+        365
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        260,
+        365
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 66175,
+      "effective_visible_pixels": 66053,
+      "partial_alpha_pixels": 2022,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "3",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-3.png",
+      "declared_size": [
+        276,
+        428
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9130ed945e03dc065299e3e8b1634b6e272f1504317618f4e03063cacfa487cb",
+      "issues": [],
+      "pivot": [
+        0.5353260869565217,
+        0.27289720339195755
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 37833,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        276,
+        428
+      ],
+      "bbox": [
+        4,
+        4,
+        272,
+        424
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        272,
+        424
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 76811,
+      "effective_visible_pixels": 76522,
+      "partial_alpha_pixels": 2544,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "4",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-4.png",
+      "declared_size": [
+        276,
+        428
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9130ed945e03dc065299e3e8b1634b6e272f1504317618f4e03063cacfa487cb",
+      "issues": [],
+      "pivot": [
+        0.5353260869565217,
+        0.27289720339195755
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 37833,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        276,
+        428
+      ],
+      "bbox": [
+        4,
+        4,
+        272,
+        424
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        272,
+        424
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 76811,
+      "effective_visible_pixels": 76522,
+      "partial_alpha_pixels": 2544,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "5",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-5.png",
+      "declared_size": [
+        288,
+        416
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0e9c8975a20fe1bd3a2511f4a676b46cfceaf0cc8e46498048fdef5df5dd74c0",
+      "issues": [],
+      "pivot": [
+        0.4684027565850152,
+        0.25216346520643973
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 38201,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        288,
+        416
+      ],
+      "bbox": [
+        4,
+        4,
+        284,
+        412
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        284,
+        412
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 80040,
+      "effective_visible_pixels": 79884,
+      "partial_alpha_pixels": 2501,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "6",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-6.png",
+      "declared_size": [
+        262,
+        385
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4df607723b19a414b8715e4bc34d2fd85b00029bbdba49c8d6bdba29b0df00a2",
+      "issues": [],
+      "pivot": [
+        0.5068702097157486,
+        0.33448052344384127
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 33585,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        262,
+        385
+      ],
+      "bbox": [
+        4,
+        4,
+        258,
+        381
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        258,
+        381
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 67246,
+      "effective_visible_pixels": 67009,
+      "partial_alpha_pixels": 1940,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "7",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-7.png",
+      "declared_size": [
+        286,
+        385
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6f1de038aef26daf3761e42babf9e8074069a168936d26d399b2da06f044fa23",
+      "issues": [],
+      "pivot": [
+        0.518269223766727,
+        0.3349999960366782
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 35382,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        286,
+        385
+      ],
+      "bbox": [
+        4,
+        4,
+        282,
+        381
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        282,
+        381
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 71188,
+      "effective_visible_pixels": 70939,
+      "partial_alpha_pixels": 2963,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "8",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-8.png",
+      "declared_size": [
+        286,
+        385
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6f1de038aef26daf3761e42babf9e8074069a168936d26d399b2da06f044fa23",
+      "issues": [],
+      "pivot": [
+        0.518269223766727,
+        0.3349999960366782
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 35382,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        286,
+        385
+      ],
+      "bbox": [
+        4,
+        4,
+        282,
+        381
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        282,
+        381
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 71188,
+      "effective_visible_pixels": 70939,
+      "partial_alpha_pixels": 2963,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "9",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-9.png",
+      "declared_size": [
+        296,
+        415
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e0081c99652046844651637f24f2c7edeaa508653242b511db3d723202b5dd2c",
+      "issues": [],
+      "pivot": [
+        0.5137299460333746,
+        0.2874548119234751
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 40028,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        296,
+        415
+      ],
+      "bbox": [
+        4,
+        4,
+        292,
+        411
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        292,
+        411
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 90018,
+      "effective_visible_pixels": 89764,
+      "partial_alpha_pixels": 2627,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "10",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-10.png",
+      "declared_size": [
+        264,
+        369
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "10e926e092ba7f68e60461252d1c5788eefc75eda8c777875d901e0d0c1ef154",
+      "issues": [],
+      "pivot": [
+        0.5132575757575758,
+        0.3058265954821413
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 13597,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        264,
+        369
+      ],
+      "bbox": [
+        4,
+        4,
+        260,
+        365
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        260,
+        365
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 66175,
+      "effective_visible_pixels": 66053,
+      "partial_alpha_pixels": 2022,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "11",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-11.png",
+      "declared_size": [
+        275,
+        480
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1b4105848c8fb0c754749e980d8bdf5f6b7ede1510275be372f229d28a3872d4",
+      "issues": [],
+      "pivot": [
+        0.5011363636363636,
+        0.03696937561035152
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 22304,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        275,
+        480
+      ],
+      "bbox": [
+        4,
+        4,
+        271,
+        476
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        271,
+        476
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 91109,
+      "effective_visible_pixels": 90961,
+      "partial_alpha_pixels": 1934,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_torso_pelvis",
+      "folder_id": "5",
+      "file_id": "12",
+      "file": "weremoose_torso_pelvis/weremoose_torso_pelvis-12.png",
+      "declared_size": [
+        276,
+        385
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4e6c49ec2b3be6e0d96bb23b37fb7d995daa1f73057cf63ac88b2ba3d56c8170",
+      "issues": [],
+      "pivot": [
+        0.5175724565118983,
+        0.3347077902261313
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 34126,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        276,
+        385
+      ],
+      "bbox": [
+        4,
+        4,
+        272,
+        381
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        272,
+        381
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 70617,
+      "effective_visible_pixels": 70454,
+      "partial_alpha_pixels": 2456,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_upper_skin",
+      "folder_id": "6",
+      "file_id": "0",
+      "file": "weremoose_arm_upper_skin/weremoose_arm_upper_skin-0.png",
+      "declared_size": [
+        65,
+        154
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b400ce6589b0792b645213c0e631441f912e2d229411c1cf0d9d44185b080d6b",
+      "issues": [],
+      "pivot": [
+        0.5730769377488356,
+        1.1775973926890981
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2170,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        65,
+        154
+      ],
+      "bbox": [
+        4,
+        4,
+        61,
+        152
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        61,
+        150
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 7356,
+      "effective_visible_pixels": 7318,
+      "partial_alpha_pixels": 508,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_upper_skin",
+      "folder_id": "6",
+      "file_id": "1",
+      "file": "weremoose_arm_upper_skin/weremoose_arm_upper_skin-1.png",
+      "declared_size": [
+        23,
+        33
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b140cc05bdf7477a216b508d27a13559c4bfce2707d972512fde87f62e30b0b4",
+      "issues": [],
+      "pivot": [
+        0.5119565258855405,
+        0.7651515151515151
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 446,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        23,
+        33
+      ],
+      "bbox": [
+        4,
+        4,
+        19,
+        29
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        19,
+        29
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 236,
+      "effective_visible_pixels": 213,
+      "partial_alpha_pixels": 181,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_upper_skin",
+      "folder_id": "6",
+      "file_id": "2",
+      "file": "weremoose_arm_upper_skin/weremoose_arm_upper_skin-2.png",
+      "declared_size": [
+        17,
+        45
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ee406c7072cbdd24f780042a4d58606a12cb265d2bb9610f3864a4dd28e69db8",
+      "issues": [],
+      "pivot": [
+        0.6367647086872774,
+        0.9105902353922526
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 563,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        17,
+        45
+      ],
+      "bbox": [
+        4,
+        4,
+        16,
+        41
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        13,
+        41
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 233,
+      "effective_visible_pixels": 211,
+      "partial_alpha_pixels": 136,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_dirt01",
+      "folder_id": "7",
+      "file_id": "0",
+      "file": "skid_dirt01/skid_dirt01-0.png",
+      "declared_size": [
+        59,
+        57
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "8c47790080d7818edb592ce67abc6f75a0a485f7b0ed4c202c77a4fbb3061093",
+      "issues": [],
+      "pivot": [
+        0.500423722379541,
+        0.5
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1786,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        59,
+        57
+      ],
+      "bbox": [
+        4,
+        4,
+        55,
+        53
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        55,
+        53
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1746,
+      "effective_visible_pixels": 1730,
+      "partial_alpha_pixels": 337,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_dirt01",
+      "folder_id": "7",
+      "file_id": "1",
+      "file": "skid_dirt01/skid_dirt01-1.png",
+      "declared_size": [
+        66,
+        54
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1773a546cb9104034130c9671e6e2d066b7086111fc1f38b890b10877e74d056",
+      "issues": [],
+      "pivot": [
+        0.43295452811501245,
+        0.46064816580878365
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1927,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        66,
+        54
+      ],
+      "bbox": [
+        4,
+        4,
+        62,
+        52
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        62,
+        50
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1918,
+      "effective_visible_pixels": 1884,
+      "partial_alpha_pixels": 260,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_dirt01",
+      "folder_id": "7",
+      "file_id": "2",
+      "file": "skid_dirt01/skid_dirt01-2.png",
+      "declared_size": [
+        56,
+        56
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "56b7ba09e16568e27ef97742f31373850b3a8d4c1be7e5bc0ef2d45429285254",
+      "issues": [],
+      "pivot": [
+        0.4888392857142857,
+        0.49045760397400173
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1603,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        56,
+        56
+      ],
+      "bbox": [
+        4,
+        4,
+        52,
+        52
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        52,
+        52
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1678,
+      "effective_visible_pixels": 1663,
+      "partial_alpha_pixels": 227,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_dirt01",
+      "folder_id": "7",
+      "file_id": "3",
+      "file": "skid_dirt01/skid_dirt01-3.png",
+      "declared_size": [
+        145,
+        38
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "3a59d67a171074bb2635fc557e82b20068ca8f907d5e6f5a0a1ab3723dba7b8b",
+      "issues": [],
+      "pivot": [
+        0.45017240129668135,
+        0.5519736848379436
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1118,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        145,
+        38
+      ],
+      "bbox": [
+        4,
+        4,
+        141,
+        36
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        141,
+        34
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 1157,
+      "effective_visible_pixels": 1091,
+      "partial_alpha_pixels": 501,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_dirt01",
+      "folder_id": "7",
+      "file_id": "4",
+      "file": "skid_dirt01/skid_dirt01-4.png",
+      "declared_size": [
+        87,
+        36
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "67527ebf24764b86b5037e404f5a0fbad13e6efa3b3588e9ecf71fdf2ca2d32a",
+      "issues": [],
+      "pivot": [
+        0.47126434589254446,
+        0.529166665342119
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 776,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        87,
+        36
+      ],
+      "bbox": [
+        4,
+        4,
+        83,
+        32
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        83,
+        32
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 882,
+      "effective_visible_pixels": 830,
+      "partial_alpha_pixels": 331,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_dirt01",
+      "folder_id": "7",
+      "file_id": "5",
+      "file": "skid_dirt01/skid_dirt01-5.png",
+      "declared_size": [
+        146,
+        75
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2d6baab898c0f46b28c622ddff2f1b6d901e96a227c2f98a4d58e3fea9d3648f",
+      "issues": [],
+      "pivot": [
+        0.4372431611361569,
+        0.3726666514078776
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3429,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        146,
+        75
+      ],
+      "bbox": [
+        4,
+        4,
+        144,
+        71
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        142,
+        71
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4450,
+      "effective_visible_pixels": 4374,
+      "partial_alpha_pixels": 665,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_dirt01",
+      "folder_id": "7",
+      "file_id": "6",
+      "file": "skid_dirt01/skid_dirt01-6.png",
+      "declared_size": [
+        137,
+        79
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "16102477967ab942fb93307a151bce8dfa8b2fdd9843f08ee96ce99dc81f881f",
+      "issues": [],
+      "pivot": [
+        0.44562044630955605,
+        0.2835442989687377
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4027,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        137,
+        79
+      ],
+      "bbox": [
+        4,
+        4,
+        133,
+        76
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        133,
+        75
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5028,
+      "effective_visible_pixels": 4958,
+      "partial_alpha_pixels": 703,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_dirt01",
+      "folder_id": "7",
+      "file_id": "7",
+      "file": "skid_dirt01/skid_dirt01-7.png",
+      "declared_size": [
+        179,
+        73
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d87cb260e876648fa28470a9810a9200ec5d3bcbfb163257b41890049e83a90b",
+      "issues": [],
+      "pivot": [
+        0.43324022452924504,
+        0.28426794809837863
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4275,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        179,
+        73
+      ],
+      "bbox": [
+        4,
+        4,
+        175,
+        69
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        175,
+        69
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4997,
+      "effective_visible_pixels": 4875,
+      "partial_alpha_pixels": 1059,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_impact",
+      "folder_id": "8",
+      "file_id": "0",
+      "file": "weremoose_impact/weremoose_impact-0.png",
+      "declared_size": [
+        410,
+        340
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b98b672edda4dba97c29335940967682b18a9dd1538b614836bac64149454f0b",
+      "issues": [],
+      "pivot": [
+        0.5381707075165539,
+        0.6483088212854722
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 12240,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        410,
+        340
+      ],
+      "bbox": [
+        4,
+        4,
+        406,
+        336
+      ],
+      "effective_bbox_alpha_gt_8": [
+        6,
+        4,
+        406,
+        335
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 26108,
+      "effective_visible_pixels": 25509,
+      "partial_alpha_pixels": 26108,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_impact",
+      "folder_id": "8",
+      "file_id": "1",
+      "file": "weremoose_impact/weremoose_impact-1.png",
+      "declared_size": [
+        444,
+        368
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "37f8aca8c14281b1b93aac9188419806e323c6a1c16cf9b66cfcce0f5df20e43",
+      "issues": [],
+      "pivot": [
+        0.5425675667084016,
+        0.6449728219405464
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 11962,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        444,
+        368
+      ],
+      "bbox": [
+        4,
+        4,
+        440,
+        364
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        4,
+        440,
+        363
+      ],
+      "alpha_min": 0,
+      "alpha_max": 132,
+      "visible_pixels": 18464,
+      "effective_visible_pixels": 17786,
+      "partial_alpha_pixels": 18464,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_impact",
+      "folder_id": "8",
+      "file_id": "2",
+      "file": "weremoose_impact/weremoose_impact-2.png",
+      "declared_size": [
+        461,
+        414
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "55e439242dccbd0fa5bd6dbe0af285132e7222998cdde4194a52a2326e1519ed",
+      "issues": [],
+      "pivot": [
+        0.5767353579175705,
+        0.6524154552515002
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 9903,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        461,
+        414
+      ],
+      "bbox": [
+        4,
+        4,
+        457,
+        410
+      ],
+      "effective_bbox_alpha_gt_8": [
+        5,
+        4,
+        457,
+        409
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 13799,
+      "effective_visible_pixels": 13249,
+      "partial_alpha_pixels": 13799,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_impact",
+      "folder_id": "8",
+      "file_id": "3",
+      "file": "weremoose_impact/weremoose_impact-3.png",
+      "declared_size": [
+        365,
+        463
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "aecf383bdbb0833cfb939321e6a7a16dd45e5f03b8447e14946fef960b504383",
+      "issues": [],
+      "pivot": [
+        0.3856164383561644,
+        0.6546436087359104
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 6725,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        365,
+        463
+      ],
+      "bbox": [
+        4,
+        4,
+        361,
+        459
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        361,
+        458
+      ],
+      "alpha_min": 0,
+      "alpha_max": 133,
+      "visible_pixels": 6903,
+      "effective_visible_pixels": 6595,
+      "partial_alpha_pixels": 6903,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_impact",
+      "folder_id": "8",
+      "file_id": "4",
+      "file": "weremoose_impact/weremoose_impact-4.png",
+      "declared_size": [
+        80,
+        118
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "09957d6bf44553588b9c3de2a6ea3cd9a02a702c374b47f21ef63726c7b26a9c",
+      "issues": [],
+      "pivot": [
+        -1.9971874237060547,
+        2.719279661016949
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 1646,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        80,
+        118
+      ],
+      "bbox": [
+        4,
+        4,
+        76,
+        114
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        75,
+        112
+      ],
+      "alpha_min": 0,
+      "alpha_max": 129,
+      "visible_pixels": 1218,
+      "effective_visible_pixels": 1125,
+      "partial_alpha_pixels": 1218,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_leg",
+      "folder_id": "9",
+      "file_id": "0",
+      "file": "weremoose_leg/weremoose_leg-0.png",
+      "declared_size": [
+        75,
+        141
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "43e1bc2558a5ff04dc2cceababd07346fe25f056fa5a17657ede5d75e35aa74f",
+      "issues": [],
+      "pivot": [
+        0.7646666717529297,
+        0.8875886633041057
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3810,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        75,
+        141
+      ],
+      "bbox": [
+        4,
+        4,
+        72,
+        137
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        71,
+        137
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4970,
+      "effective_visible_pixels": 4881,
+      "partial_alpha_pixels": 777,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_leg",
+      "folder_id": "9",
+      "file_id": "1",
+      "file": "weremoose_leg/weremoose_leg-1.png",
+      "declared_size": [
+        75,
+        141
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a64dd09c7b934e1ca0f269931d761e583867d358dd8e5960ebb0a1cebe21dbe7",
+      "issues": [],
+      "pivot": [
+        0.24,
+        0.8875886633041057
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3740,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        75,
+        141
+      ],
+      "bbox": [
+        4,
+        4,
+        71,
+        137
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        71,
+        137
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4978,
+      "effective_visible_pixels": 4894,
+      "partial_alpha_pixels": 703,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_leg",
+      "folder_id": "9",
+      "file_id": "2",
+      "file": "weremoose_leg/weremoose_leg-2.png",
+      "declared_size": [
+        75,
+        141
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a64dd09c7b934e1ca0f269931d761e583867d358dd8e5960ebb0a1cebe21dbe7",
+      "issues": [],
+      "pivot": [
+        0.24,
+        0.8875886633041057
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3740,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        75,
+        141
+      ],
+      "bbox": [
+        4,
+        4,
+        71,
+        137
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        71,
+        137
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4978,
+      "effective_visible_pixels": 4894,
+      "partial_alpha_pixels": 703,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_leg",
+      "folder_id": "9",
+      "file_id": "3",
+      "file": "weremoose_leg/weremoose_leg-3.png",
+      "declared_size": [
+        75,
+        141
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "43e1bc2558a5ff04dc2cceababd07346fe25f056fa5a17657ede5d75e35aa74f",
+      "issues": [],
+      "pivot": [
+        0.7646666717529297,
+        0.8875886633041057
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3810,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        75,
+        141
+      ],
+      "bbox": [
+        4,
+        4,
+        72,
+        137
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        71,
+        137
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4970,
+      "effective_visible_pixels": 4881,
+      "partial_alpha_pixels": 777,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_leg",
+      "folder_id": "9",
+      "file_id": "4",
+      "file": "weremoose_leg/weremoose_leg-4.png",
+      "declared_size": [
+        120,
+        135
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "26faef137ea9cd50aac60d21e86d72ed0a6b5573132a1bf527b1d8e43a95abdd",
+      "issues": [],
+      "pivot": [
+        0.8604166666666667,
+        0.90625
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3084,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        120,
+        135
+      ],
+      "bbox": [
+        4,
+        4,
+        116,
+        131
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        116,
+        131
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3882,
+      "effective_visible_pixels": 3765,
+      "partial_alpha_pixels": 699,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_leg",
+      "folder_id": "9",
+      "file_id": "5",
+      "file": "weremoose_leg/weremoose_leg-5.png",
+      "declared_size": [
+        64,
+        170
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "64bf4ca491d334882a58a6e0760eda2c7055a3b1d84c01eb1a34864c06a5a972",
+      "issues": [],
+      "pivot": [
+        0.528906250372529,
+        0.9339705972110524
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2903,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        64,
+        170
+      ],
+      "bbox": [
+        4,
+        4,
+        60,
+        166
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        60,
+        166
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4225,
+      "effective_visible_pixels": 4141,
+      "partial_alpha_pixels": 642,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_leg",
+      "folder_id": "9",
+      "file_id": "6",
+      "file": "weremoose_leg/weremoose_leg-6.png",
+      "declared_size": [
+        130,
+        132
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a8b2d710bcc48fb61b7ad8df9e38e9b5aba27929b4b0d9d1e0da14289a8661fc",
+      "issues": [],
+      "pivot": [
+        0.8446153787466196,
+        0.8407196854100083
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3385,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        130,
+        132
+      ],
+      "bbox": [
+        4,
+        4,
+        126,
+        128
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        126,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5428,
+      "effective_visible_pixels": 5347,
+      "partial_alpha_pixels": 694,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_leg",
+      "folder_id": "9",
+      "file_id": "7",
+      "file": "weremoose_leg/weremoose_leg-7.png",
+      "declared_size": [
+        96,
+        133
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "89910c4318bf5786207468727139cd8b21f7a31d7694a2068c72bad80484985e",
+      "issues": [],
+      "pivot": [
+        0.7888020873069763,
+        0.858270688164503
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3836,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        96,
+        133
+      ],
+      "bbox": [
+        4,
+        4,
+        92,
+        129
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        92,
+        129
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5053,
+      "effective_visible_pixels": 4981,
+      "partial_alpha_pixels": 838,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_leg",
+      "folder_id": "9",
+      "file_id": "9",
+      "file": "weremoose_leg/weremoose_leg-9.png",
+      "declared_size": [
+        73,
+        140
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7742e3650cfc24f48eae3ea72767c9b182b5111d8d7c88ba96b40d28446ade42",
+      "issues": [],
+      "pivot": [
+        0.7698630241498555,
+        0.8867857251848493
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2893,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        73,
+        140
+      ],
+      "bbox": [
+        4,
+        4,
+        69,
+        136
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        69,
+        136
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4207,
+      "effective_visible_pixels": 4114,
+      "partial_alpha_pixels": 766,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "0",
+      "file": "puff_fx/puff_fx-0.png",
+      "declared_size": [
+        161,
+        103
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "29bc1092d5531e5af056005688bc8068816d4c26c21967dcd2ad10040a11fb8b",
+      "issues": [],
+      "pivot": [
+        0.18105591009862676,
+        0.17087377159340866
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2588,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        161,
+        103
+      ],
+      "bbox": [
+        4,
+        4,
+        157,
+        99
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        157,
+        99
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 7457,
+      "effective_visible_pixels": 7351,
+      "partial_alpha_pixels": 7457,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "1",
+      "file": "puff_fx/puff_fx-1.png",
+      "declared_size": [
+        226,
+        143
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b350f2f8556a3e1604cc147cdb4762d8b269fd01d2ff99a1efc73b76924ec678",
+      "issues": [],
+      "pivot": [
+        0.12389380530973451,
+        0.16048951582475146
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4056,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        226,
+        143
+      ],
+      "bbox": [
+        4,
+        4,
+        222,
+        140
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        222,
+        139
+      ],
+      "alpha_min": 0,
+      "alpha_max": 132,
+      "visible_pixels": 15978,
+      "effective_visible_pixels": 15750,
+      "partial_alpha_pixels": 15978,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "2",
+      "file": "puff_fx/puff_fx-2.png",
+      "declared_size": [
+        254,
+        203
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bdb13de92bcb66f316bed1ab247e9d5e29e87f7825a06bf0a56eb3ffbbeeefc2",
+      "issues": [],
+      "pivot": [
+        0.0654527559055118,
+        0.12371457856276935
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 5472,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        254,
+        203
+      ],
+      "bbox": [
+        4,
+        4,
+        250,
+        200
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        250,
+        199
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 22375,
+      "effective_visible_pixels": 22093,
+      "partial_alpha_pixels": 22375,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "3",
+      "file": "puff_fx/puff_fx-3.png",
+      "declared_size": [
+        262,
+        209
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "53a49e359c82a5befa0db217668a01c242c998fdc77a9cda17ba6afdf40633d6",
+      "issues": [],
+      "pivot": [
+        0.03616411631343929,
+        0.1315565702447481
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 6009,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        262,
+        209
+      ],
+      "bbox": [
+        4,
+        4,
+        258,
+        205
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        258,
+        205
+      ],
+      "alpha_min": 0,
+      "alpha_max": 132,
+      "visible_pixels": 23418,
+      "effective_visible_pixels": 23111,
+      "partial_alpha_pixels": 23418,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "4",
+      "file": "puff_fx/puff_fx-4.png",
+      "declared_size": [
+        249,
+        219
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d9da4afa3d2a88c4d6d587105297d27fe9481e64ac92908093d072932369c2f3",
+      "issues": [],
+      "pivot": [
+        -0.034337361653645836,
+        0.15714897957022333
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6363,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        249,
+        219
+      ],
+      "bbox": [
+        4,
+        4,
+        245,
+        216
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        245,
+        215
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 23168,
+      "effective_visible_pixels": 22848,
+      "partial_alpha_pixels": 23168,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "5",
+      "file": "puff_fx/puff_fx-5.png",
+      "declared_size": [
+        230,
+        224
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "fb541ca1f8d70662e51aef197ebd024bef8d8bdc10fc2fad6b19709eb65c6f51",
+      "issues": [],
+      "pivot": [
+        -0.14576084302819292,
+        0.16847794396536686
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6616,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        230,
+        224
+      ],
+      "bbox": [
+        4,
+        4,
+        228,
+        220
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        226,
+        220
+      ],
+      "alpha_min": 0,
+      "alpha_max": 132,
+      "visible_pixels": 21627,
+      "effective_visible_pixels": 21292,
+      "partial_alpha_pixels": 21627,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "6",
+      "file": "puff_fx/puff_fx-6.png",
+      "declared_size": [
+        212,
+        224
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2bf956790d5cc97634479e61778379ea5f6340c36f1b9b23dd7e1f86e6d157f8",
+      "issues": [],
+      "pivot": [
+        -0.24693399105431899,
+        0.17488840648106163
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5910,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        212,
+        224
+      ],
+      "bbox": [
+        4,
+        4,
+        208,
+        220
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        208,
+        220
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 18703,
+      "effective_visible_pixels": 18356,
+      "partial_alpha_pixels": 18703,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "7",
+      "file": "puff_fx/puff_fx-7.png",
+      "declared_size": [
+        209,
+        229
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "32e6168ad2064f3f9bb137b70c8e79f086b59a9b44d39353ddd069854a4d10e8",
+      "issues": [],
+      "pivot": [
+        -0.28456940719385465,
+        0.1939956465142263
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6197,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        209,
+        229
+      ],
+      "bbox": [
+        4,
+        4,
+        205,
+        225
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        205,
+        225
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 16236,
+      "effective_visible_pixels": 15972,
+      "partial_alpha_pixels": 16236,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "8",
+      "file": "puff_fx/puff_fx-8.png",
+      "declared_size": [
+        203,
+        216
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6df53024bb3ebdc7d96946504cf21deca64b437efd36f9526ec2401f64cef976",
+      "issues": [],
+      "pivot": [
+        -0.33645321700373304,
+        0.20567129276416918
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5588,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        203,
+        216
+      ],
+      "bbox": [
+        4,
+        4,
+        199,
+        212
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        199,
+        212
+      ],
+      "alpha_min": 0,
+      "alpha_max": 133,
+      "visible_pixels": 12218,
+      "effective_visible_pixels": 12001,
+      "partial_alpha_pixels": 12218,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "9",
+      "file": "puff_fx/puff_fx-9.png",
+      "declared_size": [
+        193,
+        217
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bad76fcfa394c084e26b878382e4884856beec0704e67c79b7d3351b8dc39ae6",
+      "issues": [],
+      "pivot": [
+        -0.4037564924961545,
+        0.2066460358931722
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5433,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        193,
+        217
+      ],
+      "bbox": [
+        4,
+        4,
+        189,
+        213
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        189,
+        213
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 9550,
+      "effective_visible_pixels": 9230,
+      "partial_alpha_pixels": 9550,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "10",
+      "file": "puff_fx/puff_fx-10.png",
+      "declared_size": [
+        187,
+        187
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b9aa92aee269d52809eeda702a483d4649850bf112ba5b984d98b830aca6e819",
+      "issues": [],
+      "pivot": [
+        -0.4675133853035177,
+        0.21931818589807195
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 4351,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        187,
+        187
+      ],
+      "bbox": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        183,
+        183
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 6173,
+      "effective_visible_pixels": 5912,
+      "partial_alpha_pixels": 6173,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "11",
+      "file": "puff_fx/puff_fx-11.png",
+      "declared_size": [
+        156,
+        185
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9cf67e634059e0e304fac15a0b2e83c611e7e9960b49abcee778032655f6db7d",
+      "issues": [],
+      "pivot": [
+        -0.7607371990497296,
+        0.2013513513513514
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 3434,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        156,
+        185
+      ],
+      "bbox": [
+        4,
+        4,
+        152,
+        181
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        152,
+        181
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 4010,
+      "effective_visible_pixels": 3882,
+      "partial_alpha_pixels": 4010,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "12",
+      "file": "puff_fx/puff_fx-12.png",
+      "declared_size": [
+        150,
+        165
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1ef9ded64b1d205b3a69234263c80237fde1ef6f4d5045af41c8435d9ec10de2",
+      "issues": [],
+      "pivot": [
+        -0.8295000203450521,
+        0.1178030303030303
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2567,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        150,
+        165
+      ],
+      "bbox": [
+        4,
+        4,
+        146,
+        161
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        146,
+        161
+      ],
+      "alpha_min": 0,
+      "alpha_max": 134,
+      "visible_pixels": 2326,
+      "effective_visible_pixels": 2213,
+      "partial_alpha_pixels": 2326,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "13",
+      "file": "puff_fx/puff_fx-13.png",
+      "declared_size": [
+        144,
+        149
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "be8f8dee8187e55db143fb3f9cf966e63c17823c204803158f9c8f604c1b89f9",
+      "issues": [],
+      "pivot": [
+        -0.9121528201633029,
+        0.03053693323327389
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 1748,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        144,
+        149
+      ],
+      "bbox": [
+        4,
+        4,
+        140,
+        145
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        140,
+        145
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 1209,
+      "effective_visible_pixels": 1116,
+      "partial_alpha_pixels": 1209,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "14",
+      "file": "puff_fx/puff_fx-14.png",
+      "declared_size": [
+        89,
+        139
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "383ad7297427241f19b2c443c11192d1d5888203bf2edd03d740d6df67983dfc",
+      "issues": [],
+      "pivot": [
+        -2.0587079337473666,
+        -0.025517141218665662
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 856,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        89,
+        139
+      ],
+      "bbox": [
+        4,
+        4,
+        85,
+        136
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        85,
+        135
+      ],
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "visible_pixels": 402,
+      "effective_visible_pixels": 375,
+      "partial_alpha_pixels": 402,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "15",
+      "file": "puff_fx/puff_fx-15.png",
+      "declared_size": [
+        47,
+        99
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "420384ba5ea90b20a8c98b62635f8fb91b386aa9af422587e245436c6566856c",
+      "issues": [],
+      "pivot": [
+        -4.093085106382978,
+        -0.03775251754606623
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 350,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        47,
+        99
+      ],
+      "bbox": [
+        4,
+        4,
+        43,
+        95
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        43,
+        95
+      ],
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "visible_pixels": 78,
+      "effective_visible_pixels": 76,
+      "partial_alpha_pixels": 78,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "puff_fx",
+      "folder_id": "10",
+      "file_id": "16",
+      "file": "puff_fx/puff_fx-16.png",
+      "declared_size": [
+        12,
+        12
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2ddde9da487bbc2c511b0c79811b864da6527cf491d3cc87abbdea328bbc40d0",
+      "issues": [],
+      "pivot": [
+        -18.868750254313152,
+        -0.5291666984558105
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 111,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        12,
+        12
+      ],
+      "bbox": [
+        4,
+        4,
+        8,
+        8
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        8,
+        8
+      ],
+      "alpha_min": 0,
+      "alpha_max": 127,
+      "visible_pixels": 14,
+      "effective_visible_pixels": 14,
+      "partial_alpha_pixels": 14,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_upper",
+      "folder_id": "11",
+      "file_id": "0",
+      "file": "weremoose_arm_upper/weremoose_arm_upper-0.png",
+      "declared_size": [
+        179,
+        208
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4a3558f26263092d33a57b100c51bf43fa401d705992364f53a70fdeceaccc23",
+      "issues": [],
+      "pivot": [
+        0.5634427363646097,
+        0.9248798076923077
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 11922,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        179,
+        208
+      ],
+      "bbox": [
+        4,
+        4,
+        176,
+        204
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        175,
+        204
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 22498,
+      "effective_visible_pixels": 22358,
+      "partial_alpha_pixels": 1612,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_upper",
+      "folder_id": "11",
+      "file_id": "2",
+      "file": "weremoose_arm_upper/weremoose_arm_upper-2.png",
+      "declared_size": [
+        182,
+        199
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "dbae2973aa383d1000a7af89e0bcac2e156a777305d643ae74c83f4d8b8f7119",
+      "issues": [],
+      "pivot": [
+        0.5123626373626373,
+        0.8731155778894473
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 10926,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        182,
+        199
+      ],
+      "bbox": [
+        4,
+        4,
+        178,
+        195
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        178,
+        195
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 19559,
+      "effective_visible_pixels": 19406,
+      "partial_alpha_pixels": 1667,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_upper",
+      "folder_id": "11",
+      "file_id": "5",
+      "file": "weremoose_arm_upper/weremoose_arm_upper-5.png",
+      "declared_size": [
+        179,
+        206
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "57e5e266f0fbe26cbeef4ade2f89e0ed1f12f84205746595a815e450e04e9d5c",
+      "issues": [],
+      "pivot": [
+        0.5634427363646097,
+        0.9235436893203883
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 5248,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        179,
+        206
+      ],
+      "bbox": [
+        4,
+        4,
+        176,
+        202
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        175,
+        202
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 22489,
+      "effective_visible_pixels": 22380,
+      "partial_alpha_pixels": 1525,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_arm_upper",
+      "folder_id": "11",
+      "file_id": "7",
+      "file": "weremoose_arm_upper/weremoose_arm_upper-7.png",
+      "declared_size": [
+        179,
+        199
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "757e6430bf3e6d43151c7c62f0cb8bad738b8348ed385657105db487eae3997f",
+      "issues": [],
+      "pivot": [
+        0.5634427363646097,
+        0.9680276228554884
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 11513,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        179,
+        199
+      ],
+      "bbox": [
+        4,
+        4,
+        175,
+        195
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        175,
+        195
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 21407,
+      "effective_visible_pixels": 21206,
+      "partial_alpha_pixels": 1578,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "0",
+      "file": "weremoose_eyes/weremoose_eyes-0.png",
+      "declared_size": [
+        171,
+        65
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1ebc5c76b61561d08b9a3d6c9598e1b54ebfe61f5226f327f79238fbc864d7de",
+      "issues": [],
+      "pivot": [
+        0.5219298245614035,
+        0.40923075309166546
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3704,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        171,
+        65
+      ],
+      "bbox": [
+        4,
+        4,
+        167,
+        61
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        167,
+        61
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3997,
+      "effective_visible_pixels": 3875,
+      "partial_alpha_pixels": 1092,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "1",
+      "file": "weremoose_eyes/weremoose_eyes-1.png",
+      "declared_size": [
+        170,
+        62
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "5d0a1f694d078d147d4a2e3d133a76ec5ea66dfdceb001d1fa37292679731958",
+      "issues": [],
+      "pivot": [
+        0.5247058868408203,
+        0.42459677111717964
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3477,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        170,
+        62
+      ],
+      "bbox": [
+        4,
+        4,
+        166,
+        58
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        166,
+        58
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3297,
+      "effective_visible_pixels": 3209,
+      "partial_alpha_pixels": 1089,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "2",
+      "file": "weremoose_eyes/weremoose_eyes-2.png",
+      "declared_size": [
+        169,
+        56
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "18c997aad9e5f549b49625a905b50f8ebf624b27431ea78bbdbdc1993b196032",
+      "issues": [],
+      "pivot": [
+        0.52263314201987,
+        0.4691964281456811
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2787,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        169,
+        56
+      ],
+      "bbox": [
+        4,
+        4,
+        165,
+        52
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        165,
+        52
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2488,
+      "effective_visible_pixels": 2338,
+      "partial_alpha_pixels": 1046,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "3",
+      "file": "weremoose_eyes/weremoose_eyes-3.png",
+      "declared_size": [
+        170,
+        62
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "fa3382b22e80e5a15ba0297fd3a432e871e32460e84f480cbd92083b96cbd7be",
+      "issues": [],
+      "pivot": [
+        0.5247058868408203,
+        0.4278225821833457
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3471,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        170,
+        62
+      ],
+      "bbox": [
+        4,
+        4,
+        166,
+        60
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        166,
+        58
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3086,
+      "effective_visible_pixels": 2993,
+      "partial_alpha_pixels": 1110,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "4",
+      "file": "weremoose_eyes/weremoose_eyes-4.png",
+      "declared_size": [
+        86,
+        69
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "386aa07fd0b3c7fc101c34a23013543dbd2adcafef10f329689cb52b86411319",
+      "issues": [],
+      "pivot": [
+        -0.7738372447878815,
+        0.4873188405797102
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2732,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        86,
+        69
+      ],
+      "bbox": [
+        4,
+        4,
+        82,
+        65
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        82,
+        65
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3200,
+      "effective_visible_pixels": 3150,
+      "partial_alpha_pixels": 409,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "5",
+      "file": "weremoose_eyes/weremoose_eyes-5.png",
+      "declared_size": [
+        88,
+        66
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "208c2fde516968d5d7156cb914075899e52bf450c640424955f4438902e758b2",
+      "issues": [],
+      "pivot": [
+        -0.7301136363636364,
+        0.5049242395343203
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2462,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        88,
+        66
+      ],
+      "bbox": [
+        4,
+        4,
+        84,
+        64
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        84,
+        62
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2997,
+      "effective_visible_pixels": 2977,
+      "partial_alpha_pixels": 390,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "6",
+      "file": "weremoose_eyes/weremoose_eyes-6.png",
+      "declared_size": [
+        87,
+        66
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "c03f98378aab6e9cc9f78f1c573bdd356f89e010b226396197168e9d222c456a",
+      "issues": [],
+      "pivot": [
+        -0.7341954022988506,
+        0.5056818181818181
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2228,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        87,
+        66
+      ],
+      "bbox": [
+        4,
+        4,
+        83,
+        62
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        83,
+        62
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2884,
+      "effective_visible_pixels": 2833,
+      "partial_alpha_pixels": 389,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "7",
+      "file": "weremoose_eyes/weremoose_eyes-7.png",
+      "declared_size": [
+        119,
+        69
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "12c9b3cb71f0e3ed201db41a48d1d151e6637bd0ec36b0a65461d0e1f47e7f3f",
+      "issues": [],
+      "pivot": [
+        -0.5401260632426799,
+        0.4826086949611056
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2696,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        119,
+        69
+      ],
+      "bbox": [
+        4,
+        4,
+        115,
+        65
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        115,
+        65
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2962,
+      "effective_visible_pixels": 2912,
+      "partial_alpha_pixels": 419,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "8",
+      "file": "weremoose_eyes/weremoose_eyes-8.png",
+      "declared_size": [
+        86,
+        66
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9ae000ddbc751301975b3439e0d3d5892b76cdabe73315e9e8ea6ccd47d6c115",
+      "issues": [],
+      "pivot": [
+        -0.7645348837209303,
+        0.4878787849888657
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2454,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        86,
+        66
+      ],
+      "bbox": [
+        4,
+        4,
+        84,
+        62
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        82,
+        62
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2882,
+      "effective_visible_pixels": 2855,
+      "partial_alpha_pixels": 326,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "9",
+      "file": "weremoose_eyes/weremoose_eyes-9.png",
+      "declared_size": [
+        78,
+        74
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ea25b09167a2b7f0dd113ffa814a6e5e3c93987c4748250bb2c3fb6db10563e7",
+      "issues": [],
+      "pivot": [
+        -0.9153846349471655,
+        0.5540540540540541
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2619,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        78,
+        74
+      ],
+      "bbox": [
+        4,
+        4,
+        74,
+        72
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        74,
+        70
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3081,
+      "effective_visible_pixels": 3027,
+      "partial_alpha_pixels": 402,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "10",
+      "file": "weremoose_eyes/weremoose_eyes-10.png",
+      "declared_size": [
+        169,
+        93
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b6bd066b74f3bfcb80b9bd4b9d8e32e925016e16e17273a0c9ae720fc954e8f1",
+      "issues": [],
+      "pivot": [
+        0.47855029585798814,
+        0.23763441270397556
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 5536,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        169,
+        93
+      ],
+      "bbox": [
+        4,
+        4,
+        165,
+        89
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        165,
+        89
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5909,
+      "effective_visible_pixels": 5827,
+      "partial_alpha_pixels": 1010,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "11",
+      "file": "weremoose_eyes/weremoose_eyes-11.png",
+      "declared_size": [
+        148,
+        68
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "a75f7e1019e017baaee72a14a281a98d892daa17ff29ca81de960fcf4c4b6472",
+      "issues": [],
+      "pivot": [
+        0.5461148700198611,
+        0.5088235350216137
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4473,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        148,
+        68
+      ],
+      "bbox": [
+        4,
+        4,
+        144,
+        64
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        144,
+        64
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3521,
+      "effective_visible_pixels": 3440,
+      "partial_alpha_pixels": 749,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "12",
+      "file": "weremoose_eyes/weremoose_eyes-12.png",
+      "declared_size": [
+        159,
+        58
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "8a8082875e8aa695f1e46ee69301038b92b6c2e33b9f1612de2b8accbb1aaa67",
+      "issues": [],
+      "pivot": [
+        0.5007861635220126,
+        0.4212284499201281
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2573,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        159,
+        58
+      ],
+      "bbox": [
+        4,
+        4,
+        155,
+        54
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        155,
+        54
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 2681,
+      "effective_visible_pixels": 2612,
+      "partial_alpha_pixels": 554,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "13",
+      "file": "weremoose_eyes/weremoose_eyes-13.png",
+      "declared_size": [
+        174,
+        59
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "5270b133867960303356e979ddcb2b01bfedd320d02bc0f1ed4b8bf5464c0d49",
+      "issues": [],
+      "pivot": [
+        0.5231321734943609,
+        0.46949152623192736
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3372,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        174,
+        59
+      ],
+      "bbox": [
+        4,
+        4,
+        170,
+        56
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        170,
+        55
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3258,
+      "effective_visible_pixels": 3145,
+      "partial_alpha_pixels": 852,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "14",
+      "file": "weremoose_eyes/weremoose_eyes-14.png",
+      "declared_size": [
+        176,
+        72
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "7a386ba913dd1bbd2633162d08983f16e5d958761072b74149c2d5e709d85aff",
+      "issues": [],
+      "pivot": [
+        0.5237215865742076,
+        0.4069444470935397
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3779,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        176,
+        72
+      ],
+      "bbox": [
+        4,
+        4,
+        172,
+        68
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        172,
+        68
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4019,
+      "effective_visible_pixels": 3881,
+      "partial_alpha_pixels": 1028,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_eyes",
+      "folder_id": "12",
+      "file_id": "15",
+      "file": "weremoose_eyes/weremoose_eyes-15.png",
+      "declared_size": [
+        170,
+        56
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bce5e4b5bbb95f93d01795b4a9129d2fa729768a5a0cc9a66741644e8af4e4b6",
+      "issues": [],
+      "pivot": [
+        0.5358823411604937,
+        0.3017857074737549
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3528,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        170,
+        56
+      ],
+      "bbox": [
+        4,
+        4,
+        166,
+        52
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        166,
+        52
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 3227,
+      "effective_visible_pixels": 3103,
+      "partial_alpha_pixels": 1080,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "0",
+      "file": "skid_puff_side01/skid_puff_side01-0.png",
+      "declared_size": [
+        161,
+        103
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "29bc1092d5531e5af056005688bc8068816d4c26c21967dcd2ad10040a11fb8b",
+      "issues": [],
+      "pivot": [
+        0.18105591009862676,
+        0.17087377159340866
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2588,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        161,
+        103
+      ],
+      "bbox": [
+        4,
+        4,
+        157,
+        99
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        157,
+        99
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 7457,
+      "effective_visible_pixels": 7351,
+      "partial_alpha_pixels": 7457,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "1",
+      "file": "skid_puff_side01/skid_puff_side01-1.png",
+      "declared_size": [
+        226,
+        143
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b350f2f8556a3e1604cc147cdb4762d8b269fd01d2ff99a1efc73b76924ec678",
+      "issues": [],
+      "pivot": [
+        0.12389380530973451,
+        0.16048951582475146
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 4056,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        226,
+        143
+      ],
+      "bbox": [
+        4,
+        4,
+        222,
+        140
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        222,
+        139
+      ],
+      "alpha_min": 0,
+      "alpha_max": 132,
+      "visible_pixels": 15978,
+      "effective_visible_pixels": 15750,
+      "partial_alpha_pixels": 15978,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "2",
+      "file": "skid_puff_side01/skid_puff_side01-2.png",
+      "declared_size": [
+        254,
+        203
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bdb13de92bcb66f316bed1ab247e9d5e29e87f7825a06bf0a56eb3ffbbeeefc2",
+      "issues": [],
+      "pivot": [
+        0.0654527559055118,
+        0.12371457856276935
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 5472,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        254,
+        203
+      ],
+      "bbox": [
+        4,
+        4,
+        250,
+        200
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        250,
+        199
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 22375,
+      "effective_visible_pixels": 22093,
+      "partial_alpha_pixels": 22375,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "3",
+      "file": "skid_puff_side01/skid_puff_side01-3.png",
+      "declared_size": [
+        262,
+        209
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "53a49e359c82a5befa0db217668a01c242c998fdc77a9cda17ba6afdf40633d6",
+      "issues": [],
+      "pivot": [
+        0.03616411631343929,
+        0.1315565702447481
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 6009,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        262,
+        209
+      ],
+      "bbox": [
+        4,
+        4,
+        258,
+        205
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        258,
+        205
+      ],
+      "alpha_min": 0,
+      "alpha_max": 132,
+      "visible_pixels": 23418,
+      "effective_visible_pixels": 23111,
+      "partial_alpha_pixels": 23418,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "4",
+      "file": "skid_puff_side01/skid_puff_side01-4.png",
+      "declared_size": [
+        249,
+        219
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "d9da4afa3d2a88c4d6d587105297d27fe9481e64ac92908093d072932369c2f3",
+      "issues": [],
+      "pivot": [
+        -0.034337361653645836,
+        0.15714897957022333
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6363,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        249,
+        219
+      ],
+      "bbox": [
+        4,
+        4,
+        245,
+        216
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        245,
+        215
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 23168,
+      "effective_visible_pixels": 22848,
+      "partial_alpha_pixels": 23168,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "5",
+      "file": "skid_puff_side01/skid_puff_side01-5.png",
+      "declared_size": [
+        230,
+        224
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "fb541ca1f8d70662e51aef197ebd024bef8d8bdc10fc2fad6b19709eb65c6f51",
+      "issues": [],
+      "pivot": [
+        -0.14576084302819292,
+        0.16847794396536686
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6616,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        230,
+        224
+      ],
+      "bbox": [
+        4,
+        4,
+        228,
+        220
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        226,
+        220
+      ],
+      "alpha_min": 0,
+      "alpha_max": 132,
+      "visible_pixels": 21627,
+      "effective_visible_pixels": 21292,
+      "partial_alpha_pixels": 21627,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "6",
+      "file": "skid_puff_side01/skid_puff_side01-6.png",
+      "declared_size": [
+        212,
+        224
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2bf956790d5cc97634479e61778379ea5f6340c36f1b9b23dd7e1f86e6d157f8",
+      "issues": [],
+      "pivot": [
+        -0.24693399105431899,
+        0.17488840648106163
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5910,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        212,
+        224
+      ],
+      "bbox": [
+        4,
+        4,
+        208,
+        220
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        208,
+        220
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 18703,
+      "effective_visible_pixels": 18356,
+      "partial_alpha_pixels": 18703,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "7",
+      "file": "skid_puff_side01/skid_puff_side01-7.png",
+      "declared_size": [
+        209,
+        229
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "32e6168ad2064f3f9bb137b70c8e79f086b59a9b44d39353ddd069854a4d10e8",
+      "issues": [],
+      "pivot": [
+        -0.28456940719385465,
+        0.1939956465142263
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6197,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        209,
+        229
+      ],
+      "bbox": [
+        4,
+        4,
+        205,
+        225
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        205,
+        225
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 16236,
+      "effective_visible_pixels": 15972,
+      "partial_alpha_pixels": 16236,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "8",
+      "file": "skid_puff_side01/skid_puff_side01-8.png",
+      "declared_size": [
+        203,
+        216
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6df53024bb3ebdc7d96946504cf21deca64b437efd36f9526ec2401f64cef976",
+      "issues": [],
+      "pivot": [
+        -0.33645321700373304,
+        0.20567129276416918
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5588,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        203,
+        216
+      ],
+      "bbox": [
+        4,
+        4,
+        199,
+        212
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        199,
+        212
+      ],
+      "alpha_min": 0,
+      "alpha_max": 133,
+      "visible_pixels": 12218,
+      "effective_visible_pixels": 12001,
+      "partial_alpha_pixels": 12218,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "9",
+      "file": "skid_puff_side01/skid_puff_side01-9.png",
+      "declared_size": [
+        193,
+        217
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bad76fcfa394c084e26b878382e4884856beec0704e67c79b7d3351b8dc39ae6",
+      "issues": [],
+      "pivot": [
+        -0.4037564924961545,
+        0.2066460358931722
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5433,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        193,
+        217
+      ],
+      "bbox": [
+        4,
+        4,
+        189,
+        213
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        189,
+        213
+      ],
+      "alpha_min": 0,
+      "alpha_max": 130,
+      "visible_pixels": 9550,
+      "effective_visible_pixels": 9230,
+      "partial_alpha_pixels": 9550,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "10",
+      "file": "skid_puff_side01/skid_puff_side01-10.png",
+      "declared_size": [
+        187,
+        187
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "b9aa92aee269d52809eeda702a483d4649850bf112ba5b984d98b830aca6e819",
+      "issues": [],
+      "pivot": [
+        -0.4675133853035177,
+        0.21931818589807195
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 4351,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        187,
+        187
+      ],
+      "bbox": [
+        4,
+        4,
+        184,
+        184
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        183,
+        183
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 6173,
+      "effective_visible_pixels": 5912,
+      "partial_alpha_pixels": 6173,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "11",
+      "file": "skid_puff_side01/skid_puff_side01-11.png",
+      "declared_size": [
+        156,
+        185
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "9cf67e634059e0e304fac15a0b2e83c611e7e9960b49abcee778032655f6db7d",
+      "issues": [],
+      "pivot": [
+        -0.7607371990497296,
+        0.2013513513513514
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 3434,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        156,
+        185
+      ],
+      "bbox": [
+        4,
+        4,
+        152,
+        181
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        152,
+        181
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 4010,
+      "effective_visible_pixels": 3882,
+      "partial_alpha_pixels": 4010,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "12",
+      "file": "skid_puff_side01/skid_puff_side01-12.png",
+      "declared_size": [
+        150,
+        165
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1ef9ded64b1d205b3a69234263c80237fde1ef6f4d5045af41c8435d9ec10de2",
+      "issues": [],
+      "pivot": [
+        -0.8295000203450521,
+        0.1178030303030303
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2567,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        150,
+        165
+      ],
+      "bbox": [
+        4,
+        4,
+        146,
+        161
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        146,
+        161
+      ],
+      "alpha_min": 0,
+      "alpha_max": 134,
+      "visible_pixels": 2326,
+      "effective_visible_pixels": 2213,
+      "partial_alpha_pixels": 2326,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "13",
+      "file": "skid_puff_side01/skid_puff_side01-13.png",
+      "declared_size": [
+        144,
+        149
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "be8f8dee8187e55db143fb3f9cf966e63c17823c204803158f9c8f604c1b89f9",
+      "issues": [],
+      "pivot": [
+        -0.9121528201633029,
+        0.03053693323327389
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 1748,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        144,
+        149
+      ],
+      "bbox": [
+        4,
+        4,
+        140,
+        145
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        140,
+        145
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 1209,
+      "effective_visible_pixels": 1116,
+      "partial_alpha_pixels": 1209,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "14",
+      "file": "skid_puff_side01/skid_puff_side01-14.png",
+      "declared_size": [
+        89,
+        139
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "383ad7297427241f19b2c443c11192d1d5888203bf2edd03d740d6df67983dfc",
+      "issues": [],
+      "pivot": [
+        -2.0587079337473666,
+        -0.025517141218665662
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 856,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        89,
+        139
+      ],
+      "bbox": [
+        4,
+        4,
+        85,
+        136
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        85,
+        135
+      ],
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "visible_pixels": 402,
+      "effective_visible_pixels": 375,
+      "partial_alpha_pixels": 402,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "15",
+      "file": "skid_puff_side01/skid_puff_side01-15.png",
+      "declared_size": [
+        47,
+        99
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "420384ba5ea90b20a8c98b62635f8fb91b386aa9af422587e245436c6566856c",
+      "issues": [],
+      "pivot": [
+        -4.093085106382978,
+        -0.03775251754606623
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 350,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        47,
+        99
+      ],
+      "bbox": [
+        4,
+        4,
+        43,
+        95
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        43,
+        95
+      ],
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "visible_pixels": 78,
+      "effective_visible_pixels": 76,
+      "partial_alpha_pixels": 78,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_side01",
+      "folder_id": "13",
+      "file_id": "16",
+      "file": "skid_puff_side01/skid_puff_side01-16.png",
+      "declared_size": [
+        12,
+        12
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2ddde9da487bbc2c511b0c79811b864da6527cf491d3cc87abbdea328bbc40d0",
+      "issues": [],
+      "pivot": [
+        -18.868750254313152,
+        -0.5291666984558105
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 111,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        12,
+        12
+      ],
+      "bbox": [
+        4,
+        4,
+        8,
+        8
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        8,
+        8
+      ],
+      "alpha_min": 0,
+      "alpha_max": 127,
+      "visible_pixels": 14,
+      "effective_visible_pixels": 14,
+      "partial_alpha_pixels": 14,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_foot",
+      "folder_id": "14",
+      "file_id": "0",
+      "file": "weremoose_foot/weremoose_foot-0.png",
+      "declared_size": [
+        102,
+        85
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e2c8ac04fca655a36752ec847c6ae302e89f90709f9516e1d32fd82e459679b6",
+      "issues": [],
+      "pivot": [
+        0.8007352866378485,
+        0.7806617736816406
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3159,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        102,
+        85
+      ],
+      "bbox": [
+        4,
+        4,
+        98,
+        81
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        98,
+        81
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4633,
+      "effective_visible_pixels": 4593,
+      "partial_alpha_pixels": 553,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_foot",
+      "folder_id": "14",
+      "file_id": "1",
+      "file": "weremoose_foot/weremoose_foot-1.png",
+      "declared_size": [
+        96,
+        88
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "98f7f6580737afaa7bd5d9ea06186480a0139cb37d08c8e7481622c56e28abb2",
+      "issues": [],
+      "pivot": [
+        0.3313802083333333,
+        0.8049005595120516
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3142,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        96,
+        88
+      ],
+      "bbox": [
+        4,
+        4,
+        92,
+        84
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        92,
+        84
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4294,
+      "effective_visible_pixels": 4242,
+      "partial_alpha_pixels": 498,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_foot",
+      "folder_id": "14",
+      "file_id": "2",
+      "file": "weremoose_foot/weremoose_foot-2.png",
+      "declared_size": [
+        101,
+        81
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "86b1840b94736b4042fea4b5195937638a34237e0d5d1306ffac68d615ac340d",
+      "issues": [],
+      "pivot": [
+        0.3438118849650468,
+        0.8382716002287688
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2886,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        101,
+        81
+      ],
+      "bbox": [
+        4,
+        4,
+        97,
+        77
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        97,
+        77
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4067,
+      "effective_visible_pixels": 4024,
+      "partial_alpha_pixels": 491,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_foot",
+      "folder_id": "14",
+      "file_id": "3",
+      "file": "weremoose_foot/weremoose_foot-3.png",
+      "declared_size": [
+        100,
+        99
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "aeabaff1fc445f07aa0320ef66326f0ad6dd7d658dee196bf9b9bc8fbe9ce2a3",
+      "issues": [],
+      "pivot": [
+        0.781875,
+        0.8010100933036419
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3385,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        100,
+        99
+      ],
+      "bbox": [
+        4,
+        4,
+        96,
+        95
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        96,
+        95
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5504,
+      "effective_visible_pixels": 5448,
+      "partial_alpha_pixels": 532,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_foot",
+      "folder_id": "14",
+      "file_id": "5",
+      "file": "weremoose_foot/weremoose_foot-5.png",
+      "declared_size": [
+        105,
+        82
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "6e2b6cdd61f50b530ab07e9de1298d249eee392f66549beebee9b1005e617a8a",
+      "issues": [],
+      "pivot": [
+        0.40404762086414153,
+        1.1280487804878048
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2928,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        105,
+        82
+      ],
+      "bbox": [
+        4,
+        4,
+        101,
+        78
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        101,
+        78
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4556,
+      "effective_visible_pixels": 4505,
+      "partial_alpha_pixels": 549,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_foot",
+      "folder_id": "14",
+      "file_id": "8",
+      "file": "weremoose_foot/weremoose_foot-8.png",
+      "declared_size": [
+        84,
+        103
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e49643659045a925caef327456655f85c1bd0932f0f416b00378a3564b338196",
+      "issues": [],
+      "pivot": [
+        0.5372023809523809,
+        0.22876213592233008
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 3083,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        84,
+        103
+      ],
+      "bbox": [
+        4,
+        4,
+        80,
+        99
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        80,
+        99
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 5287,
+      "effective_visible_pixels": 5239,
+      "partial_alpha_pixels": 468,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_foot",
+      "folder_id": "14",
+      "file_id": "9",
+      "file": "weremoose_foot/weremoose_foot-9.png",
+      "declared_size": [
+        102,
+        85
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "3769e6debeb6e8f97e002392d396228bdeed6ac1a4f4ff2fc06ef024a1649d0b",
+      "issues": [],
+      "pivot": [
+        0.8007352866378485,
+        0.7806617736816406
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 2217,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        102,
+        85
+      ],
+      "bbox": [
+        4,
+        4,
+        98,
+        81
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        98,
+        81
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 4633,
+      "effective_visible_pixels": 4593,
+      "partial_alpha_pixels": 553,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_headbase",
+      "folder_id": "15",
+      "file_id": "0",
+      "file": "weremoose_headbase/weremoose_headbase-0.png",
+      "declared_size": [
+        307,
+        190
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "34c6145643ada7a1530148af5291396ddbcfb7002f40d0dd4332f0c8d1d8a5b8",
+      "issues": [],
+      "pivot": [
+        0.5210097620463915,
+        0.38236841904489616
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 11843,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        307,
+        190
+      ],
+      "bbox": [
+        4,
+        4,
+        303,
+        186
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        303,
+        186
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 29527,
+      "effective_visible_pixels": 29334,
+      "partial_alpha_pixels": 3100,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_headbase",
+      "folder_id": "15",
+      "file_id": "1",
+      "file": "weremoose_headbase/weremoose_headbase-1.png",
+      "declared_size": [
+        207,
+        197
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1779738204f84f8a2815e5e179de93fe0f7e5c11c504b09f16f617fc5e51ea3d",
+      "issues": [],
+      "pivot": [
+        0.2545893756663742,
+        0.3771256383905556
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 9616,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        207,
+        197
+      ],
+      "bbox": [
+        4,
+        4,
+        203,
+        193
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        203,
+        193
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 23055,
+      "effective_visible_pixels": 22947,
+      "partial_alpha_pixels": 1848,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_headbase",
+      "folder_id": "15",
+      "file_id": "2",
+      "file": "weremoose_headbase/weremoose_headbase-2.png",
+      "declared_size": [
+        307,
+        354
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "f3b2d61f8e78e8617e0a01cd6d4a965c52c4101a8b94be0f93b56dc267516993",
+      "issues": [],
+      "pivot": [
+        0.5210097620463915,
+        0.667725988700565
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 19218,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        307,
+        354
+      ],
+      "bbox": [
+        4,
+        4,
+        303,
+        350
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        303,
+        350
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 50136,
+      "effective_visible_pixels": 49926,
+      "partial_alpha_pixels": 2625,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_headbase",
+      "folder_id": "15",
+      "file_id": "3",
+      "file": "weremoose_headbase/weremoose_headbase-3.png",
+      "declared_size": [
+        307,
+        191
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "c2d4a9ffdcbfebbf8a3bb27f44a2d1c3bded0b1eb736aa057832fac3d874e415",
+      "issues": [],
+      "pivot": [
+        0.5210097620463915,
+        0.38219895287958117
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 6527,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        307,
+        191
+      ],
+      "bbox": [
+        4,
+        4,
+        303,
+        187
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        303,
+        187
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 25496,
+      "effective_visible_pixels": 25325,
+      "partial_alpha_pixels": 1418,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "weremoose_headbase",
+      "folder_id": "15",
+      "file_id": "6",
+      "file": "weremoose_headbase/weremoose_headbase-6.png",
+      "declared_size": [
+        288,
+        167
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "03f2859b6c07d73c3715f39d899ef28d5528fc3399f20a0c6d0db7a5cbbf5e73",
+      "issues": [],
+      "pivot": [
+        0.5330729219648573,
+        0.19565867806623083
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 8390,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        288,
+        167
+      ],
+      "bbox": [
+        4,
+        4,
+        284,
+        163
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        284,
+        163
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "visible_pixels": 22531,
+      "effective_visible_pixels": 22433,
+      "partial_alpha_pixels": 1398,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "0",
+      "file": "skid_puff_up01/skid_puff_up01-0.png",
+      "declared_size": [
+        64,
+        130
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "2ffdf0544922897dd10a6a543be55e509135c695603494e75e2d38c5dcaeb435",
+      "issues": [],
+      "pivot": [
+        0.435546875,
+        0.066249994131235
+      ],
+      "pivot_outside_canvas": false,
+      "byte_size": 1898,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        64,
+        130
+      ],
+      "bbox": [
+        4,
+        4,
+        60,
+        126
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        60,
+        126
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 3043,
+      "effective_visible_pixels": 2989,
+      "partial_alpha_pixels": 3043,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "1",
+      "file": "skid_puff_up01/skid_puff_up01-1.png",
+      "declared_size": [
+        110,
+        200
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "5543c4fa9c1eb83fd3d1d851fbd06385ac9b96d13b50fdc313c5e2c1583c924d",
+      "issues": [],
+      "pivot": [
+        0.4465909090909091,
+        -0.035304489135742134
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 4058,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        110,
+        200
+      ],
+      "bbox": [
+        4,
+        4,
+        106,
+        196
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        106,
+        196
+      ],
+      "alpha_min": 0,
+      "alpha_max": 132,
+      "visible_pixels": 11043,
+      "effective_visible_pixels": 10874,
+      "partial_alpha_pixels": 11043,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "2",
+      "file": "skid_puff_up01/skid_puff_up01-2.png",
+      "declared_size": [
+        178,
+        208
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ef7169d740a9109e7c1bc547f12f9bb2a3f9938dbbc5a2ece6f7ce5853ac314b",
+      "issues": [],
+      "pivot": [
+        0.5168539325842697,
+        -0.09044471153846145
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6562,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        178,
+        208
+      ],
+      "bbox": [
+        4,
+        4,
+        174,
+        204
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        174,
+        204
+      ],
+      "alpha_min": 0,
+      "alpha_max": 133,
+      "visible_pixels": 15656,
+      "effective_visible_pixels": 15354,
+      "partial_alpha_pixels": 15656,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "3",
+      "file": "skid_puff_up01/skid_puff_up01-3.png",
+      "declared_size": [
+        178,
+        180
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "ec0f9888455d7afa25184737f14714c34c8ecab6d4c3422bf9eb3fd3a9ddab6b",
+      "issues": [],
+      "pivot": [
+        0.4728932755716731,
+        -0.29013002183702263
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5970,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        178,
+        180
+      ],
+      "bbox": [
+        4,
+        4,
+        174,
+        176
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        174,
+        176
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 13874,
+      "effective_visible_pixels": 13526,
+      "partial_alpha_pixels": 13874,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "4",
+      "file": "skid_puff_up01/skid_puff_up01-4.png",
+      "declared_size": [
+        191,
+        171
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "91536f5526bce8cb8e2965e3868f3fb29be3cff7b793adc7d195105b73d992f0",
+      "issues": [],
+      "pivot": [
+        0.4856020942408377,
+        -0.4012063902023939
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6147,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        191,
+        171
+      ],
+      "bbox": [
+        4,
+        4,
+        187,
+        168
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        187,
+        167
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 12551,
+      "effective_visible_pixels": 12174,
+      "partial_alpha_pixels": 12551,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "5",
+      "file": "skid_puff_up01/skid_puff_up01-5.png",
+      "declared_size": [
+        203,
+        169
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "12e44d231332b3d3bc3cfb57e134b23ab5750ff614bd57013450ceb8f4391060",
+      "issues": [],
+      "pivot": [
+        0.4979064078460186,
+        -0.46716922556860196
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 6123,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        203,
+        169
+      ],
+      "bbox": [
+        4,
+        4,
+        199,
+        165
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        199,
+        165
+      ],
+      "alpha_min": 0,
+      "alpha_max": 135,
+      "visible_pixels": 12107,
+      "effective_visible_pixels": 11726,
+      "partial_alpha_pixels": 12107,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "6",
+      "file": "skid_puff_up01/skid_puff_up01-6.png",
+      "declared_size": [
+        202,
+        166
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "59491ca8bf28fd20e3acdafadfe5605c97ece74f12973812870d4cda51183c96",
+      "issues": [],
+      "pivot": [
+        0.4997524790060107,
+        -0.5329819644790097
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 5722,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        202,
+        166
+      ],
+      "bbox": [
+        4,
+        4,
+        198,
+        162
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        198,
+        162
+      ],
+      "alpha_min": 0,
+      "alpha_max": 132,
+      "visible_pixels": 10363,
+      "effective_visible_pixels": 10009,
+      "partial_alpha_pixels": 10363,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "7",
+      "file": "skid_puff_up01/skid_puff_up01-7.png",
+      "declared_size": [
+        202,
+        162
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "1ab38a0c0b81ff73bc4cd6fe22e7ff8d66496e33b7378f4b449ca740a29f6d8e",
+      "issues": [],
+      "pivot": [
+        0.49591583751215795,
+        -0.6118728260935089
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 4739,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        202,
+        162
+      ],
+      "bbox": [
+        4,
+        4,
+        198,
+        160
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        198,
+        158
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 7781,
+      "effective_visible_pixels": 7545,
+      "partial_alpha_pixels": 7781,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "8",
+      "file": "skid_puff_up01/skid_puff_up01-8.png",
+      "declared_size": [
+        199,
+        155
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "0725f4685d00fae6fab4e65f1dd7429aba68a1b7be4ddf52a3707a41f61bd4b6",
+      "issues": [],
+      "pivot": [
+        0.4860552663180097,
+        -0.7059677616242439
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 3637,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        199,
+        155
+      ],
+      "bbox": [
+        4,
+        4,
+        195,
+        152
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        195,
+        151
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 5044,
+      "effective_visible_pixels": 4856,
+      "partial_alpha_pixels": 5044,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "9",
+      "file": "skid_puff_up01/skid_puff_up01-9.png",
+      "declared_size": [
+        178,
+        153
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "73f06db89511acdb916cc19324f99e81c648a26618c018d05df884ad2f6664b4",
+      "issues": [],
+      "pivot": [
+        0.5254213381349371,
+        -0.757516299977022
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 2661,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        178,
+        153
+      ],
+      "bbox": [
+        4,
+        4,
+        174,
+        149
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        174,
+        149
+      ],
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "visible_pixels": 3178,
+      "effective_visible_pixels": 3069,
+      "partial_alpha_pixels": 3178,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "10",
+      "file": "skid_puff_up01/skid_puff_up01-10.png",
+      "declared_size": [
+        111,
+        83
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "400158232b81b7ae41aff9370ea5435e507fe29f6d4a2b744c0550200e3544d9",
+      "issues": [],
+      "pivot": [
+        0.6722972972972973,
+        -2.237349360822195
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 1657,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        111,
+        83
+      ],
+      "bbox": [
+        4,
+        4,
+        107,
+        79
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        107,
+        79
+      ],
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "visible_pixels": 1638,
+      "effective_visible_pixels": 1578,
+      "partial_alpha_pixels": 1638,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "11",
+      "file": "skid_puff_up01/skid_puff_up01-11.png",
+      "declared_size": [
+        95,
+        77
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "4ebb98c577434a2afdf03cc96bb61a14309349cdd5989c55efb69f592d48023c",
+      "issues": [],
+      "pivot": [
+        0.7576315829628393,
+        -2.5189934272270698
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 1258,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        95,
+        77
+      ],
+      "bbox": [
+        4,
+        4,
+        91,
+        73
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        91,
+        73
+      ],
+      "alpha_min": 0,
+      "alpha_max": 131,
+      "visible_pixels": 981,
+      "effective_visible_pixels": 926,
+      "partial_alpha_pixels": 981,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "12",
+      "file": "skid_puff_up01/skid_puff_up01-12.png",
+      "declared_size": [
+        64,
+        39
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "3217dd28b34b3abe8e256f2cd6128c4ff5a5dcaee06d96b427eb54f3ba3894a7",
+      "issues": [],
+      "pivot": [
+        0.772265613079071,
+        -5.999520326272036
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 750,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        64,
+        39
+      ],
+      "bbox": [
+        4,
+        4,
+        60,
+        36
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        60,
+        35
+      ],
+      "alpha_min": 0,
+      "alpha_max": 129,
+      "visible_pixels": 503,
+      "effective_visible_pixels": 458,
+      "partial_alpha_pixels": 503,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "13",
+      "file": "skid_puff_up01/skid_puff_up01-13.png",
+      "declared_size": [
+        21,
+        24
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "e691b97a660275a3879b7d5ba8d814e0a310368d4f4d655b99af51190c4c6e7e",
+      "issues": [],
+      "pivot": [
+        0.7154761950174967,
+        -10.227083841959635
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 309,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        21,
+        24
+      ],
+      "bbox": [
+        4,
+        4,
+        17,
+        20
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        17,
+        20
+      ],
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "visible_pixels": 135,
+      "effective_visible_pixels": 131,
+      "partial_alpha_pixels": 135,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    },
+    {
+      "symbol": "skid_puff_up01",
+      "folder_id": "16",
+      "file_id": "14",
+      "file": "skid_puff_up01/skid_puff_up01-14.png",
+      "declared_size": [
+        16,
+        20
+      ],
+      "exists": true,
+      "decoded": true,
+      "sha256": "bab6eda98c122057f3ba6664e331a7cdb974c1ec4e1164103e8b366c91ef7a4b",
+      "issues": [],
+      "pivot": [
+        0.890625,
+        -12.486564636230469
+      ],
+      "pivot_outside_canvas": true,
+      "byte_size": 254,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "actual_size": [
+        16,
+        20
+      ],
+      "bbox": [
+        4,
+        4,
+        12,
+        16
+      ],
+      "effective_bbox_alpha_gt_8": [
+        4,
+        4,
+        12,
+        16
+      ],
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "visible_pixels": 74,
+      "effective_visible_pixels": 71,
+      "partial_alpha_pixels": 74,
+      "blank_alpha": false,
+      "effectively_blank_alpha": false,
+      "blank_policy": "source blank frames are recorded, not rejected or removed"
+    }
+  ],
+  "issues": [],
+  "counts": {
+    "symbol_count": 17,
+    "png_count": 170,
+    "unique_png_paths": 170,
+    "decoded_png_count": 170,
+    "blank_png_count": 0,
+    "effectively_blank_png_count": 0,
+    "outside_pivot_count": 59,
+    "error_count": 0,
+    "warning_count": 0
+  },
+  "overview_part": {
+    "build_name": "weremoose_build",
+    "file": "weremoose_arm_lower/weremoose_arm_lower-0.png",
+    "selection": "first_nonempty_part"
+  },
+  "passed": true,
+  "scope": "File/XML/PNG metadata and decode audit only; not visual anatomy, animation, compilation, or game validation."
+}

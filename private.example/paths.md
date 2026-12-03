@@ -39,6 +39,11 @@
 | 占位名 | 说明 | 路径 |
 | --- | --- | --- |
 | `DST_DATA_DIR` | 《饥荒联机版》数据目录 | `<Steam>\steamapps\common\Don't Starve Together\data` |
+| `DST_WANDA_YOUNG_REFERENCE_DIR` | 本地旺达年轻态 PNG 与 SCML 拆件参考目录 | `<参考素材目录>` |
+| `DST_WILSON_REFERENCE_DIR` | 本地 Wilson PNG 与 SCML 拆件参考目录 | `<参考素材目录>` |
+| `DST_CHARACTER_REFERENCE_DIR` | 本地全角色 PNG/SCML 拆件参考库，含 INDEX.md 与 catalog.json | `<参考库目录>` |
+| `DST_WANDA_YOUNG_SOURCE_DIR` | 用户提供的旺达年轻态原始素材来源 | `<原始素材目录>` |
+| `DST_WILSON_SOURCE_DIR` | 用户提供的 Wilson 原始素材来源 | `<原始素材目录>` |
 | `DS_GAME_DIR` | 《饥荒》单机版目录 | `<Steam>\steamapps\common\dont_starve` |
 | `DST_CLIENT_LOG` | 《饥荒联机版》客户端日志 | `<文档>\Klei\DoNotStarveTogether\client_log.txt` |
 | `DST_GAME_HOME` | 《饥荒联机版》安装根目录（`DST_DATA_DIR` 的上两级） | `<Steam>\steamapps\common\Don't Starve Together` |

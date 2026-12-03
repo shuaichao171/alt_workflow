@@ -1,0 +1,39 @@
+{
+  "character_id": "wanda",
+  "build": "ghost_wanda_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/ghost_wanda_build.zip",
+    "zip_sha256": "a9333d1ca1b504e499abb6ccff9084c53db7056cc58c031c0a998d51f73c93dc",
+    "zip_bytes": 19418,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/ghost_wanda_build.dyn",
+    "texture_sha256": "17351e33deff6f6a28712b666d8f8f6c1fe300251e85de0d0cd41885be38744c",
+    "texture_bytes": 816532
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 14850,
+      "skin_prefab": "wanda_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_wanda_build.zip",
+  "normalized_sha256": "5761021719f850616dbb38b19f2598914229204a9a6db022743723815d2820b5",
+  "material_count": 2,
+  "symbol_count": 5,
+  "source_frames": 61,
+  "expanded_frames": 61,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 61,
+  "warnings": [],
+  "scml": "ghost_wanda_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

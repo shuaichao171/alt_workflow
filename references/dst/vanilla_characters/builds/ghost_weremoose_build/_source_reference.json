@@ -1,0 +1,39 @@
+{
+  "character_id": "woodie",
+  "build": "ghost_weremoose_build",
+  "kind": "ghost",
+  "mode": "ghost_weremoose_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/ghost_weremoose_build.zip",
+    "zip_sha256": "5966544f8d99febc9c91bd179d425611c733c243daa1807790bbe130b2dad739",
+    "zip_bytes": 28265,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/ghost_weremoose_build.dyn",
+    "texture_sha256": "15e7ddfc3b1a96cb075bf73e4c330e0e1182c6cdb3ce78f3a04e5ee53d0f9346",
+    "texture_bytes": 1215033
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 19799,
+      "skin_prefab": "woodie_none",
+      "skin_mode": "ghost_weremoose_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_weremoose_build.zip",
+  "normalized_sha256": "478890d7286d4a8437aa512f668f807092b980404636549686f80d2005a15b66",
+  "material_count": 2,
+  "symbol_count": 5,
+  "source_frames": 61,
+  "expanded_frames": 61,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 61,
+  "warnings": [],
+  "scml": "ghost_weremoose_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

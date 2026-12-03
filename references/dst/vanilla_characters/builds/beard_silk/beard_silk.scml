@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<spriter_data scml_version="1.0" generator="dst-asset-tools" generator_version="1">
+	<folder id="0" name="beardsilk_medium" dst_hash="3490631375">
+		<file id="0" name="beardsilk_medium/beardsilk_medium-0.png" width="168" height="169" pivot_x="0.5592261950174967" pivot_y="0.9096153755865154" />
+		<file id="1" name="beardsilk_medium/beardsilk_medium-1.png" width="177" height="168" pivot_x="0.8325035612461931" pivot_y="0.9145833424159459" />
+		<file id="2" name="beardsilk_medium/beardsilk_medium-2.png" width="168" height="169" pivot_x="0.5592261950174967" pivot_y="0.9096153755865154" />
+		<file id="3" name="beardsilk_medium/beardsilk_medium-3.png" width="168" height="169" pivot_x="0.5592261950174967" pivot_y="0.9096153755865154" />
+		<file id="4" name="beardsilk_medium/beardsilk_medium-4.png" width="168" height="169" pivot_x="0.5592261950174967" pivot_y="0.9096153755865154" />
+		<file id="5" name="beardsilk_medium/beardsilk_medium-5.png" width="168" height="169" pivot_x="0.5592261950174967" pivot_y="0.9096153755865154" />
+		<file id="6" name="beardsilk_medium/beardsilk_medium-6.png" width="168" height="169" pivot_x="0.5592261950174967" pivot_y="0.9096153755865154" />
+		<file id="7" name="beardsilk_medium/beardsilk_medium-7.png" width="168" height="169" pivot_x="0.5592261950174967" pivot_y="0.9096153755865154" />
+		<file id="8" name="beardsilk_medium/beardsilk_medium-8.png" width="168" height="169" pivot_x="0.5592261950174967" pivot_y="0.9096153755865154" />
+	</folder>
+	<folder id="1" name="beardsilk_long" dst_hash="3595344342">
+		<file id="0" name="beardsilk_long/beardsilk_long-0.png" width="167" height="205" pivot_x="0.5608477221277659" pivot_y="0.9246341612280868" />
+		<file id="1" name="beardsilk_long/beardsilk_long-1.png" width="177" height="202" pivot_x="0.8325035612461931" pivot_y="0.9309406091671178" />
+		<file id="2" name="beardsilk_long/beardsilk_long-2.png" width="167" height="205" pivot_x="0.5608477221277659" pivot_y="0.9246341612280868" />
+		<file id="3" name="beardsilk_long/beardsilk_long-3.png" width="167" height="205" pivot_x="0.5608477221277659" pivot_y="0.9246341612280868" />
+		<file id="4" name="beardsilk_long/beardsilk_long-4.png" width="167" height="205" pivot_x="0.5608477221277659" pivot_y="0.9246341612280868" />
+		<file id="5" name="beardsilk_long/beardsilk_long-5.png" width="167" height="205" pivot_x="0.5608477221277659" pivot_y="0.9246341612280868" />
+		<file id="6" name="beardsilk_long/beardsilk_long-6.png" width="167" height="205" pivot_x="0.5608477221277659" pivot_y="0.9246341612280868" />
+		<file id="7" name="beardsilk_long/beardsilk_long-7.png" width="167" height="205" pivot_x="0.5608477221277659" pivot_y="0.9246341612280868" />
+		<file id="8" name="beardsilk_long/beardsilk_long-8.png" width="167" height="205" pivot_x="0.5608477221277659" pivot_y="0.9246341612280868" />
+	</folder>
+	<folder id="2" name="beardsilk_short" dst_hash="3976188450">
+		<file id="0" name="beardsilk_short/beardsilk_short-0.png" width="167" height="130" pivot_x="0.5624251508427237" pivot_y="0.8909615443303035" />
+		<file id="1" name="beardsilk_short/beardsilk_short-1.png" width="175" height="122" pivot_x="0.8422513035365513" pivot_y="0.8901639219190254" />
+		<file id="2" name="beardsilk_short/beardsilk_short-2.png" width="167" height="130" pivot_x="0.5624251508427237" pivot_y="0.8909615443303035" />
+		<file id="3" name="beardsilk_short/beardsilk_short-3.png" width="167" height="130" pivot_x="0.5624251508427237" pivot_y="0.8909615443303035" />
+		<file id="4" name="beardsilk_short/beardsilk_short-4.png" width="167" height="130" pivot_x="0.5624251508427237" pivot_y="0.8909615443303035" />
+		<file id="5" name="beardsilk_short/beardsilk_short-5.png" width="167" height="130" pivot_x="0.5624251508427237" pivot_y="0.8909615443303035" />
+		<file id="6" name="beardsilk_short/beardsilk_short-6.png" width="167" height="130" pivot_x="0.5624251508427237" pivot_y="0.8909615443303035" />
+		<file id="7" name="beardsilk_short/beardsilk_short-7.png" width="167" height="130" pivot_x="0.5624251508427237" pivot_y="0.8909615443303035" />
+		<file id="8" name="beardsilk_short/beardsilk_short-8.png" width="167" height="130" pivot_x="0.5624251508427237" pivot_y="0.8909615443303035" />
+	</folder>
+	<entity id="0" name="beard_silk" />
+</spriter_data>

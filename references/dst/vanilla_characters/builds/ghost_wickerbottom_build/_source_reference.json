@@ -1,0 +1,36 @@
+{
+  "character_id": "wickerbottom",
+  "build": "ghost_wickerbottom_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/ghost_wickerbottom_build.zip",
+    "zip_sha256": "7284d9d0d83032633482c9798baee7279ba2084f782d9477d04425be84db3c71",
+    "zip_bytes": 251301,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 17503,
+      "skin_prefab": "wickerbottom_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_wickerbottom_build.zip",
+  "normalized_sha256": "189264fb327092e476ef79b44e5542b2958ddb74c81bee08aad8b1eabcf17c36",
+  "material_count": 1,
+  "symbol_count": 4,
+  "source_frames": 60,
+  "expanded_frames": 60,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 60,
+  "warnings": [],
+  "scml": "ghost_wickerbottom_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

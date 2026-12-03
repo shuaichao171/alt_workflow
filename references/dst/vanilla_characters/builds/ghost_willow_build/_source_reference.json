@@ -1,0 +1,36 @@
+{
+  "character_id": "willow",
+  "build": "ghost_willow_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/ghost_willow_build.zip",
+    "zip_sha256": "ccbc0a21e005fb85a9f06348cb8c6675d757320ba5b679a88f39311d6f7d2371",
+    "zip_bytes": 253158,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 17904,
+      "skin_prefab": "willow_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_willow_build.zip",
+  "normalized_sha256": "830df18f3e4fbd952c83d9bac30652469bf5717b64373cd81d1dfee202a71c69",
+  "material_count": 1,
+  "symbol_count": 5,
+  "source_frames": 62,
+  "expanded_frames": 62,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 62,
+  "warnings": [],
+  "scml": "ghost_willow_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

@@ -1,0 +1,36 @@
+{
+  "character_id": "wolfgang",
+  "build": "wolfgang_skinny",
+  "kind": "state",
+  "mode": "wimpy_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/wolfgang_skinny.zip",
+    "zip_sha256": "3518ba14bbc2aac032c57bfeb69d01a2116a24bb5593a6cdfe0152de95be44ad",
+    "zip_bytes": 379990,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 19277,
+      "skin_prefab": "wolfgang_none",
+      "skin_mode": "wimpy_skin"
+    }
+  ],
+  "normalized_package": "_sources/wolfgang_skinny.zip",
+  "normalized_sha256": "30130a041f6d6630be7abfa5811e7f64a5ff5f450fa6697bfe6da7c4b935ecaa",
+  "material_count": 1,
+  "symbol_count": 12,
+  "source_frames": 123,
+  "expanded_frames": 123,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 123,
+  "warnings": [],
+  "scml": "wolfgang_skinny.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

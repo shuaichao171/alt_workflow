@@ -1,0 +1,36 @@
+{
+  "character_id": "woodie",
+  "build": "ghost_werebeaver_build",
+  "kind": "ghost",
+  "mode": "ghost_werebeaver_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/ghost_werebeaver_build.zip",
+    "zip_sha256": "a61048cec5a35409f25c759b945e954af34b0dbeb9dafa01591a7e821ace8e0a",
+    "zip_bytes": 312244,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 19799,
+      "skin_prefab": "woodie_none",
+      "skin_mode": "ghost_werebeaver_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_werebeaver_build.zip",
+  "normalized_sha256": "920cbedb3bcc6df81204eeb454af204df943425113216c7011cd3c0e908fc720",
+  "material_count": 1,
+  "symbol_count": 5,
+  "source_frames": 61,
+  "expanded_frames": 61,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 61,
+  "warnings": [],
+  "scml": "ghost_werebeaver_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

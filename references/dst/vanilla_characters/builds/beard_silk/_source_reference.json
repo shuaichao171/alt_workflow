@@ -1,0 +1,45 @@
+{
+  "character_id": "webber",
+  "build": "beard_silk",
+  "kind": "overlay",
+  "mode": "beard_growth",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/beard_silk.zip",
+    "zip_sha256": "9648a3ae6dcd064b650b4d6cb76a48505231ce366f45009348796eb3c2c8b7d9",
+    "zip_bytes": 74373,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/webber.lua",
+      "line": 75,
+      "call": "inst.AnimState:OverrideSymbol(\"beard\", \"beard_silk\", \"beardsilk_short\")"
+    },
+    {
+      "source_member": "scripts/prefabs/webber.lua",
+      "line": 84,
+      "call": "inst.AnimState:OverrideSymbol(\"beard\", \"beard_silk\", \"beardsilk_medium\")"
+    },
+    {
+      "source_member": "scripts/prefabs/webber.lua",
+      "line": 93,
+      "call": "inst.AnimState:OverrideSymbol(\"beard\", \"beard_silk\", \"beardsilk_long\")"
+    }
+  ],
+  "normalized_package": "_sources/beard_silk.zip",
+  "normalized_sha256": "b4a195c764a833a14639fc69971b96829e5fd7847ff1f556022d104e9ca8559d",
+  "material_count": 1,
+  "symbol_count": 3,
+  "source_frames": 12,
+  "expanded_frames": 27,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 27,
+  "warnings": [],
+  "scml": "beard_silk.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

@@ -1,0 +1,39 @@
+{
+  "character_id": "wortox",
+  "build": "ghost_wortox_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/ghost_wortox_build.zip",
+    "zip_sha256": "60bf47d658c4c87b353d0ee2852063e04cd8e70d00c447f31a5da275f6ba976e",
+    "zip_bytes": 19657,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/ghost_wortox_build.dyn",
+    "texture_sha256": "e334520618c21107c8f942fb272097238f9e9376a7a48cf989f20384d8c877f0",
+    "texture_bytes": 778066
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 20448,
+      "skin_prefab": "wortox_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_wortox_build.zip",
+  "normalized_sha256": "7f84b2bd82c25a1b941d0f92e7cb655247c01637dbd8254c5bce49f1e66779a8",
+  "material_count": 2,
+  "symbol_count": 6,
+  "source_frames": 63,
+  "expanded_frames": 63,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 63,
+  "warnings": [],
+  "scml": "ghost_wortox_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

@@ -1,0 +1,39 @@
+{
+  "character_id": "warly",
+  "build": "ghost_warly_build",
+  "kind": "ghost",
+  "mode": "ghost_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/ghost_warly_build.zip",
+    "zip_sha256": "35840600471a70e9b893aca14c058d7bf0d71a52d404dc45bf50a6a2de404a2c",
+    "zip_bytes": 19041,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/ghost_warly_build.dyn",
+    "texture_sha256": "646c00c68164c81d00d3107daabc0880d96d87a0e78862d392be171eb9dbd68d",
+    "texture_bytes": 777755
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 15217,
+      "skin_prefab": "warly_none",
+      "skin_mode": "ghost_skin"
+    }
+  ],
+  "normalized_package": "_sources/ghost_warly_build.zip",
+  "normalized_sha256": "881dc7872daa0fb275bf5986c3217e840acaf9479d57b736041257b5444ca3a9",
+  "material_count": 2,
+  "symbol_count": 5,
+  "source_frames": 61,
+  "expanded_frames": 61,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 61,
+  "warnings": [],
+  "scml": "ghost_warly_build.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

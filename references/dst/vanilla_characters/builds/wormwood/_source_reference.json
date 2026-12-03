@@ -1,0 +1,39 @@
+{
+  "character_id": "wormwood",
+  "build": "wormwood",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "nested_dynamic",
+    "archive_path": "databundles/anim_dynamic.zip",
+    "zip_member": "anim/dynamic/wormwood.zip",
+    "zip_sha256": "7fd08b4c05ca836aee0302c06ed542af11ebd1ec90937784365d8c7bb9b157a1",
+    "zip_bytes": 14309,
+    "zip_members": [
+      "build.bin"
+    ],
+    "texture_path": "anim/dynamic/wormwood.dyn",
+    "texture_sha256": "38941752c276a9af03d887e74c29d4a4c7ca7c00eae4c879d8e6286be6358580",
+    "texture_bytes": 447437
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 20127,
+      "skin_prefab": "wormwood_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/wormwood.zip",
+  "normalized_sha256": "3d2cc998931d46f80732cd73d5f976cec93a388c9ddd034cb082b74fa264e99e",
+  "material_count": 1,
+  "symbol_count": 19,
+  "source_frames": 169,
+  "expanded_frames": 175,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 175,
+  "warnings": [],
+  "scml": "wormwood.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}

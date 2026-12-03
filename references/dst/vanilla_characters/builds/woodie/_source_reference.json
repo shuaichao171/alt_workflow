@@ -1,0 +1,36 @@
+{
+  "character_id": "woodie",
+  "build": "woodie",
+  "kind": "default",
+  "mode": "normal_skin",
+  "source": {
+    "storage": "file",
+    "zip_path": "anim/woodie.zip",
+    "zip_sha256": "3f488e57571a701dfab7bd3b6e635cead177294e8787a0c263e4810388b07150",
+    "zip_bytes": 433943,
+    "zip_members": [
+      "atlas-0.tex",
+      "build.bin"
+    ]
+  },
+  "evidence": [
+    {
+      "source_member": "scripts/prefabs/skinprefabs.lua",
+      "line": 19799,
+      "skin_prefab": "woodie_none",
+      "skin_mode": "normal_skin"
+    }
+  ],
+  "normalized_package": "_sources/woodie.zip",
+  "normalized_sha256": "7a17ff2bab6f2987015062d2e4b29d3f50051afe1d5cdd74d7725f02eb2a90ec",
+  "material_count": 1,
+  "symbol_count": 13,
+  "source_frames": 121,
+  "expanded_frames": 122,
+  "content_scope": "Build textures only; source gameplay animations are intentionally not imported",
+  "exported_images": 122,
+  "warnings": [],
+  "scml": "woodie.scml",
+  "decoder": "dst-asset-tools decompile_anim.py",
+  "scml_scope": "reconstructed file/canvas/pivot reference; not original editable animation rig"
+}
