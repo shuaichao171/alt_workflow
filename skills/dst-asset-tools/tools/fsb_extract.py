@@ -59,25 +59,20 @@ def extract(src, out, listing=False):
         return 0
     out = Path(os.path.abspath(out))
     reject_links(out)
+    if b.format not in (1, 2, 3, 4, 5, 11, 15):
+        raise ValueError(f'unsupported extraction format {kind}; use --list to inspect')
+    # 在创建目录/文件前完成所有音轨转换，坏的后续音轨不会留下半批输出。
+    convert = {15: b.to_ogg, 11: b.to_mp3}.get(b.format, b.to_wav)
+    blobs = [(s, convert(s, data)) for s in b.streams]
     out.mkdir(parents=True, exist_ok=True)
     reject_links(out)
     out = out.resolve(strict=True)
-    if b.format not in (1, 2, 3, 4, 5, 11, 15):
-        for s in b.streams:
-            print(f'  skip [{s.index}] unsupported format {kind}')
-        return 0
     ext = {15: 'ogg', 11: 'mp3'}.get(b.format, 'wav')
-    targets = [(s, out / stream_filename(s, ext)) for s in b.streams]
+    targets = [(blob, out / stream_filename(s, ext)) for s, blob in blobs]
     # 先检查全部目标，避免稍后的已有文件冲突造成半批输出。
     for _, fn in targets:
         check_target(out, fn)
-    for s, fn in targets:
-        if b.format == 15:
-            blob = b.to_ogg(s, data)
-        elif b.format == 11:
-            blob = b.to_mp3(s, data)
-        elif b.format in (1, 2, 3, 4, 5):
-            blob = b.to_wav(s, data)
+    for blob, fn in targets:
         check_target(out, fn)
         # 排他创建也拒绝预检之后出现的文件或链接，不允许静默覆盖。
         with fn.open('xb') as stream:

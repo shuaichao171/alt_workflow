@@ -12,7 +12,7 @@
   bit0   has_chunks | [4:1] 采样率枚举(0=4000,1=8000,2=11000,3=11025,4=16000,
   5=22050,6=24000,7=32000,8=44100,9=48000,10=96000) | [6:5] 声道(0=1,1=2,2=6,3=8)
   | [33:7] 数据偏移(×32 字节) | [63:34] 采样数
-块（has_chunks 时，可重复）：u32 = bit0 more | [31:8] size | [7:1] kind
+块（has_chunks 时，可重复）：u32 = bit0 more | [24:1] size | [31:25] kind
   kind: 1=Channels(覆盖声道 u8) 2=SampleRate(u32) 3=Loop(start,end)
   4=Comment 6=XmaSeek 7=DSP系数 9=AT9 10=xWMA 11=VorbisSeek(首 4B 为 setup 头 CRC32)
   13=PeakVolume 14=VorbisIntraLayers(u32 层数×原声道) 15=OpusDataSize
@@ -22,7 +22,7 @@
 Vorbis setup 头不在银行内：按 VorbisSeek 块的 CRC32 查 161 项查找表
   （fsbex 内嵌 FMOD 质量档 setup 头，data/fsb_vorbis_setup.json.gz）。
 """
-import struct, zlib, io, gzip, json, os
+import struct, gzip, json, os
 
 MAGIC = b'FSB5'
 FORMAT_NAMES = {1: 'PCM8', 2: 'PCM16', 3: 'PCM24', 4: 'PCM32', 5: 'PCMFloat',
@@ -37,6 +37,12 @@ CHUNK_KINDS = {1: 'channels', 2: 'sample_rate', 3: 'loop', 4: 'comment',
 
 _DATA_DIR = os.path.join(os.path.dirname(__file__), 'data')
 _setup_table = None
+
+
+def _require_range(offset, size, limit, label):
+    """所有读取都先检查所属区域；bytes 切片本身不会报告截断。"""
+    if offset < 0 or size < 0 or offset > limit or size > limit - offset:
+        raise ValueError(f'truncated or invalid {label}: offset={offset}, size={size}, limit={limit}')
 
 
 def vorbis_setup_table():
@@ -60,19 +66,30 @@ class Stream:
         self.data_base = 0
 
     def read_data(self, bank_bytes):
+        if self.data_base < 0 or self.data_offset < 0:
+            raise ValueError(f'invalid stream {self.index} data offset')
         base = self.data_base + self.data_offset
+        _require_range(base, self.size, len(bank_bytes), f'stream {self.index} data')
         return bank_bytes[base:base + self.size]
 
     def vorbis_packets(self, bank_bytes):
         """按 u16 前缀分帧，返回包列表（不含结束哨兵）。"""
         d = self.read_data(bank_bytes)
         out, o = [], 0
-        while o + 2 <= len(d):
+        while o < len(d):
+            # 相邻流起点按 32 字节对齐；包恰好占 31 字节时只剩一个零填充，
+            # 不足以容纳 u16 哨兵。仅接受对齐边界的单零，不吞非零截断前缀。
+            if o == len(d) - 1 and d[o] == 0 and len(d) % 32 == 0:
+                break
+            _require_range(o, 2, len(d), f'stream {self.index} Vorbis packet length')
             n = struct.unpack_from('<H', d, o)[0]
             if n == 0 or n == 0xFFFF:
                 break
             o += 2
+            _require_range(o, n, len(d), f'stream {self.index} Vorbis packet')
             out.append(d[o:o + n]); o += n
+        if self.num_samples and not out:
+            raise ValueError(f'stream {self.index} has samples but no Vorbis packets')
         return out
 
 
@@ -86,23 +103,34 @@ class FsbBank:
     # ---------- 解析（fsbex::header::Header::parse 对齐） ----------
     @classmethod
     def parse(cls, data: bytes) -> "FsbBank":
+        _require_range(0, 28, len(data), 'FSB5 header')
         if data[:4] != MAGIC:
             raise ValueError('not an FSB5 file')
         b = cls()
         b.version, b.num_streams, b.stream_headers_size, b.name_table_size, \
             b.total_stream_size, b.format = struct.unpack_from('<IIIIII', data, 4)
         if b.version == 1:
-            b.flags = struct.unpack_from('<I', data, 0x20)[0]
             base = 60
         elif b.version == 0:
             base = 64
         else:
             raise ValueError(f'unknown FSB5 version {b.version}')
+        _require_range(0, base, len(data), 'FSB5 header')
+        if b.version == 1:
+            b.flags = struct.unpack_from('<I', data, 0x20)[0]
+        headers_end = base + b.stream_headers_size
+        b.data_base = headers_end + b.name_table_size
+        _require_range(base, b.stream_headers_size, len(data), 'stream headers')
+        _require_range(headers_end, b.name_table_size, len(data), 'name table')
+        _require_range(b.data_base, b.total_stream_size, len(data), 'stream data area')
+        if b.num_streams > b.stream_headers_size // 8:
+            raise ValueError('stream count exceeds the declared stream header area')
         o = base
         streams = []
         for i in range(b.num_streams):
             s = Stream(); s.index = i
-            s.data_base = base + b.stream_headers_size + b.name_table_size
+            s.data_base = b.data_base
+            _require_range(o, 8, headers_end, f'stream {i} header')
             h = struct.unpack_from('<Q', data, o)[0]; o += 8
             has_chunks = h & 1
             s.sample_rate = RATE_ENUM.get((h >> 1) & 0xF, 0) or 4000
@@ -112,12 +140,17 @@ class FsbBank:
             s.num_samples = h >> 34
             if has_chunks:
                 while True:
+                    _require_range(o, 4, headers_end, f'stream {i} chunk header')
                     c = struct.unpack_from('<I', data, o)[0]
                     more = c & 1
                     size = (c >> 1) & 0xFFFFFF
                     kind = c >> 25
                     o += 4
                     p = o
+                    _require_range(p, size, headers_end, f'stream {i} chunk payload')
+                    minimum = {1: 1, 2: 4, 3: 8, 11: 4, 14: 4}.get(kind, 0)
+                    if size < minimum:
+                        raise ValueError(f'stream {i} chunk {kind} too short: {size} < {minimum}')
                     if kind == 1:
                         s.channels = data[o]; o += 1
                     elif kind == 2:
@@ -137,16 +170,28 @@ class FsbBank:
         # 尺寸 = 相邻偏移差；最后一条以 total_stream_size 为哨兵
         offs = [s.data_offset for s in streams] + [b.total_stream_size]
         for s, a, z in zip(streams, offs, offs[1:]):
+            if a > z or z > b.total_stream_size:
+                raise ValueError(f'invalid stream {s.index} data offsets: {a}..{z}')
             s.size = z - a
         # 名字表
         if b.name_table_size:
-            no = base + b.stream_headers_size
+            no = headers_end
+            if b.num_streams > b.name_table_size // 4:
+                raise ValueError('name offsets exceed the declared name table')
             npos = [struct.unpack_from('<I', data, no + 4 * i)[0]
                     for i in range(b.num_streams)] + [b.name_table_size]
             for s, a, z in zip(streams, npos, npos[1:]):
-                s.name = data[no + a: no + z].split(b'\0')[0].decode('utf-8', 'replace')
+                if a < 4 * b.num_streams or a >= z or z > b.name_table_size:
+                    raise ValueError(f'invalid stream {s.index} name offsets: {a}..{z}')
+                name = data[no + a:no + z]
+                end = name.find(b'\0')
+                if end < 0:
+                    raise ValueError(f'stream {s.index} name has no NUL terminator')
+                try:
+                    s.name = name[:end].decode('utf-8')
+                except UnicodeDecodeError as error:
+                    raise ValueError(f'stream {s.index} name is not valid UTF-8') from error
         b.streams = streams
-        b.data_base = base + b.stream_headers_size + b.name_table_size
         b.trailing = len(data) - (b.data_base + b.total_stream_size)
         return b
 
@@ -163,6 +208,11 @@ class FsbBank:
         audio_fmt = 3 if self.format == 5 else 1
         d = stream.read_data(data)
         ch, rate = stream.channels, stream.sample_rate
+        if ch <= 0 or rate <= 0:
+            raise ValueError('PCM channels and sample rate must be positive')
+        required = stream.num_samples * ch * depth
+        if len(d) < required:
+            raise ValueError(f'stream {stream.index} PCM samples truncated: {len(d)} < {required}')
         hdr = (b'RIFF' + struct.pack('<I', 36 + len(d)) + b'WAVEfmt ' +
                struct.pack('<IHHIIHH', 16, audio_fmt, ch, rate,
                            rate * ch * depth, ch * depth, depth * 8) +
@@ -188,7 +238,11 @@ class FsbBank:
         d = stream.read_data(data)
         out = bytearray()
         o = 0
-        while o + 4 <= len(d):
+        while o < len(d):
+            if d[o] == 0:
+                o += 1
+                continue
+            _require_range(o, 4, len(d), f'stream {stream.index} MPEG frame header')
             if d[o] == 0xFF and (d[o + 1] & 0xE0) == 0xE0:
                 b1, b2 = d[o + 1], d[o + 2]
                 ver, layer = (b1 >> 3) & 3, (b1 >> 1) & 3
@@ -197,17 +251,15 @@ class FsbBank:
                 pad = (b2 >> 1) & 1
                 if (br is None or sr is None or ver not in (2, 3)
                         or layer != 1):
-                    o += 1
-                    continue
+                    raise ValueError(f'invalid or unsupported MPEG frame header at {o}')
                 flen = 144 * br * 1000 // sr + pad
-                if o + flen > len(d):
-                    break  # 末尾截断帧（零填充补齐），不输出
+                _require_range(o, flen, len(d), f'stream {stream.index} MPEG frame')
                 out += d[o:o + flen]
                 o += flen
-            elif d[o] == 0:
-                o += 1
             else:
-                o += 1
+                raise ValueError(f'invalid MPEG frame or nonzero padding at {o}')
+        if stream.num_samples and not out:
+            raise ValueError(f'stream {stream.index} has samples but no MPEG frames')
         return bytes(out)
 
     # ---------- Vorbis → Ogg 重建 ----------

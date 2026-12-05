@@ -57,6 +57,13 @@ png_bytes = pngio.encode_png_bytes(w, h, rgba)
 - `AnimBin.hashtab_present` / `Build.hashtab_present` 记录原文件是否带尾部名称表计数（含显式空表）；解析后清空 `hash_table` 仍保留计数字段，新对象默认不写空表。
 - `scml.parse_scml` 是低层 XML bytes/str 解析器，不接文件路径；文件入口用 `compile_scml(path)`。旧本地 `Document(symbols,banks)` / `parse_package` / `write_scml` API 不再混入该模块，避免两套同名模型互相误用。
 
+**贴图导出与音库校验（2026-12-05 修复）**：
+
+- `tex2png` 默认按格式自动反预乘；`--raw` 显式禁止反预乘，仍会翻正行序。`--mip N` 从 0 起，只接受存在的非负层号；选项可放在路径前后，重复 `--mip` 取最后一个。省略输出路径时始终使用输入同名 `.png`，选项值不会变成输出文件名。
+- `FsbBank.parse` 检查 FSB5 v0/v1 头部、流头/扩展块、名字表及声明数据区的完整性；偏移必须落在所属区域，截断统一报 `ValueError`。保留合法尾随字节、流间填充和零采样空流。`--list` 只做此结构检查，不代表音频包可导出或可播放。
+- FSB 导出进一步检查 PCM 采样所需字节、Vorbis 长度前缀/包体和 MPEG 帧边界；坏输入及不支持的导出格式返回非零。全部音轨转换成功后才创建输出目录/文件，因此会同时持有源银行和各流输出；大银行需留出相应内存。路径链接/拒绝覆盖规则保持不变，磁盘 I/O 失败仍可能留下部分输出，不提供跨文件事务。
+- 新增回归只使用合成字节，覆盖 raw/default 像素、mip 参数和上述截断边界；未重跑历史游戏语料或执行音频解码。MPEG2 码率表/帧长算法与旧 BC3 编码器不在这次修复范围，不能把结构检查通过视为这些格式的完整正确性证明。
+
 **碰撞与跟随的接口约定（2026-12-05 修复）**：
 
 - `collision_calc.calc` / CLI 的 JSON 为按 ANIM 原始索引排列的列表，每项包含 `index`、`name`、`root_hash`、`facing`、`quads`，替代旧的动画名字典。同名不同变体分别保留；`--anim NAME` 按完整字面名筛选，预览和 `--apply` 使用同一范围。
