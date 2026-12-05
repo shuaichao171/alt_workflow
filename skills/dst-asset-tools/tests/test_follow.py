@@ -1,4 +1,6 @@
 """Follow returns independently editable frames without changing either input."""
+import itertools
+import math
 from pathlib import Path
 import sys
 from types import SimpleNamespace
@@ -117,6 +119,85 @@ class FollowCopyTests(unittest.TestCase):
         self.assertEqual(self.target.frames[0].extra, {'labels': ['frame']})
         self.assertEqual(self.child.frames[0].elements[0].extra, {'labels': ['original']})
         self.assertEqual(output[1].elements[-1].extra, {'labels': ['original']})
+
+
+class FollowTransformTests(unittest.TestCase):
+    """列向量：先作用 child，再 local，最后选中的锚点 S、R 和世界 T。"""
+    POINTS = ((0, 0), (1, 0), (0, 1), (-2, 3))
+
+    def follow(self, anchors, child_matrix=(1, 0, 0, 1, 0, 0), **options):
+        target, child = Anim('target'), Anim('child')
+        target_frame, child_frame = AnimFrame(), AnimFrame()
+        target_frame.elements = [Element(1, 0, 10, *matrix) for matrix in anchors]
+        child_frame.elements = [Element(3, 0, 20, *child_matrix)]
+        target.frames, child.frames = [target_frame], [child_frame]
+        before = packed(target), packed(child)
+        result = follow_symbol(target, child, symbol='anchor', symbol_names={1: 'anchor'}, **options)
+        self.assertEqual((packed(target), packed(child)), before)
+        return result[0].elements[len(anchors):]
+
+    def assert_points(self, element, expected):
+        # 不调用生产代码中的矩阵乘法/分解；用点坐标验证独立计算的期望。
+        for (x, y), (ex, ey) in zip(self.POINTS, expected):
+            with self.subTest(point=(x, y)):
+                self.assertAlmostEqual(element.a * x + element.c * y + element.tx, ex, places=10)
+                self.assertAlmostEqual(element.b * x + element.d * y + element.ty, ey, places=10)
+
+    def test_rotation_only_keeps_anchor_world_translation(self):
+        # R90 * S(2,3)，关闭缩放后仍应在世界位置(10,20)，而非旋转后(-20,10)。
+        element, = self.follow([(0, 2, -3, 0, 10, 20)], inherit_scale=False)
+        self.assert_points(element, [(10, 20), (10, 21), (9, 20), (7, 18)])
+
+    def test_all_inheritance_switches_with_local_child_and_mirror(self):
+        # child: (x-y+4, 2x+3y+5)
+        # local: 先S(4,.5)，再R90，再T(-2,6)。锚点为R90*S(2,sy)，T(7,11)。
+        for sy in (3, -3):
+            for position_x, position_y, rotation, scale in itertools.product((False, True), repeat=4):
+                with self.subTest(sy=sy, x=position_x, y=position_y, rotation=rotation, scale=scale):
+                    element, = self.follow(
+                        [(0, 2, -sy, 0, 7, 11)], (1, 2, -1, 3, 4, 5),
+                        inherit_position_x=position_x, inherit_position_y=position_y,
+                        inherit_rotation=rotation, inherit_scale=scale,
+                        local_x=-2, local_y=6, local_scale_x=4, local_scale_y=.5,
+                        local_rotation_degrees=90)
+                    expected = []
+                    for x, y in self.POINTS:
+                        cx, cy = x - y + 4, 2 * x + 3 * y + 5
+                        lx, ly = -.5 * cy - 2, 4 * cx + 6
+                        sx, scaled_y = (2 * lx, sy * ly) if scale else (lx, ly)
+                        rx, ry = (-scaled_y, sx) if rotation else (sx, scaled_y)
+                        expected.append((rx + (7 if position_x else 0), ry + (11 if position_y else 0)))
+                    self.assert_points(element, expected)
+
+    def test_average_rotation_uses_circular_mean_and_each_world_position(self):
+        # +170/-170 度的圆平均是180度；每个锚点保留自己的平移与有符号缩放。
+        anchors = []
+        for degrees, sx, sy, tx, ty in ((170, 2, 3, 10, 20), (-170, 4, -2, 40, -5)):
+            angle = math.radians(degrees)
+            anchors.append((sx * math.cos(angle), sx * math.sin(angle),
+                            -sy * math.sin(angle), sy * math.cos(angle), tx, ty))
+        first, second = self.follow(anchors, (1, 0, 0, 1, 1, 2), all_matches=True,
+                                    average_rotation=True, local_x=3, local_y=4)
+        self.assert_points(first, [(2 - 2 * x, 2 - 3 * y) for x, y in self.POINTS])
+        self.assert_points(second, [(24 - 4 * x, 7 + 2 * y) for x, y in self.POINTS])
+
+    def test_average_rotation_respects_rotation_and_position_switches(self):
+        anchors = [(0, 2, -3, 0, 10, 20), (4, 0, 0, -2, 40, -5)]
+        # 关闭rotation时，average_rotation不能改变缩放和世界Y平移。
+        first, second = self.follow(anchors, all_matches=True, average_rotation=True,
+                                    inherit_rotation=False, inherit_position_x=False)
+        self.assert_points(first, [(2 * x, 3 * y + 20) for x, y in self.POINTS])
+        self.assert_points(second, [(4 * x, -2 * y - 5) for x, y in self.POINTS])
+        # 默认只选首个锚点，平均也只能包含首个锚点；局部原点仍在锚点世界位置。
+        only, = self.follow(anchors, average_rotation=True, inherit_position_y=False)
+        self.assert_points(only, [(10 - 3 * y, 2 * x) for x, y in self.POINTS])
+
+    def test_default_full_inheritance_preserves_raw_shear_and_singular_matrix(self):
+        # 全继承必须直接保留原矩阵，不能经过会丢失剪切/退化信息的R*S分解。
+        for anchor in ((2, 1, 3, -4, 5, 6), (0, 0, 3, 4, 5, 6)):
+            with self.subTest(anchor=anchor):
+                element, = self.follow([anchor])
+                self.assertEqual((element.a, element.b, element.c, element.d, element.tx, element.ty), anchor)
 
 
 if __name__ == '__main__':

@@ -295,5 +295,46 @@ foreach ($appId in @(322330, 219740)) {
     Assert-That ((Get-Content -LiteralPath $receiptPath -Raw -Encoding UTF8) -eq $oldReceipt) 'Rejected create must retain the old receipt unchanged.'
 }
 
+# 真实离线 plan/check：非顶层值不可误取，动态字段可由已核实的显式值补充。
+$script:job = [ordered]@{ operation = 'update'; app_id = 322330; workshop_id = '1'; source_directory = '../..'; include = @('**') }
+Save-Job
+Write-Fixture 'modinfo.lua' "function helper() version='inside-function' end`nversion='1.2'"
+Run-Cli 'plan'
+Assert-That ((Read-Plan).version -eq '1.2') 'Function-body version must not replace the chunk literal.'
+Write-Fixture 'modinfo.lua' "if false then version='inactive' end`nversion='1.3'"
+Run-Cli 'plan'
+Assert-That ((Read-Plan).version -eq '1.3') 'Conditional version must not be mistaken for the following chunk literal.'
+Write-Fixture 'modinfo.lua' "version='1.' .. minor`nversion_compatible='1.' .. minimum"
+Run-Cli 'plan' 1
+Assert-That ((Get-Content -LiteralPath (Join-Path $testRoot 'plan.log') -Raw -Encoding UTF8) -match '无法静态确定') 'Dynamic version must be rejected, not truncated.'
+$script:job.version = '1.2'
+$script:job.version_compatible = '1.0'
+Save-Job
+Run-Cli 'plan'
+Run-Cli 'check'
+$dynamicPlan = Read-Plan
+Assert-That ($dynamicPlan.version -eq '1.2' -and $dynamicPlan.version_compatible -eq '1.0') 'Explicit values must resolve dynamic fields without a false prefix conflict.'
+Write-Fixture 'modinfo.lua' "version='2.0'"
+Run-Cli 'plan' 1
+Assert-That ((Get-Content -LiteralPath (Join-Path $testRoot 'plan.log') -Raw -Encoding UTF8) -match '字面版本不一致') 'A real literal conflict must still be rejected.'
+$script:job.app_id = 219740
+$script:job.Remove('version_compatible')
+Save-Job
+Write-Fixture 'modinfo.lua' "version='1.2'`nreign_of_giants_compatible=true`nshipwrecked_compatible=false`nhamlet_compatible=false"
+Run-Cli 'plan'
+Run-Cli 'check'
+Write-Fixture 'modinfo.lua' "version='1.2'`nhamlet_compatible=feature and true"
+Run-Cli 'plan' 1
+Assert-That ((Get-Content -LiteralPath (Join-Path $testRoot 'plan.log') -Raw -Encoding UTF8) -match '顶层 true/false') 'Unknown DS compatibility flags must fail before Steam, not silently remove tags.'
+$script:job.app_id = 322330
+$script:job.Remove('version')
+$script:job.update_content = $false
+$script:job.update_preview = $true
+$script:job.preview_file = '../../filtered.png'
+Save-Job
+Write-Fixture 'modinfo.lua' 'version=compute_version()'
+Run-Cli 'plan'
+Assert-That ((Read-Plan).version -eq '') 'Preview-only plans must not require an unused dynamic version.'
+
 Write-Host "PASS: $checks invariant checks, plus source/config/payload tamper and invalid-job rejection."
 Write-Host "Artifacts: $testRoot"

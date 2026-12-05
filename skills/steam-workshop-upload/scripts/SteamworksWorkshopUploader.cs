@@ -51,6 +51,8 @@ namespace KleiWorkshopUploader
         public string DescriptionChinese;
         public string TitleEnglish;
         public string DescriptionEnglish;
+        public bool TitleEnglishLoaded;
+        public bool DescriptionEnglishLoaded;
         public string Tags;
         public bool TagsLoaded;
         internal bool TagsReadFailed;
@@ -243,9 +245,9 @@ namespace KleiWorkshopUploader
                 }
 
                 Native.SteamAPI_ISteamUGC_SetReturnMetadata(steamUgc, query, true);
-                Native.SteamAPI_ISteamUGC_SetReturnLongDescription(steamUgc, query, true);
+                bool longDescriptionRequested = Native.SteamAPI_ISteamUGC_SetReturnLongDescription(steamUgc, query, true);
                 TrySetAllowCachedResponse(steamUgc, query, 0, log);
-                SetQueryLanguage(steamUgc, query, language, log);
+                bool languageSelected = SetQueryLanguage(steamUgc, query, language, log);
 
                 try
                 {
@@ -290,7 +292,7 @@ namespace KleiWorkshopUploader
                                 GetQueryMetadata(steamUgc, query, i),
                                 GetQueryPreviewUrl(steamUgc, query, i),
                                 queryTags,
-                                language);
+                                language, languageSelected, longDescriptionRequested);
                             if (added)
                             {
                                 addedThisQuery++;
@@ -1365,11 +1367,11 @@ namespace KleiWorkshopUploader
             return Native.SteamAPI_ISteamClient_GetISteamRemoteStorage(steamClient, steamUser, steamPipe, SteamRemoteStorageInterfaceVersion);
         }
 
-        private static void SetQueryLanguage(IntPtr steamUgc, ulong query, WorkshopQueryLanguage language, Action<string> log)
+        private static bool SetQueryLanguage(IntPtr steamUgc, ulong query, WorkshopQueryLanguage language, Action<string> log)
         {
             if (language == null || String.IsNullOrWhiteSpace(language.Code))
             {
-                return;
+                return false;
             }
 
             bool ok = NativeSetString(delegate(IntPtr p)
@@ -1380,6 +1382,7 @@ namespace KleiWorkshopUploader
             {
                 log("警告：设置工坊查询语言失败：" + language.Name + "。");
             }
+            return ok;
         }
 
         private static void TrySetAllowCachedResponse(IntPtr steamUgc, ulong query, uint maxAgeSeconds, Action<string> log)
@@ -1543,7 +1546,7 @@ namespace KleiWorkshopUploader
             string metadata,
             string previewUrl,
             string queryTags,
-            WorkshopQueryLanguage language)
+            WorkshopQueryLanguage language, bool languageSelected = false, bool longDescriptionRequested = false)
         {
             WorkshopPublishedItem item;
             bool added = false;
@@ -1572,14 +1575,12 @@ namespace KleiWorkshopUploader
             }
             else
             {
-                if (!String.IsNullOrWhiteSpace(title))
-                {
-                    item.TitleEnglish = title;
-                }
-                if (!String.IsNullOrWhiteSpace(description))
-                {
-                    item.DescriptionEnglish = description;
-                }
+                // 空简介是有效的清空结果；不能用中文/旧值回填后宣称英语写入已验证。
+                item.TitleEnglish = title;
+                item.DescriptionEnglish = description;
+                item.TitleEnglishLoaded = languageSelected && WorkshopVerification.ReadCompleteText(details.Title, out _);
+                item.DescriptionEnglishLoaded = languageSelected && longDescriptionRequested
+                    && WorkshopVerification.ReadCompleteText(details.Description, out _);
             }
 
             // 详情中的固定长度 Tags 字段不能证明逐条读取完整；失败不得降级为它。

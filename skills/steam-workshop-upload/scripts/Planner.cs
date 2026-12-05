@@ -13,12 +13,22 @@ internal static class Planner
         };
         string modinfo = Path.Combine(context.SourceRoot, "modinfo.lua");
         string lua = File.ReadAllText(modinfo);
-        string literalVersion = ModInfo.ReadLuaField(lua, "version").Trim();
+        LuaFieldValue versionRead = ModInfo.InspectField(lua, "version");
+        string literalVersion = versionRead.Kind == "string" ? versionRead.Value.Trim() : "";
         if (!string.IsNullOrWhiteSpace(context.Job.Version) && literalVersion.Length > 0 && context.Job.Version.Trim() != literalVersion)
             throw new ArgumentException("任务 version 与 modinfo.lua 的字面版本不一致，请修正后重新 plan。");
-        plan.Version = string.IsNullOrWhiteSpace(context.Job.Version) ? literalVersion : context.Job.Version.Trim();
+        bool needsVersion = context.Job.UpdateContent || context.Job.UpdateMetadata;
+        plan.Version = string.IsNullOrWhiteSpace(context.Job.Version)
+            ? needsVersion ? versionRead.StringOrEmpty("version").Trim() : literalVersion
+            : context.Job.Version.Trim();
+        LuaFieldValue compatibleRead = ModInfo.InspectField(lua, "version_compatible");
         plan.VersionCompatible = string.IsNullOrWhiteSpace(context.Job.VersionCompatible)
-            ? ModInfo.ReadLuaField(lua, "version_compatible").Trim() : context.Job.VersionCompatible.Trim();
+            ? context.Job.AppId == 322330 && needsVersion ? compatibleRead.StringOrEmpty("version_compatible").Trim()
+                : compatibleRead.Kind == "string" ? compatibleRead.Value.Trim() : ""
+            : context.Job.VersionCompatible.Trim();
+        if (context.Job.AppId == 219740 && needsVersion)
+            foreach (string field in new[] { "reign_of_giants_compatible", "shipwrecked_compatible", "hamlet_compatible" })
+                ModInfo.ReadLuaBoolField(lua, field); // 计划阶段即拒绝无法确定的兼容项，不等到访问 Steam 后。
         plan.ReferenceFiles.Add(JobContext.Digest(modinfo, modinfo));
         if (context.Job.UpdatePreview) AddReference(plan, context.Resolve(context.Job.PreviewFile));
         if (context.Job.UpdateMetadata && !string.IsNullOrWhiteSpace(context.Job.DescriptionFile))

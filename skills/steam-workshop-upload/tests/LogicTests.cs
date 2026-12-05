@@ -164,6 +164,102 @@ internal static class LogicTests
         Check(File.ReadAllBytes(path).SequenceEqual(original), "Archiving must not alter the current receipt");
     }
 
+    private static void LuaFields()
+    {
+        Check(ModInfo.ReadLuaField("function helper() version='inside' end\nversion='1.2'", "version") == "1.2", "Function bodies cannot supply the top-level version");
+        Check(ModInfo.ReadLuaField("if false then version='inactive' end\nversion='1.2'", "version") == "1.2", "Later unconditional literal establishes the version");
+        Check(ModInfo.ReadLuaField("configuration_options={{version='nested', fn=function() version='body' end}}\nversion='1.2'", "version") == "1.2", "Tables and anonymous functions are not chunk assignments");
+        Check(ModInfo.ReadLuaField("version='1'; version='2'", "version") == "2", "Last unconditional assignment wins");
+        Check(ModInfo.ReadLuaField("version='global'; local version='local'; version='other'", "version") == "global", "Local shadowing must not replace global metadata");
+        Check(ModInfo.ReadLuaField("local version='local'", "version") == "", "A local-only version is not global metadata");
+        Check(ModInfo.ReadLuaField("version='1'; for version=1,2 do local x=version end", "version") == "1", "Numeric loop variables are local");
+        Check(ModInfo.ReadLuaField("--[=[version='comment' if then end]=]\nversion=[=[\n1.2]=]", "version") == "1.2", "Long comments/strings preserve Lua's leading-newline rule");
+        Check(ModInfo.ReadLuaField("version='1\\\\n'", "version") == "1\\n", "Backslash escapes must not be decoded twice");
+        Check(ModInfo.ReadLuaField("version='\\049.\\050'", "version") == "1.2", "Decimal byte escapes must decode in order");
+        foreach (string lua in new[] {
+            "version='1.' .. minor", "version='1'\n.. '2'", "version = make_version()", "version = ('1')",
+            "version = '1' or '2'", "version='1'; if condition then version='2' end",
+            "while condition do version='2' end", "for i=1,2 do version='2' end", "repeat version='2' until true",
+            "version='1'; function update() version='2' end; update()", "version='1'; update()",
+            "version='1'; obj:change()", "version='1'; obj['change']()", "version='1'; (function() version='2' end)()",
+            "version='1'; options={make_option()}", "version='1'; do return end; version='2'",
+            "version='1'; if condition then return end; version='2'", "version='1'; goto done; version='2'; ::done::",
+            "version='1'; local key='version'; _G[key]='2'", "version='1'; _ENV.version='2'",
+            "version,other='1','x'", "version='\\q'"
+        }) Check(ModInfo.InspectField(lua, "version").Kind == "unknown", "Dynamic metadata must remain unknown: " + lua);
+        Check(ModInfo.ReadLuaField("prepare(); version='literal-after-call'", "version") == "literal-after-call", "A following literal can reestablish a value after a call");
+        Check(ModInfo.ReadLuaBoolField("reign_of_giants_compatible = true", "reign_of_giants_compatible"), "Ordinary compatibility literal must remain supported");
+        Check(!ModInfo.ReadLuaBoolField("reign_of_giants_compatible = false", "reign_of_giants_compatible"), "Explicit false remains false");
+        Check(!ModInfo.ReadLuaBoolField("function helper() reign_of_giants_compatible=true end", "reign_of_giants_compatible"), "Unexecuted function-body compatibility is not global");
+        Reject(() => ModInfo.ReadLuaBoolField("reign_of_giants_compatible=true and feature", "reign_of_giants_compatible"), "Dynamic bool must not silently become true or false");
+        Reject(() => ModInfo.ReadLuaField("version='1' .. other", "version"), "String accessor must not return a truncated prefix");
+        Reject(() => ModInfo.ReadLuaField("function f() version='x'", "version"), "Malformed blocks cannot produce a confident value");
+    }
+
+    private static void Verification()
+    {
+        WorkshopUploadItem Expected() => new()
+        {
+            AppId = 322330, PublishedFileId = 7, Visibility = 2, Version = "2",
+            Title = "New title", Description = "line1\r\nline2", Tags = new[] { "item", "version:2" },
+            UpdateMetadata = true, UpdateTags = true, UpdateContent = true, UpdateVersionMetadata = true
+        };
+        WorkshopPublishedItem Current() => new()
+        {
+            AppId = 322330, PublishedFileId = 7, Visibility = 2, Version = "2", TimeUpdated = 11,
+            Title = "另一个语言显示名", TitleEnglish = "New title", DescriptionEnglish = "line1\nline2",
+            TitleEnglishLoaded = true, DescriptionEnglishLoaded = true, Tags = "version:2, item", TagsLoaded = true,
+            PreviewUrl = "https://example.invalid/old-preview.png"
+        };
+        var before = new WorkshopPublishedItem { TimeUpdated = 10 };
+        WorkshopVerification Compare(WorkshopUploadItem expected, WorkshopPublishedItem current) => WorkshopVerification.Evaluate(expected, 7, before, current);
+        Check(Compare(Expected(), Current()).Status == "verified", "Complete requested fields must pass regardless of display-language fallback");
+        var current = Current(); current.TitleEnglish = "Old title"; current.Title = "New title";
+        Check(Compare(Expected(), current).Fields["title"].Status == "mismatch", "A matching Chinese/display title cannot mask unchanged English metadata");
+        current = Current(); current.DescriptionEnglish = "old description";
+        Check(Compare(Expected(), current).Status == "mismatch", "Changed description must be verified");
+        var expected = Expected(); expected.Description = ""; current = Current(); current.DescriptionEnglish = ""; current.Description = "中文简介";
+        Check(Compare(expected, current).Status == "verified", "Explicitly cleared English description must not be replaced by another language");
+        current.DescriptionEnglishLoaded = false;
+        Check(Compare(expected, current).Fields["description"].Status == "unverified", "Missing description evidence is not a verified empty value");
+        current = Current(); current.TitleEnglish = "new title";
+        Check(Compare(Expected(), current).Fields["title"].Status == "mismatch", "Titles are compared exactly, including case");
+        current = Current(); current.DescriptionEnglish += " ";
+        Check(Compare(Expected(), current).Fields["description"].Status == "mismatch", "Description comparison must preserve meaningful whitespace");
+        current = Current(); current.Tags += ", deleted-tag";
+        Check(Compare(Expected(), current).Fields["tags"].Status == "mismatch", "Extra old tags must fail deletion verification");
+        expected = Expected(); expected.Tags = Array.Empty<string>(); current = Current(); current.Tags = "";
+        Check(Compare(expected, current).Fields["tags"].Status == "verified", "A complete empty tag set verifies an explicit clearing request");
+        current.TagsLoaded = false;
+        Check(Compare(expected, current).Fields["tags"].Status == "unverified", "Incomplete tag reads must not verify replacements");
+        expected = Expected(); expected.UpdateContent = false; current = Current(); current.TimeUpdated = before.TimeUpdated;
+        Check(Compare(expected, current).Status == "verified", "Metadata-only updates use exact fields, not an unreliable timestamp advance");
+        expected.UpdateMetadata = false; expected.UpdateVersionMetadata = false; expected.Tags = new[] { "version:99" };
+        current.Tags = "version:99"; current.Version = "older metadata"; current.TitleEnglish = "unrelated";
+        Check(Compare(expected, current).Status == "verified", "Tag-only edits must not require unrelated metadata to change");
+        expected = Expected(); expected.UpdatePreview = true; current = Current();
+        var incomplete = Compare(expected, current);
+        Check(incomplete.Status == "incomplete" && incomplete.ExitCode == 6 && incomplete.Fields["preview"].Status == "unverified", "A preview URL cannot prove preview content and must not become overall success");
+        current.PreviewUrl = "https://example.invalid/new-url.png";
+        Check(Compare(expected, current).Status == "incomplete", "Even a changed URL is not byte/visual proof");
+        int calls = 0, waits = 0;
+        var preview = WorkshopVerification.Run(expected, 7, before, () => { calls++; return Current(); }, _ => { }, () => waits++);
+        Check(calls == 1 && waits == 0 && preview.ExitCode == 6, "Unsupported preview verification should not repeatedly query or resubmit");
+        calls = waits = 0;
+        var eventual = WorkshopVerification.Run(Expected(), 7, before, () =>
+        {
+            calls++; var item = Current(); if (calls == 1) item.Tags += ", old-tag"; return item;
+        }, _ => { }, () => waits++);
+        Check(eventual.Status == "verified" && calls == 2 && waits == 1, "Read-only retry may resolve delayed metadata");
+        calls = waits = 0;
+        var unavailable = WorkshopVerification.Run(Expected(), 7, before, () => { calls++; throw new IOException("synthetic query failure"); }, _ => { }, () => waits++);
+        Check(unavailable.Status == "incomplete" && calls == 3 && waits == 2, "Failed queries must retain explicit unverified fields");
+        Check(unavailable.Fields["title"].Status == "unverified", "Requested but unread title cannot be labeled not_requested");
+        Check(WorkshopVerification.ReadCompleteText(new byte[] { 0, 0 }, out string empty) && empty == "", "A complete empty native field is readable");
+        Check(!WorkshopVerification.ReadCompleteText(new byte[] { 65, 0 }, out _), "Buffer-boundary text is potentially truncated");
+        Check(!WorkshopVerification.ReadCompleteText(new byte[] { 0xC3, 0x28, 0, 0 }, out _), "Invalid UTF-8 cannot be verified as complete metadata");
+    }
+
     public static int Main(string[] args)
     {
         // 此测试宿主即使误入上传路径，也不能加载 steam_api.dll 或执行任何原生调用。
@@ -176,7 +272,9 @@ internal static class LogicTests
         Tags();
         Requests();
         LegacyReceipts();
-        Console.WriteLine($"PASS: {checks} offline upload/tag invariants; native DLL calls disabled.");
+        LuaFields();
+        Verification();
+        Console.WriteLine($"PASS: {checks} offline workshop invariants; native DLL calls disabled.");
         return 0;
     }
 }

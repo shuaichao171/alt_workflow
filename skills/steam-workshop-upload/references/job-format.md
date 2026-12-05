@@ -15,7 +15,7 @@ JSON 文件与日志、计划和快照放在目标项目的 `_ai_work/workshop/`
 | `exclude` | `[]` | 排除规则，优先于 include |
 | `upload_redundant_files` | `false` | 是否保留官方的九类冗余格式 |
 | `update_content` | `true` | 更新模组文件 |
-| `update_preview` | `false` | 更新封面，需 preview_file |
+| `update_preview` | `false` | 更新封面，需 preview_file；当前只读接口不能证明图片内容，提交后会保留封面未核验项，不自动重传 |
 | `preview_file` | `""` | 封面路径，最大 1 MiB；不受模组内容过滤影响 |
 | `update_metadata` | `false` | 更新标题简介；需要显式 title，可用空 description 清空简介 |
 | `title` / `description` | `""` | UTF-8 标题、简介；新建必须显式提供标题 |
@@ -23,7 +23,7 @@ JSON 文件与日志、计划和快照放在目标项目的 `_ai_work/workshop/`
 | `update_tags` | `false` | 主动替换 Tags，需显式 tags 数组 |
 | `tags` | 未设置 | 未设置时更新会保留普通工坊 Tags；提供数组时以该数组为基础替换，并按需要补充版本/单机兼容 Tags |
 | `update_version_metadata` | `true` | 联机文件更新同步版本 metadata；更新标题简介时原生核心也会同步可读版本 |
-| `version` / `version_compatible` | 从 modinfo 读取 | 动态值不能静态读取时显式提供；version 不得与字面量冲突 |
+| `version` / `version_compatible` | 从 modinfo 读取 | 从支持的顶层字面量读取；动态或控制流值在核实后显式提供，不与截断字符串比较；version 不得与真实字面量冲突 |
 | `change_note` | `""` | 联机更新说明；单机旧接口忽略 |
 | `visibility` | 更新时保留；新建 `2` | `0` 公开、`1` 好友、`2` 私有、`3` 不列出 |
 | `force` | `false` | 跳过普通文件更新的“版本相同/旧版本未知”检查；版本相同时默认自增本地版本号而非使用 force（见 SKILL.md）；不跳过上传授权、目标确认、清单校验或封面大小检查 |
@@ -142,7 +142,7 @@ JSON 文件与日志、计划和快照放在目标项目的 `_ai_work/workshop/`
 
 `plan` 会生成 `job.plan.json` 和 `job.workshop/payload_<随机值>/`。快照保留源文件相对布局，联机版附加 manifest。`check` 检查配置、实际选中文件及快照哈希；计划以后有改动就重新生成。运行产物不进入工作流源码目录。
 
-`list` 生成 `query.list.json`；`inspect` 生成 `job.inspect.json`；`upload` 写 `job.upload.log` 和 `job.result.json`。成功退出码 `0`，用法错误 `2`，需要 Steam 协议 `3`，等待明确目标确认 `4`，缺少明确上传授权 `5`，其他错误 `1`。提交后无法确认的状态会保留工坊 ID，先查询再决定是否重试。任务 JSON 文件名应保持稳定，避免绕过创建任务的回执保护。
+`list` 生成 `query.list.json`；`inspect` 生成 `job.inspect.json`；`upload` 写 `job.upload.log` 和 `job.result.json`。成功退出码 `0`，用法错误 `2`，需要 Steam 协议 `3`，等待明确目标确认 `4`，缺少明确上传授权 `5`，已提交但核验不完整为 `6`，其他错误/字段不匹配为 `1`。提交后无法确认的状态会保留工坊 ID，先查询再决定是否重试。任务 JSON 文件名应保持稳定，避免绕过创建任务的回执保护。
 
 ## 回执 schema 2 与旧回执
 
@@ -157,7 +157,10 @@ JSON 文件与日志、计划和快照放在目标项目的 `_ai_work/workshop/`
 | `requests` | 按顺序记录 CreateItem、SubmitItemUpdate、PublishWorkshopFile 或 CommitPublishedFileUpdate 及其状态；单个请求的 confirmed 表示收到 OK 回调或后续回查确认，不等于整个任务完成 |
 | `previous_receipt` | 同目录中旧回执的排他归档文件名，首次尝试为 null |
 | `previous_submission_state` | 归档旧回执的保守解释，不会因当前尝试未开始而改写 |
+| `verification` | 本次回查的逐字段 `verified` / `mismatch` / `unverified` / `not_requested`、查询次数和内容核验范围；开始回查前为 null |
 
-顶层 `confirmed` 只表示当前 `Verify` 条件已经通过；具体字段的验证覆盖范围没有扩大。收到法律协议提示、创建成功但内容尚未提交、或仅收到 OK 回调时，不能把任务报告为整体成功。
+标题按默认英语字段完整、精确比较；简介只规范化换行，保留空值与其它空白；Tags 按去除两端空白、忽略大小写后的完整集合比较，额外旧标签也会失败。只改元数据时不强求更新时间推进；内容更新需新的时间证据，并检查本次实际写入的版本/标签，但不比对远端文件字节。
+
+顶层 `confirmed` 只在本次要求的字段与内容版本证据全部通过时设置。封面 URL 无论相同或变化都不能证明图片内容，`preview` 会保留 `unverified`，整体为 `verification_incomplete` / 退出 `6`，不写成功绑定标记。新建通常也需要检查封面，但 ID 已保留；这不表示创建失败，不要再 create。收到法律协议提示、仅收到 OK 回调或其它字段仍未知时，也不能报告整体成功。缺少 `verification` 的历史回执仅保留当时的核验范围，不补充本轮新增字段证据。
 
 读取旧回执时，`status=verified` 保留其原有复查意义；其他状态统一按未知处理，**包括旧 `submitted=false`**。无法解析、未知新 schema 或无效状态也按未知处理。创建任务仍对任何已有回执拒绝重复创建；不得删除/改名回执来绕过保护。更新的新尝试在写入新回执和进入工坊创建/提交调用前保存旧证据，归档失败则停止；当前 `not_started` 仅描述本次尝试，不证明历史请求未发出或已解决。

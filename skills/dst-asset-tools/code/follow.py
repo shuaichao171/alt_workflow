@@ -100,6 +100,8 @@ def follow_symbol(target_anim, child_anim, *, symbol, layer=None, frame_pattern=
     """把 child_anim 的内容复制进 target_anim 并跟随锚点（返回新帧列表；不修改输入）。
 
     返回帧、元素、事件及其可变扩展字段独立于两份输入，也不在输出帧之间共享。
+    部分继承使用列向量约定 T(选中的世界位置轴) · R · S；位置不随锚点旋转/缩放。
+    全继承且不平均旋转时保留锚点原矩阵；局部变换和 child 矩阵依次右乘。
 
     alignment: 'unaligned' | 'relength_child' | 'relength_target'
     """
@@ -143,9 +145,10 @@ def follow_symbol(target_anim, child_anim, *, symbol, layer=None, frame_pattern=
                 if inherit_scale:
                     M = mat_mul(M, (sx, 0, 0, sy, 0, 0))
                 if inherit_position_x or inherit_position_y:
-                    M = mat_mul(M, (1, 0, 0, 1,
-                                    el.tx if inherit_position_x else 0,
-                                    el.ty if inherit_position_y else 0))
+                    # 列向量中世界平移必须左乘，不能让 R*S 再变换锚点位置。
+                    M = mat_mul((1, 0, 0, 1,
+                                 el.tx if inherit_position_x else 0,
+                                 el.ty if inherit_position_y else 0), M)
             for ce in cf.elements:
                 em = (ce.a, ce.b, ce.c, ce.d, ce.tx, ce.ty)
                 nm = mat_mul(mat_mul(M, L), em)

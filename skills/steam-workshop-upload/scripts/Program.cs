@@ -63,6 +63,10 @@ internal static class Program
             OwnerSteamId = item.OwnerSteamId.ToString(),
             item.Title,
             item.Description,
+            item.TitleEnglish,
+            item.DescriptionEnglish,
+            item.TitleEnglishLoaded,
+            item.DescriptionEnglishLoaded,
             item.Tags,
             item.TagsLoaded,
             item.Version,
@@ -139,6 +143,7 @@ internal static class Program
         string logPath = Path.ChangeExtension(context.ConfigPath, ".upload.log");
         ulong resultingId = context.PublishedId;
         SubmissionProgress submission = uploader.Submission;
+        WorkshopVerification verification = null;
         string phase = "started";
         void Save(string status, string message = "") => JobContext.WriteJson(context.ResultPath, new
         {
@@ -155,6 +160,7 @@ internal static class Program
             SubmissionState = submission.State,
             Submitted = submission.LegacySubmitted,
             Requests = submission.Requests,
+            Verification = verification,
             Phase = phase,
             TimeUtc = DateTime.UtcNow,
             Message = message,
@@ -180,15 +186,31 @@ internal static class Program
                 Save("needs_legal_agreement", "Steam 要求接受创意工坊协议；请先处理协议并查询实际结果。");
                 return 3;
             }
-            Verify(uploader, item, resultingId, before, UploadLog);
-            submission.ConfirmVerified(); // 仅代表现有 Verify 条件通过，不扩大其字段覆盖范围。
+            verification = WorkshopVerification.Run(item, resultingId, before,
+                () => uploader.GetPublishedItem(item.AppId, resultingId, UploadLog), UploadLog, () => Thread.Sleep(5000));
+            if (verification.Status == "incomplete")
+            {
+                phase = "verification_incomplete";
+                Save("verification_incomplete", "发布调用已执行，但存在未核验项；请检查 verification，不要因此自动重传。");
+                UploadLog("已提交，核验尚未完成：" + verification.Summary);
+                return verification.ExitCode;
+            }
+            if (verification.Status != "verified")
+            {
+                submission.MarkUncertain();
+                phase = "verification_mismatch";
+                Save("submitted_unverified", verification.Summary + "。先 inspect/检查工坊，不要自动重复提交。");
+                UploadLog("已提交，但回查字段尚不符合预期：" + verification.Summary);
+                return verification.ExitCode;
+            }
+            submission.ConfirmVerified();
             phase = "verified";
             Save("verified");
             UploadLog("上传并复查成功，工坊 ID=" + resultingId);
             try
             {
                 // 绑定标记：点开头文件，不进入上传内容；后续上传可用 target_source=marker 直连。
-                context.WriteTargetMarker(resultingId, before?.Title ?? (job.UpdateMetadata ? job.Title : ""), plan.Version);
+                context.WriteTargetMarker(resultingId, job.UpdateMetadata ? job.Title : before?.Title ?? "", plan.Version);
             }
             catch (Exception markerException)
             {
@@ -224,26 +246,104 @@ internal static class Program
         return tags.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
     }
 
-    private static void Verify(SteamworksWorkshopUploader uploader, WorkshopUploadItem expected, ulong id, WorkshopPublishedItem before, Action<string> log)
+}
+
+internal sealed record VerifiedField(string Status, string Detail);
+
+internal sealed class WorkshopVerification
+{
+    public Dictionary<string, VerifiedField> Fields { get; } = new();
+    public string PreviewUrl { get; private set; }
+    public int Queries { get; private set; }
+    public string Status => Fields.Values.Any(check => check.Status == "mismatch") ? "mismatch"
+        : Fields.Values.Any(check => check.Status == "unverified") ? "incomplete" : "verified";
+    internal int ExitCode => Status == "verified" ? 0 : Status == "incomplete" ? 6 : 1;
+    public string Summary => string.Join("；", Fields.Where(pair => pair.Value.Status is "mismatch" or "unverified")
+        .Select(pair => pair.Key + ": " + pair.Value.Detail));
+    public string ContentCheckScope => "内容更新使用工坊更新时间与本次版本/标签证据，不比对远端文件字节。";
+    internal bool Retryable => Fields.Any(pair => pair.Key != "preview" && pair.Value.Status is "mismatch" or "unverified");
+
+    internal static bool ReadCompleteText(byte[] buffer, out string text)
     {
-        string reason = "工坊尚未返回新状态";
+        text = null;
+        if (buffer == null) return false;
+        int length = Array.IndexOf(buffer, (byte)0);
+        // 紧贴固定缓冲边界的字符串可能截断，不能将其前缀当成完整字段。
+        if (length < 0 || length >= buffer.Length - 1) return false;
+        try { text = new UTF8Encoding(false, true).GetString(buffer, 0, length); return true; }
+        catch (DecoderFallbackException) { return false; }
+    }
+
+    internal static WorkshopVerification Evaluate(WorkshopUploadItem expected, ulong id, WorkshopPublishedItem before, WorkshopPublishedItem current)
+    {
+        var report = new WorkshopVerification();
+        void Field(string name, string status, string detail) => report.Fields[name] = new(status, detail);
+        foreach (string optional in new[] { "title", "description", "tags", "version", "content_revision", "preview" })
+            Field(optional, "not_requested", "本次未要求变更");
+        Field("identity", "unverified", "尚未取得游戏与工坊 ID");
+        Field("visibility", "unverified", "尚未取得可见性");
+        if (expected.UpdateMetadata)
+        {
+            Field("title", "unverified", "尚未取得完整标题");
+            Field("description", "unverified", "尚未取得完整简介");
+        }
+        if (expected.UpdateTags || expected.UpdateMetadata) Field("tags", "unverified", "尚未取得完整标签");
+        if (expected.UpdateVersionMetadata) Field("version", "unverified", "尚未取得版本 metadata");
+        if (expected.UpdateContent) Field("content_revision", "unverified", "尚未取得内容版本证据");
+        if (expected.UpdatePreview) Field("preview", "unverified", "原生接口仅提供 URL，未核对封面内容；请检查封面，不要因此自动重传");
+        if (current == null) { Field("query", "unverified", "未取得物品详情"); return report; }
+        report.PreviewUrl = current.PreviewUrl;
+        Field("identity", current.PublishedFileId == id && current.AppId == expected.AppId ? "verified" : "mismatch", "游戏与工坊 ID 必须匹配");
+        Field("visibility", current.Visibility == expected.Visibility ? "verified" : "mismatch", "可见性必须与提交值一致");
+        if (expected.UpdateContent)
+        {
+            bool fresh = before == null ? current.TimeUpdated != 0 : current.TimeUpdated > before.TimeUpdated;
+            Field("content_revision", fresh ? "verified" : "mismatch", "内容更新须有新的工坊更新时间；不代表文件逐字节验证");
+        }
+        if (expected.UpdateVersionMetadata)
+            Field("version", current.Version?.Trim() == expected.Version?.Trim() ? "verified" : "mismatch", "版本 metadata 必须与提交值一致");
+        if (expected.UpdateTags || expected.UpdateMetadata)
+        {
+            if (!current.TagsLoaded) Field("tags", "unverified", "标签没有完整读取");
+            else
+            {
+                var wanted = new HashSet<string>((expected.Tags ?? Array.Empty<string>()).Select(tag => tag.Trim()), StringComparer.OrdinalIgnoreCase);
+                var actual = new HashSet<string>((current.Tags ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries), StringComparer.OrdinalIgnoreCase);
+                Field("tags", wanted.SetEquals(actual) ? "verified" : "mismatch", "标签集合必须完全相等，不能保留本次要求删除的旧标签");
+            }
+        }
+        if (expected.UpdateMetadata)
+        {
+            // 未调用本地化更新接口，原生更新针对默认英语项；中文字段只用于列表展示。
+            Field("title", !current.TitleEnglishLoaded ? "unverified"
+                : string.Equals(current.TitleEnglish, expected.Title, StringComparison.Ordinal) ? "verified" : "mismatch",
+                "默认英语标题须完整读回并精确匹配，不能用另一语言的同名标题替代");
+            static string Lines(string value) => value?.Replace("\r\n", "\n").Replace('\r', '\n');
+            Field("description", !current.DescriptionEnglishLoaded ? "unverified"
+                : string.Equals(Lines(current.DescriptionEnglish), Lines(expected.Description ?? ""), StringComparison.Ordinal) ? "verified" : "mismatch",
+                "默认英语简介须完整匹配（仅规范化换行）；空简介也是要核对的清空请求");
+        }
+        return report;
+    }
+
+    internal static WorkshopVerification Run(WorkshopUploadItem expected, ulong id, WorkshopPublishedItem before,
+        Func<WorkshopPublishedItem> query, Action<string> log, Action wait)
+    {
+        WorkshopVerification report = null;
         for (int attempt = 1; attempt <= 3; attempt++)
         {
-            try
+            try { report = Evaluate(expected, id, before, query()); }
+            catch (Exception exception)
             {
-                WorkshopPublishedItem current = uploader.GetPublishedItem(expected.AppId, id, log);
-                if (current == null) reason = "未找到物品";
-                else if (before != null && current.TimeUpdated <= before.TimeUpdated) reason = "工坊更新时间尚未推进";
-                else if ((expected.UpdateVersionMetadata || expected.UpdateTags && expected.Tags?.Any(t => t.StartsWith("version:")) == true) && current.Version?.Trim() != expected.Version?.Trim()) reason = "工坊版本尚未同步";
-                else if (current.Visibility != expected.Visibility) reason = "可见性尚未同步";
-                else if (expected.UpdateTags && (!current.TagsLoaded || !expected.Tags.All(t => (current.Tags ?? "").Split(',', StringSplitOptions.TrimEntries).Contains(t, StringComparer.OrdinalIgnoreCase)))) reason = "Tags 尚未同步";
-                else { log("二次检查通过：更新时间=" + current.TimeUpdated + "，版本=" + current.Version); return; }
+                report = Evaluate(expected, id, before, null);
+                report.Fields["query"] = new("unverified", exception.Message);
             }
-            catch (Exception exception) { reason = exception.Message; }
-            log($"复查 {attempt}/3：{reason}");
-            if (attempt < 3) Thread.Sleep(5000);
+            report.Queries = attempt;
+            log($"复查 {attempt}/3：{report.Status}" + (report.Summary.Length == 0 ? "" : "；" + report.Summary));
+            if (!report.Retryable || attempt == 3) return report;
+            wait();
         }
-        throw new InvalidOperationException("上传已返回，但未能确认生效：" + reason + "。先 inspect/检查工坊，不要自动重复提交。");
+        return report;
     }
 }
 

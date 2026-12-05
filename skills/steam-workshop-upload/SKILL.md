@@ -44,6 +44,8 @@ description: 用户明确要求上传、发布或更新《饥荒》和《饥荒�
 3. 源工程、备份、日志、测试、说明、构建输出是否发布，由项目和用户要求决定；不要用扩展名黑名单误删 DLL、EXE、ZIP 或运行时资源。原始图片/音频确有运行需求时，设置 `upload_redundant_files=true` 并用文件规则控制范围。点开头的名称、链接及任务产物目录会跳过。
 4. 更新前读取本地 `version`，用 `inspect` 或列表结果比对工坊版本。普通文件更新需有不同的版本；**工坊版本与本地相同时，默认直接自增本地版本号后上传，无需向用户二次确认**：把版本末段数字 +1（如 `3.42`→`3.43`、`0.4.93`→`0.4.94`），同步写入 `modinfo.lua` 字面量并按新版本重新 `plan`。仅当版本末段无法解析为数字、或工坊旧版本未知时才询问用户；仅用户明确要求同版本覆盖时使用 `force=true`。
 
+`modinfo.lua` 不执行求值，只读取顶层单变量的字符串/布尔字面量，识别注释、长字符串、块作用域与局部遮蔽。拼接、计算、控制流中的赋值、可能改变环境的执行调用等标为未知，不把前半段字符串当版本。未知版本可在核实后显式填写 `version` / `version_compatible`；已读出的真实字面版本仍不能冲突。单机兼容性布尔值无法确定时，在 plan 阶段拒绝默认增删兼容标签，需在调用之后明确赋为 `true` / `false`。详见 [支持范围](references/upload-notes.md#modinfo-静态读取范围)。
+
 ## 执行
 
 在 `<目标项目>/_ai_work/workshop/job.json` 写任务。最小更新示例（此处 `source_directory` 相对于 JSON 所在目录）：
@@ -79,8 +81,9 @@ description: 用户明确要求上传、发布或更新《饥荒》和《饥荒�
 
 ## 结果与重试
 
-- 只有退出码 `0` 且 `job.result.json` 的 `status=verified`，才能报告“上传并确认成功”。回执还包含 ID、链接和版本；详细日志在 `job.upload.log`。
-- 新回执使用 `schema=2` 与 `submission_state`，描述当前 `attempt_id`：`not_started` 为本次尚未进入工坊创建/提交接口；`request_sent` 为取得有效调用句柄、尚未通过当前复查；`unknown` 为进入原生调用边界或遇到异常/超时，不能判断结果；`confirmed` 仅表示**当前已有的复查条件通过**，不宣称标题、简介、封面等所有请求字段都已逐项验证。
+- 只有退出码 `0` 且 `job.result.json` 的 `status=verified`，才能报告上传及当前核验通过。回执的 `verification.fields` 分别列出标题、简介、完整 Tags 集合、版本、可见性、内容版本证据与封面的状态；内容使用更新时间/版本间接核对，不证明远端文件逐字节一致。详细日志在 `job.upload.log`。
+- `status=verification_incomplete` / 退出码 `6` 表示发布调用已执行，但仍有未核验项；与字段不匹配或调用失败不同。当前接口只能读到封面 URL，凡本次更新封面都会将 `preview` 标为未核验，即使 URL 改了也不宣称新图片已生效。检查封面或缺失字段，不要因此自动重传。新建任务也会遇到这一能力边界：保留已返回 ID，后续操作使用该 ID；不会因退出 `6` 自动再创建或写入成功绑定标记。
+- 新回执使用 `schema=2` 与 `submission_state`，描述当前 `attempt_id`：`not_started` 为本次尚未进入工坊创建/提交接口；`request_sent` 为取得有效调用句柄、尚未通过当前复查；`unknown` 为进入原生调用边界或遇到异常/超时，不能判断结果；`confirmed` 仅表示本次要求核对的字段与内容版本证据已通过，具体范围以 `verification` 为准。
 - `submitted` 保留为兼容字段：仅本次 `not_started` 时为 `false`，`unknown` 时为 `null`，其余为 `true`。不要将 `null`、缺少字段或旧回执的 `submitted=false` 当作“没提交”。旧回执没有新状态时，仅 `status=verified` 视为当时复查通过，其余均按未知处理。
 - 新 update 尝试会先将旧回执原样排他归档；新回执的 `previous_receipt` 与 `previous_submission_state` 指向旧证据。归档失败不进入工坊创建/提交调用。当前尝试的 `not_started` **不能消除旧尝试的未知状态**，需沿引用检查历史。
-- `submission_pending`、`submitted_unverified`、`failed_or_uncertain`、`created_pending` 或协议提示不等于未提交。保留回执，先 `inspect` 或检查工坊页面。脚本只重试查询，不自动重新发布；创建任务有任何回执时仍阻止重复创建，有已知 ID 时核实后改为 update。创建与内容提交的阶段状态在 `requests` 中分别保留。
+- `submission_pending`、`submitted_unverified`、`verification_incomplete`、`failed_or_uncertain`、`created_pending` 或协议提示不等于未提交。保留回执，先 `inspect` 或检查工坊页面。脚本只重试查询，不自动重新发布；创建任务有任何回执时仍阻止重复创建，有已知 ID 时核实后改为 update。创建与内容提交的阶段状态在 `requests` 中分别保留。

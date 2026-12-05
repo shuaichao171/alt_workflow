@@ -63,13 +63,55 @@ while ("$(adb -s emulator-5554 shell getprop sys.boot_completed)".Trim() -ne '1'
 | 点击 / 输入 / 返回 | `adb -s $S shell input tap X Y` / `input text <文本>` / `input keyevent 4` |
 | 日志 | `adb -s $S logcat -d -v time > <目标项目>/_ai_work/logcat.txt`；先 `logcat -c` 清空 |
 | 推送工具 | 放 `/data/local/tmp/` 并 `chmod 755`；本机架构是 x86_64，原生工具（如 frida-server）要选 x86_64 版本 |
-| 主机代理 | 模拟器里访问主机用 `10.0.2.2`：`adb -s $S shell settings put global http_proxy 10.0.2.2:<端口>`，用完 `settings put global http_proxy :0` |
+| 主机代理 | 模拟器里访问主机用 `10.0.2.2`；用下节的代理状态脚本设置并恢复原值，不固定重置为 `:0` |
 | 关闭（仅限本次启动的） | `adb -s $S emu kill` |
 
-### 4. 收尾
+### 4. 临时代理：先记录，后恢复
 
-- 本次任务启动的模拟器：用 `adb -s $S emu kill` 关闭，再用 `adb devices` 确认它已消失。
-- 任务前就在运行的：保持运行；改过的全局状态（代理、`adb root`、推送的临时文件）按需还原。
+使用 [scripts/proxy_state.py](scripts/proxy_state.py) 的 `apply` / `restore`。两者都必须指定 `--serial`、`--avd` 和 `--state`；每次操作会通过 `getprop ro.boot.qemu.avd_name` 核对 AVD，恢复还须匹配快照中的序列号与名称。
+
+- 用 `settings list global` 区分 `http_proxy` 不存在、存在但为空、字面量 `null` 和普通值，不能把 `settings get` 返回的 `null` 一律视为不存在。读取失败不当作缺失；原项不存在时恢复用 `settings delete global http_proxy`，否则精确写回原值。
+- 写入前排他保存 schema、设备身份、原值、本次临时值及阶段，并刷新到磁盘。每个任务使用新状态文件；已有文件拒绝覆盖。状态可能含私有网络信息，放在 `<工作流根>/private/runtime/android-proxy/<唯一任务>.json`，不要放项目报告、公开仓库或打印其内容。
+- 恢复仅在当前值等于本次临时值或原值时继续；第三方已改成其他值时拒绝覆盖。恢复后回读验证，失败返回非零并保留快照。成功的快照也保留；重复恢复只验证原值，不会重新覆盖后来设置的值。普通命令错误不回显代理值或 ADB 原始错误输出。
+- 读取、比较与写入不是 Android 端的原子比较交换；执行期间不要并发修改同一设备的代理。此工具只管理 `global http_proxy`，不改变其他网络设置。
+
+在已确认设备、且任务确需临时代理时使用；下面的 `$startedByThisTask` 须按前面记录的真实启动情况赋值：
+
+```powershell
+$workflowRoot = '<工作流根目录>'
+$adbExe = '<ANDROID_ADB>'
+$S = '<本次实际序列号>'
+$avdName = '<ANDROID_AVD_NAME>'
+$proxyHelper = Join-Path $workflowRoot 'skills/android-emulator/scripts/proxy_state.py'
+$proxyState = Join-Path $workflowRoot ('private/runtime/android-proxy/' + [Guid]::NewGuid().ToString('N') + '.json')
+try {
+    python $proxyHelper apply --adb $adbExe --serial $S --avd $avdName --state $proxyState --proxy '10.0.2.2:<端口>'
+    if ($LASTEXITCODE -ne 0) { throw '临时代理设置未确认；进入恢复流程。' }
+    # 执行本次已授权的测试。
+} finally {
+    if (Test-Path -LiteralPath $proxyState) {
+        python $proxyHelper restore --adb $adbExe --serial $S --avd $avdName --state $proxyState
+        if ($LASTEXITCODE -ne 0) { throw '代理恢复未确认；保留快照和本次模拟器，先核查设备与当前设置。' }
+    }
+    if ($startedByThisTask) {
+        $currentAvd = & $adbExe -s $S shell getprop ro.boot.qemu.avd_name
+        $identityExit = $LASTEXITCODE
+        if ($identityExit -ne 0 -or ($currentAvd -join [Environment]::NewLine) -cne $avdName) {
+            throw '关闭前无法确认当前序列号仍属于本次 AVD；保留实例。'
+        }
+        & $adbExe -s $S emu kill
+        if ($LASTEXITCODE -ne 0) { throw '本次模拟器关闭未确认。' }
+    }
+}
+```
+
+有快照时，只有恢复验证成功后才进入关闭流程；未产生快照表示 helper 尚未写入代理。两种情况都须在关闭前重新核对当前序列号的 AVD 身份，不能只凭之前的启动标记关闭后来复用该序列号的其他 AVD。任务开始前就在运行的实例保持运行。中断后可对同一状态文件再次执行 `restore`，不要删除状态文件来绕过身份或值冲突。离线回归从工作流根运行 `python -m unittest discover -s skills/android-emulator/tests`，只使用 mock ADB 和临时合成状态。
+
+### 5. 收尾
+
+- 先按上节恢复本次改过的代理并回读验证，再处理 `adb root`、推送的临时文件等本次改动。恢复失败时保留状态和实例，不报告已还原。
+- 本次任务启动的模拟器：完成恢复后用 `adb -s $S emu kill` 关闭，再用 `adb devices` 确认它已消失。
+- 任务前就在运行的：保持运行。
 - 截图、日志、拉出来的文件放在目标项目的 `_ai_work/`，不放工作流目录。
 
 ## 注意事项
