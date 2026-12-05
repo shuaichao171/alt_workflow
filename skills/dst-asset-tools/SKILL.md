@@ -64,8 +64,10 @@ png_bytes = pngio.encode_png_bytes(w, h, rgba)
 - FSB 导出进一步检查 PCM 采样所需字节、Vorbis 长度前缀/包体和 MPEG 帧边界；坏输入及不支持的导出格式返回非零。全部音轨转换成功后才创建输出目录/文件，因此会同时持有源银行和各流输出；大银行需留出相应内存。路径链接/拒绝覆盖规则保持不变，磁盘 I/O 失败仍可能留下部分输出，不提供跨文件事务。
 - MPEG 导出支持 MPEG-1/2 **Layer III** 的标准码率索引：按版本选择码率表和 144/72 帧长系数，并计入 padding 位；允许各帧变码率及 FSB 的帧间零填充。MPEG-2.5、保留版本、Layer I/II、free-format、无效索引和截断仍明确拒绝。依据 [FFmpeg 7 码率表](https://ffmpeg.org/doxygen/7.0/mpegaudiotabs_8h.html)与[帧头实现](https://www.ffmpeg.org/doxygen/7.0/mpegaudiodecheader_8c_source.html#l00091)；只做帧边界提取，不验证音频载荷或可选 CRC，也不保证可播放性。
 - 旧 `dxt.encode_bc3_alpha` / `encode_bc23(..., 'bc3')` 的非常量 alpha 块使用降序端点，确保写出块按[Microsoft BC3 八值模式](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression#bc3)解码；常量 alpha 保持精确。该简单编码器仍为有损端点量化，不承诺最佳压缩误差；KTEX 主编码链路继续使用 `squish_port`。
-- `search_names.py` 的 ZIP 输出仍是各类资源名的排序去重数组字典；PO 输出为按原顺序排列的 `[内部名, 译名]` 数组，保留重复条目，空结果为 `[]`。PO 扫描只面向单行 `STRINGS.NAMES.*` context 与非空单行译文的简单正则提取，不是完整 gettext 解析器；没有新增多行、转义或复数语义支持。
-- 新增回归只使用合成字节，覆盖 raw/default 像素、mip 参数、上述截断边界、MPEG-1/2 帧长与拒绝范围、BC3 写出调色板以及 PO/ZIP CLI 模型；未重跑历史游戏语料或执行音频解码。
+- `search_names.py` 的 ZIP 输出是各类资源名的排序去重数组字典；逐项读取实际 Lua 成员，读取或 CRC 校验失败时整次扫描报错，不保存漏项清单。同名 ZIP 成员分别读取，不能只重复扫描最后一项。
+- PO 输出为按原顺序排列的 `[内部名, 译名]` 数组，保留重复条目，空结果为 `[]`。UTF-8（可带 BOM）输入按所有条目分界，名称与译文只在同一条目配对，名称条目的空译文跳过。支持单行、无转义、非复数的 `STRINGS.NAMES.*` 条目；不支持或缺少 `msgstr` 字段的名称条目、无法可靠识别的 context 明确报错，不输出截断译文。普通多行 header、已明确是非名称的 UI 条目可忽略；这不是完整 gettext 解析器。
+- 资源索引的输出不得与输入为同一文件，包含规范路径别名、硬链接及链接指向。扫描、序列化和暂存失败时保留输入与旧输出；完整结果在同目录排他暂存、刷新后替换输出。独立旧输出可更新；输出若是指向其他文件的符号链接，会替换链接本身，原目标文件不变。不支持运行期间并发替换输入、输出或父目录，也不承诺断电恢复事务。
+- 新增回归只使用合成字节和临时文件，覆盖 raw/default 像素、mip 参数、上述截断边界、MPEG-1/2 帧长与拒绝范围、BC3 写出调色板、PO/ZIP 模型与错误传播、同文件输出拒绝及保存失败保护；未重跑历史游戏语料或执行音频解码。
 
 **碰撞与跟随的接口约定（2026-12-05 修复）**：
 

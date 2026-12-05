@@ -6,8 +6,6 @@
 import re, zipfile
 
 PATTERNS = {
-    "po_msgctxt_names": re.compile(rb'msgctxt\s+"STRINGS\.NAMES\.(.+)"'),
-    "po_msgstr": re.compile(rb'msgstr\s+"(.+)"'),
     "prefab_table": re.compile(rb'[^\s]+\s*=\s*\{(.+)\}'),
     "prefab_assign": re.compile(rb'prefab\s*=\s*"([^"]+)"'),
     "build_assign": re.compile(rb'build\s*=\s*"([^"]+)"'),
@@ -29,17 +27,18 @@ SCAN_PATHS = {
 
 
 def scan_scripts_zip(zip_path):
-    """扫描 scripts.zip，返回 {kind: set(names)}：prefab/build/bank/skin 提取。"""
+    """扫描 scripts.zip；任何 Lua 成员读取失败均报错，不返回不完整索引。"""
     found = {"prefab": set(), "build": set(), "bank": set(), "skin": set(),
              "base_prefab": set()}
     with zipfile.ZipFile(zip_path) as zf:
-        for n in zf.namelist():
-            if not n.endswith('.lua'):
+        for member in zf.infolist():
+            if not member.filename.endswith('.lua'):
                 continue
             try:
-                src = zf.read(n)
-            except Exception:
-                continue
+                # 使用具体条目，避免同名成员被名字查找错误地替换为最后一项。
+                src = zf.read(member)
+            except Exception as error:
+                raise ValueError(f'Cannot read ZIP member {member.filename!r}: {error}') from error
             for m in PATTERNS["prefab_assign"].finditer(src):
                 found["prefab"].add(m.group(1).decode('utf-8', 'replace'))
             for m in PATTERNS["build_assign"].finditer(src):
@@ -53,16 +52,71 @@ def scan_scripts_zip(zip_path):
     return found
 
 
+_PO_FIELD = re.compile(r'(msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)\s+"((?:[^"\\]|\\.)*)"')
+_PO_DIRECTIVE = re.compile(r'(msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)(?=\s|$)')
+
+
 def scan_po(path):
-    """从 .po 语言文件提取 中文名 <-> 内部名 映射。"""
+    """提取 UTF-8 PO 的有序名称对；仅支持单行、无转义、非复数条目。
+
+    空译文跳过；不支持的 NAMES 条目明确报错，不拼出截断译文。非 NAMES
+    的 header/UI 条目可含多行等内容；无法可靠识别的 context 不作猜测。
+    """
     out = []
-    data = open(path, 'rb').read()
-    ctxs = list(PATTERNS["po_msgctxt_names"].finditer(data))
-    for i, m in enumerate(ctxs):
-        seg_end = ctxs[i + 1].start() if i + 1 < len(ctxs) else len(data)
-        seg = data[m.end():seg_end]
-        t = PATTERNS["po_msgstr"].search(seg)
-        if t:
-            out.append((m.group(1).decode('utf-8', 'replace'),
-                        t.group(1).decode('utf-8', 'replace')))
+    fields, issues = {}, []
+    last_field, context_line = None, 0
+    unreliable_context = False
+
+    def finish_entry():
+        if unreliable_context:
+            raise ValueError(f'Unsupported or malformed PO context at line {context_line}')
+        context = fields.get('msgctxt', '')
+        prefix = 'STRINGS.NAMES.'
+        if not context.startswith(prefix):
+            return
+        if not context[len(prefix):]:
+            raise ValueError(f'Empty NAMES context at line {context_line}')
+        if issues:
+            raise ValueError(f'Unsupported or malformed NAMES entry at line {context_line}: {issues[0]}')
+        if 'msgstr' not in fields:
+            raise ValueError(f'NAMES entry at line {context_line} has no msgstr')
+        if fields['msgstr']:
+            out.append((context[len(prefix):], fields['msgstr']))
+
+    with open(path, encoding='utf-8-sig') as handle:
+        for line_number, raw in enumerate(handle, 1):
+            line = raw.strip()
+            if line.startswith('#'):
+                continue
+            directive = _PO_DIRECTIVE.match(line)
+            field = directive[1] if directive else None
+            # 新 context 总是开始新条目；无 context 的条目由下一个 msgid 分界。
+            if (not line or field == 'msgctxt' or
+                    (field == 'msgid' and ('msgid' in fields or 'msgstr' in fields))):
+                finish_entry()
+                fields, issues = {}, []
+                last_field, context_line = None, 0
+                unreliable_context = False
+                if not line:
+                    continue
+            match = _PO_FIELD.fullmatch(line)
+            if match:
+                field, value = match.groups()
+                if field == 'msgctxt':
+                    context_line = line_number
+                    unreliable_context = '\\' in value
+                if field in fields:
+                    issues.append(f'duplicate {field}')
+                if field == 'msgid_plural' or field.startswith('msgstr['):
+                    issues.append('plural forms are not supported')
+                if '\\' in value:
+                    issues.append(f'escaped {field} is not supported')
+                fields[field] = value
+                last_field = field
+            else:
+                if re.match(r'msgctxt\b', line) or (line.startswith('"') and last_field == 'msgctxt'):
+                    unreliable_context = True
+                    context_line = context_line or line_number
+                issues.append(f'multiline or unrecognized field at line {line_number}')
+    finish_entry()
     return out
