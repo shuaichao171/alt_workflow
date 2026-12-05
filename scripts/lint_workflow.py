@@ -12,6 +12,7 @@
 """
 import json
 import re
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -25,34 +26,117 @@ FENCE_RE = re.compile(r"^(```|~~~)[^\n]*\n.*?^\1", re.M | re.S)
 PLACEHOLDER_ROW_RE = re.compile(r"^\| `([A-Z][A-Z0-9_]+)` \|", re.M)
 
 
+class CheckError(RuntimeError):
+    """检查未完成；消息只能包含固定诊断和文件名，不包含文件内容或命令输出。"""
+
+
+def checked_git(root, *args):
+    try:
+        result = subprocess.run(["git", "-c", "core.quotepath=off", *args], cwd=root,
+                                capture_output=True, text=True, encoding="utf-8", errors="strict")
+    except (OSError, UnicodeError):
+        raise CheckError("Git 无法执行或输出无法解码，文件清单未完成") from None
+    if result.returncode:
+        raise CheckError(f"Git 检查失败（退出码 {result.returncode}），未使用不完整输出")
+    return result.stdout
+
+
 def git(*args):
-    return subprocess.run(["git", "-c", "core.quotepath=off", *args], cwd=ROOT, capture_output=True,
-                          text=True, encoding="utf-8", errors="replace").stdout
+    return checked_git(ROOT, *args)
 
 
-def public_files(recurse_submodules=False):
+def file_label(path):
+    try:
+        return Path(path).relative_to(ROOT).as_posix()
+    except ValueError:
+        return Path(path).name
+
+
+def file_stat(path):
+    try:
+        return path.stat()
+    except FileNotFoundError:
+        return None
+    except OSError:
+        raise CheckError(f"无法检查文件状态：{file_label(path)}") from None
+
+
+def public_files(recurse_submodules=False, *, root=None, exclude_sensitive=True):
     """公开文件（相对路径）：已跟踪 + 未被忽略的未跟踪文件，排除 private/、output/。"""
-    tracked = git("ls-files", *(["--recurse-submodules"] if recurse_submodules else [])).splitlines()
-    untracked = git("ls-files", "--others", "--exclude-standard").splitlines()
+    root = ROOT if root is None else Path(root)
+    candidates = []
+
+    def collect(repo, prefix=""):
+        tracked = checked_git(repo, "ls-files", "-z").split("\0")
+        untracked = checked_git(repo, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
+        candidates.extend(prefix + name for name in tracked + untracked if name)
+        if recurse_submodules:
+            for sub in submodule_paths(repo):
+                # Uninitialized submodules have no .git marker and remain an explicit optional scope.
+                if file_stat(repo / sub / ".git") is not None:
+                    collect(repo / sub, prefix + sub + "/")
+
+    collect(root)
     files = []
-    for f in dict.fromkeys(tracked + untracked):
-        if f.startswith(("private/", "output/")):
+    for f in dict.fromkeys(candidates):
+        if exclude_sensitive and f.startswith(("private/", "output/")):
             continue
-        if (ROOT / f).is_file():
+        info = file_stat(root / f)
+        if info is not None and stat.S_ISREG(info.st_mode):
             files.append(f)
     return files
 
 
 def read(path):
     try:
-        return path.read_text(encoding="utf-8", errors="ignore")
+        return path.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError):
+        raise CheckError(f"无法完整读取 UTF-8 文件：{file_label(path)}") from None
+
+
+def read_bytes(path):
+    try:
+        return path.read_bytes()
     except OSError:
-        return ""
+        raise CheckError(f"无法完整读取文件：{file_label(path)}") from None
 
 
-def submodule_paths():
-    gm = ROOT / ".gitmodules"
-    return re.findall(r"^\s*path\s*=\s*(.+?)\s*$", read(gm), re.M) if gm.exists() else []
+def read_json_object(path):
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("duplicate key")
+            obj[key] = value
+        return obj
+    try:
+        value = json.loads(read(path), object_pairs_hook=unique)
+    except (ValueError, TypeError):
+        raise CheckError(f"JSON 格式无效或含重复字段：{file_label(path)}") from None
+    if not isinstance(value, dict):
+        raise CheckError(f"JSON 顶层必须是对象：{file_label(path)}")
+    return value
+
+
+def submodule_paths(root=None):
+    root = ROOT if root is None else Path(root)
+    gm = root / ".gitmodules"
+    if file_stat(gm) is None:
+        return []
+    # 由 Git 解析引号、注释和转义；正则逐行读取会静默遗漏合法子模块路径。
+    records = checked_git(root, "config", "--null", "--file", ".gitmodules", "--list").split("\0")
+    paths = []
+    for record in records:
+        key, separator, value = record.partition("\n")
+        if re.fullmatch(r"submodule\..+\.path", key):
+            if not separator or not value:
+                raise CheckError(".gitmodules 中的子模块路径为空")
+            paths.append(value)
+    for sub in paths:
+        target = (root / sub).resolve()
+        if target == root.resolve() or not target.is_relative_to(root.resolve()):
+            raise CheckError(".gitmodules 中的子模块路径越出仓库或指向仓库自身")
+    return paths
 
 
 def check_links(files):
@@ -83,7 +167,7 @@ def check_links(files):
                 continue
             posix = inside.as_posix()
             sub = next((s for s in subs if posix == s or posix.startswith(s + "/")), None)
-            if sub and not any((ROOT / sub).iterdir()):
+            if sub and file_stat(ROOT / sub / ".git") is None:
                 continue  # 子模块未初始化
             if not target.exists():
                 problems.append(f"{f}：链接 {link} 指向的文件不存在")
@@ -93,14 +177,11 @@ def check_links(files):
 def check_template_coverage():
     priv_paths, priv_secrets = ROOT / "private/paths.md", ROOT / "private/secrets.json"
     ex_paths, ex_secrets = ROOT / "private.example/paths.md", ROOT / "private.example/secrets.json"
-    if not (priv_paths.exists() and priv_secrets.exists()):
+    if not (file_stat(priv_paths) and file_stat(priv_secrets)):
         return [], ["本机没有 private/paths.md 或 private/secrets.json，跳过模板覆盖检查"]
 
     def entry_names(path):
-        try:
-            data = json.loads(read(path) or "{}")
-        except json.JSONDecodeError:
-            return set()
+        data = read_json_object(path)
         return {k for k, v in data.items() if not k.startswith("_") and isinstance(v, dict)}
 
     missing_paths = set(PLACEHOLDER_ROW_RE.findall(read(priv_paths))) - set(PLACEHOLDER_ROW_RE.findall(read(ex_paths)))
@@ -142,7 +223,10 @@ def check_registration():
 
 def run():
     """返回 (问题列表, 提示列表)。"""
-    problems = check_links(public_files())
+    files = public_files(recurse_submodules=True)
+    if not files:
+        raise CheckError("没有取得可检查的公开文件，不能报告通过")
+    problems = check_links(files)
     coverage, notes = check_template_coverage()
     problems += coverage
     problems += check_registration()
@@ -152,7 +236,12 @@ def run():
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    problems, notes = run()
+    try:
+        problems, notes = run()
+    except Exception as exc:
+        detail = str(exc) if isinstance(exc, CheckError) else "内部检查错误（" + type(exc).__name__ + "）"
+        print(f"[lint_workflow] 检查未完成：{detail}")
+        sys.exit(1)
     for note in notes:
         print(f"[lint_workflow] 提示：{note}")
     if problems:

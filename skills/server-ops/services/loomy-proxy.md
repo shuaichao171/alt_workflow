@@ -52,7 +52,7 @@
 
 见 [../02-部署与更新.md](../02-部署与更新.md)。要点复述：
 
-1. 本机 `tar`（排除 `.git` `data` `node_modules` `secrets` `config/config.json`）→ `scp` → 服务器 `rsync -a --delete` 到 `VPS_LOOMY_SRC_DIR`；
+1. 使用 `python scripts/server.py --server vps_la push --src "<本地项目>" --dest <VPS_LOOMY_SRC_DIR>` 核对计划，在已授权范围内加 `--yes` 执行；默认排除 `.git`、`node_modules`、`data`、`secrets`、`config/config.json`、`.env`、`backups`、`.deploy-tmp`，打包与接收端删除同步使用同一组保护。其他运行数据按实际目录补 `--exclude`，不要另行执行裸 `rsync --delete`；
 2. `cd deploy && bash install.sh --network auto`；
 3. **`docker-compose restart`**（`up -d` 不会重载源码）；
 4. `curl /health` 等 `healthy`；

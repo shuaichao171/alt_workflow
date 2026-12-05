@@ -335,30 +335,82 @@ def cmd_pull(args) -> int:
     return 0 if ok else 1
 
 
+def build_backup_script(directory: str, files: list[str]) -> str:
+    """生成独立备份脚本；仅接受部署目录内明确列出的普通文件。"""
+    if (not directory.startswith("/") or not any(directory.split("/"))
+            or any(p in (".", "..") for p in directory.split("/"))
+            or any(ord(c) < 32 or ord(c) == 127 for c in directory)):
+        raise ValueError("backup --dir 必须是非根目录的绝对路径，不能含 .、.. 或控制字符")
+    if not files or len(files) != len(set(files)):
+        raise ValueError("backup --files 不能为空或包含重复文件")
+    for name in files:
+        if (any(p in ("", ".", "..") for p in name.split("/"))
+                or name.split("/", 1)[0] == "backups" or "\\" in name or ":" in name
+                or any(ord(c) < 32 or ord(c) == 127 for c in name)):
+            raise ValueError("backup --files 必须是部署目录内的相对文件路径，不能指向 backups 或包含路径跳转")
+    # mktemp 原子创建运行目录；noclobber 独占创建文件。失败目录不删除，且不写 COMPLETE。
+    body = "set -eu\numask 077\nD=" + shlex.quote(directory) + "\n"
+    body += "set -- " + " ".join(shlex.quote(name) for name in files) + "\n"
+    body += r'''
+cd -P "$D"
+D=$(pwd -P)
+check_source() {
+  current="$D"
+  rest="$1"
+  while :; do
+    part=${rest%%/*}
+    current="$current/$part"
+    [ ! -L "$current" ] || { echo 'ERROR: 备份源不能经过符号链接' >&2; return 1; }
+    [ "$rest" != "$part" ] || break
+    rest=${rest#*/}
+  done
+  [ -f "$current" ] && [ -r "$current" ] || {
+    echo 'ERROR: 请求文件缺失、不可读或不是普通文件' >&2; return 1;
+  }
+}
+for f; do check_source "$f"; done
+[ ! -L "$D/backups" ] || { echo 'ERROR: backups 不能是符号链接' >&2; exit 1; }
+mkdir -p -- ./backups
+[ ! -L "$D/backups" ] || exit 1
+B=$(mktemp -d "$D/backups/backup-$(date +%Y%m%d-%H%M%S)-XXXXXXXX")
+trap 'rc=$?; if [ "$rc" -ne 0 ]; then printf "INCOMPLETE: %s\n" "$B" >&2; fi' 0
+mkdir -- "$B/files"
+for f; do
+  check_source "$f"
+  parent=${f%/*}
+  if [ "$parent" != "$f" ]; then (cd "$B/files"; mkdir -p -- "./$parent"); fi
+  (set -C; cat -- "$D/$f" > "$B/files/$f")
+  chmod 600 -- "$B/files/$f"
+  touch -r "$D/$f" -- "$B/files/$f"
+  cmp -s -- "$D/$f" "$B/files/$f" || {
+    echo 'ERROR: 复制结果不一致，源文件可能正在变化' >&2; exit 1;
+  }
+done
+(set -C; cd "$B/files"; md5sum -- "$@" > ../manifest.md5)
+(cd "$B/files"; md5sum -c ../manifest.md5)
+cat -- "$B/manifest.md5"
+(set -C; printf 'files=%s\n' "$#" > "$B/COMPLETE")
+printf 'BACKUP_DIR: %s\nMANIFEST: %s/manifest.md5\n' "$B" "$B"
+'''
+    return "sh -c " + shlex.quote(body)
+
+
 def cmd_backup(args) -> int:
+    try:
+        script = build_backup_script(fix_msys_path(args.dir), args.files)
+    except ValueError as exc:
+        out(f"ERROR: {exc}")
+        return 1
     _, entry = load_server(args.server)
-    files = " ".join(shlex.quote(f) for f in args.files)
-    # 先确认所有文件都存在：缺一个就整体不备份并报错，避免“以为备份了”
-    script = (
-        "set -e; D=" + shlex.quote(fix_msys_path(args.dir)) + "; TS=$(date +%Y%m%d-%H%M%S); "
-        f"missing=0; for f in {files}; do "
-        "  [ -f \"$D/$f\" ] || { echo \"MISSING: $D/$f\" >&2; missing=1; }; done; "
-        "[ \"$missing\" = 0 ] || { echo '有文件不存在，未做任何备份' >&2; exit 3; }; "
-        "mkdir -p \"$D/backups\"; "
-        f"for f in {files}; do "
-        "  cp -p \"$D/$f\" \"$D/backups/$(basename \"$f\").$TS.bak\"; "
-        "  echo \"backup: $D/backups/$(basename \"$f\").$TS.bak\"; done; "
-        "chmod 600 \"$D\"/backups/*.\"$TS\".bak; "
-        "md5sum \"$D\"/backups/*.\"$TS\".bak"
-    )
     if not args.yes:
         head(READ_ONLY_HINT)
-        out(f"$ ssh {target_label(entry)} {script!r}")
+        out(_mask([f"$ ssh {target_label(entry)} {script!r}"])[0])
         return 0
     head("备份")
     ok = show(remote(entry, script), "备份")
     if ok:
-        out("  → 请把上面的备份路径与 md5 记进交付说明（回滚时要靠它）")
+        out("  → 记录 BACKUP_DIR 与 manifest.md5；仅使用有 COMPLETE 且校验通过的备份。")
+        out("  → 回滚源为 <BACKUP_DIR>/files/<原相对路径>；停写后按清单恢复并验证，见 04-备份与回滚.md。")
     return 0 if ok else 1
 
 
