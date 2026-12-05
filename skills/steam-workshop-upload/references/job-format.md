@@ -143,3 +143,21 @@ JSON 文件与日志、计划和快照放在目标项目的 `_ai_work/workshop/`
 `plan` 会生成 `job.plan.json` 和 `job.workshop/payload_<随机值>/`。快照保留源文件相对布局，联机版附加 manifest。`check` 检查配置、实际选中文件及快照哈希；计划以后有改动就重新生成。运行产物不进入工作流源码目录。
 
 `list` 生成 `query.list.json`；`inspect` 生成 `job.inspect.json`；`upload` 写 `job.upload.log` 和 `job.result.json`。成功退出码 `0`，用法错误 `2`，需要 Steam 协议 `3`，等待明确目标确认 `4`，缺少明确上传授权 `5`，其他错误 `1`。提交后无法确认的状态会保留工坊 ID，先查询再决定是否重试。任务 JSON 文件名应保持稳定，避免绕过创建任务的回执保护。
+
+## 回执 schema 2 与旧回执
+
+回执新增字段不是任务 JSON 的输入字段，不能把它们填进 job 来授予上传或重试权限。
+
+| 回执字段 | 含义 |
+| --- | --- |
+| `schema` | 新回执为 `2` |
+| `attempt_id` | 本次显式 upload 调用的独立标识 |
+| `submission_state` | 当前尝试的 `not_started` / `request_sent` / `unknown` / `confirmed`，语义见 [结果与重试](../SKILL.md#结果与重试) |
+| `submitted` | 兼容字段：`not_started` 为 false、`unknown` 为 null，其余为 true；不能代替新状态 |
+| `requests` | 按顺序记录 CreateItem、SubmitItemUpdate、PublishWorkshopFile 或 CommitPublishedFileUpdate 及其状态；单个请求的 confirmed 表示收到 OK 回调或后续回查确认，不等于整个任务完成 |
+| `previous_receipt` | 同目录中旧回执的排他归档文件名，首次尝试为 null |
+| `previous_submission_state` | 归档旧回执的保守解释，不会因当前尝试未开始而改写 |
+
+顶层 `confirmed` 只表示当前 `Verify` 条件已经通过；具体字段的验证覆盖范围没有扩大。收到法律协议提示、创建成功但内容尚未提交、或仅收到 OK 回调时，不能把任务报告为整体成功。
+
+读取旧回执时，`status=verified` 保留其原有复查意义；其他状态统一按未知处理，**包括旧 `submitted=false`**。无法解析、未知新 schema 或无效状态也按未知处理。创建任务仍对任何已有回执拒绝重复创建；不得删除/改名回执来绕过保护。更新的新尝试在写入新回执和进入工坊创建/提交调用前保存旧证据，归档失败则停止；当前 `not_started` 仅描述本次尝试，不证明历史请求未发出或已解决。

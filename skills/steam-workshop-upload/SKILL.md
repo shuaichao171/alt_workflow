@@ -62,6 +62,8 @@ description: 用户明确要求上传、发布或更新《饥荒》和《饥荒�
 
 此示例只能用于准备，未包含上传授权；实际提交前必须根据真实指令填写 `upload_authorization`，列表目标还须填写 `target_confirmation`，然后重新 plan。示例 `exclude` 需按项目调整。更新默认保留工坊标题、简介、封面和可见性；同步版本时合并保留已有普通 Tags。需要更改这些字段或创建新物品时，先读 [job-format.md](references/job-format.md)。
 
+自动保留 Tags 只使用完整的逐条查询结果；任一 Tag 读取失败、空记录或同轮双语结果不一致，都将该轮 Tags 标为未知，不用详情中的可能截断字符串补齐。此时更新会在覆盖 Tags 前停止；可重新完整查询，或在用户要求替换标签的范围内显式给出完整 `tags` 数组（空数组表示明确清空普通标签）。
+
 下列 `$workflowRoot` 为工作流根目录，`$jobPath` 为目标项目的任务 JSON 绝对路径；命令可从任意目录执行：
 
 ```powershell
@@ -78,4 +80,7 @@ description: 用户明确要求上传、发布或更新《饥荒》和《饥荒�
 ## 结果与重试
 
 - 只有退出码 `0` 且 `job.result.json` 的 `status=verified`，才能报告“上传并确认成功”。回执还包含 ID、链接和版本；详细日志在 `job.upload.log`。
-- `submitted_unverified`、`failed_or_uncertain`、`created_pending` 或协议提示不等于未提交。保留回执，先 `inspect` 或检查工坊页面。脚本只重试查询，不自动重新发布；创建任务有回执时会阻止重复创建。
+- 新回执使用 `schema=2` 与 `submission_state`，描述当前 `attempt_id`：`not_started` 为本次尚未进入工坊创建/提交接口；`request_sent` 为取得有效调用句柄、尚未通过当前复查；`unknown` 为进入原生调用边界或遇到异常/超时，不能判断结果；`confirmed` 仅表示**当前已有的复查条件通过**，不宣称标题、简介、封面等所有请求字段都已逐项验证。
+- `submitted` 保留为兼容字段：仅本次 `not_started` 时为 `false`，`unknown` 时为 `null`，其余为 `true`。不要将 `null`、缺少字段或旧回执的 `submitted=false` 当作“没提交”。旧回执没有新状态时，仅 `status=verified` 视为当时复查通过，其余均按未知处理。
+- 新 update 尝试会先将旧回执原样排他归档；新回执的 `previous_receipt` 与 `previous_submission_state` 指向旧证据。归档失败不进入工坊创建/提交调用。当前尝试的 `not_started` **不能消除旧尝试的未知状态**，需沿引用检查历史。
+- `submission_pending`、`submitted_unverified`、`failed_or_uncertain`、`created_pending` 或协议提示不等于未提交。保留回执，先 `inspect` 或检查工坊页面。脚本只重试查询，不自动重新发布；创建任务有任何回执时仍阻止重复创建，有已知 ID 时核实后改为 update。创建与内容提交的阶段状态在 `requests` 中分别保留。

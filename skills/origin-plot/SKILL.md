@@ -1,3 +1,8 @@
+---
+name: origin-plot
+description: 使用 Origin 绘制统一样式的科研曲线，导出 OPJU/OPJ 工作表和图，或从 Office 文档提取内嵌 Origin 图。
+---
+
 # Origin 画图
 
 > 何时使用：需要用 Origin 画科研/论文曲线图（统一样式批量出图、重绘风格不一的旧图），或从 .opju/.opj 导出数据和图，或从 PPT/Word 里抽取内嵌的 Origin 图及其数据
@@ -18,6 +23,7 @@
 | `scripts/_inner_plot.py` | 在 Origin 内置 Python 中执行的画图代码（由主入口调用，勿直接运行） |
 | `scripts/opju_export.py` | 导出已有 .opju/.opj 的全部工作表（CSV）与图（PNG） |
 | `scripts/_inner_export.py` | 上面脚本在 Origin 内执行的部分 |
+| `scripts/_run_artifacts.py` | 每次运行的独立暂存、完成记录、产物核验与交付清单 |
 | `scripts/ole_extract.py` | 从 .pptx/.docx 抽出内嵌 Origin 图为 .opj |
 | `examples/example_spec.json` | 作图描述示例（虚构数据，含双系列、虚线、`%` 单位） |
 
@@ -80,10 +86,12 @@
    python <工作流>/skills/origin-plot/scripts/origin_plot.py <spec.json> [--out <目录>] [--grid] [--no-opju]
    ```
 
-   终端打印每张 PNG；有 `FAIL:` 或 `Traceback` 时退出码为 1，中间文件保留在 `<输出目录>/_origin_tmp/` 供排查。
+   每次在 `<输出目录>/_origin_tmp/<run_id>/` 独立生成产物。COM 新建/打开、执行、保存或退出返回失败、缺少匹配本次 run_id 的 inner 完成记录、预期 PNG/项目缺失或为空、PNG 无法解码时，退出码为 1，日志、脚本及 `host_status.json` 保留用于排查。全部核验通过才交付并打印本次文件；`origin_plot_result.json` 列出 run_id、文件及 SHA-256。旧文件不参与本次成功判断，交付以本次清单为准。`.opju` 核验为 COM 保存成功且本次非空文件，仍需 Origin 打开检查可编辑性。
 3. 用读图工具逐张查看 PNG（曲线是否过点、图例是否遮挡曲线、刻度范围是否合理），不满意就改 spec 重跑，例如换 `legend` 位置或设 `y_range`。
 4. 需要手工细调时打开同目录的 `.opju`，在 Origin 里改完自己导出。
 5. 交付时说明 PNG / .opju 的位置，以及数据取自哪个文件的哪几行。
+
+结果清单只描述其中的 `run_id`。只有 `status=completed` 且文件哈希一致才可作为该次交付；多文件发布前先写 `publishing`，中途失败会保留此未完成状态和诊断，不把部分新文件与旧文件混合当作成功。COM 或核验失败发生在发布前时，之前成功运行的输出保持原状，其旧 run_id 不能代表本次成功。
 
 ### 导出已有 Origin 项目的数据
 
@@ -91,7 +99,9 @@
 python <工作流>/skills/origin-plot/scripts/opju_export.py <项目.opju> <输出目录>
 ```
 
-得到 `csv/`（前三行为长名称/单位/注释）、`png/`、`info.json`。源文件只读；脚本先复制一份可写副本给 Origin 打开。
+成功得到 `csv/`（前三行为长名称/单位/注释）、`png/`、`info.json` 和 `origin_export_result.json`；数量只统计本次清单。完成记录必须匹配本次运行，info 中每个表/图必须有对应的有效文件；没有可导出的表或图也返回失败。源文件只读；脚本在本次独立暂存目录内复制可写副本。失败保留副本及诊断，成功只清除本次暂存目录，不清除其他运行的诊断。
+
+离线回归：`python -m unittest discover -s skills/origin-plot/tests`（工作流根目录执行）。测试仅用 mock COM / originpro 与合成文件，不启动 Origin。
 
 ### 抽取 PPT/Word 里内嵌的 Origin 图
 

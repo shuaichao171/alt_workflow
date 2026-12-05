@@ -28,6 +28,7 @@ namespace KleiWorkshopUploader
         public bool UpdatePreview;
         public bool UpdateMetadata;
         public bool UpdateTags;
+        public bool TagsReadyForReplacement;
         public bool UpdateVersionMetadata;
         public bool UploadRedundantFiles;
     }
@@ -52,6 +53,7 @@ namespace KleiWorkshopUploader
         public string DescriptionEnglish;
         public string Tags;
         public bool TagsLoaded;
+        internal bool TagsReadFailed;
         public string Version;
         public string PreviewUrl;
         public uint TimeUpdated;
@@ -99,6 +101,7 @@ namespace KleiWorkshopUploader
 
         private readonly string baseDirectory;
         internal Action<ulong> ItemCreated;
+        internal readonly SubmissionProgress Submission = new SubmissionProgress();
         private static readonly object steamApiLock = new object();
         private static readonly TimeSpan ActiveStagingMarkerMaxAge = TimeSpan.FromHours(12);
 
@@ -330,7 +333,10 @@ namespace KleiWorkshopUploader
         {
             lock (steamApiLock)
             {
-                return UploadCore(item, log);
+                if (item == null) throw new ArgumentNullException(nameof(item));
+                WorkshopTagSafety.RequireReplacement(item);
+                try { return UploadCore(item, log); }
+                catch { Submission.MarkUncertain(); throw; }
             }
         }
 
@@ -407,22 +413,23 @@ namespace KleiWorkshopUploader
                 if (publishedFileId == 0)
                 {
                     log("正在创建新的创意工坊物品...");
-                    ulong createCall = Native.SteamAPI_ISteamUGC_CreateItem(steamUgc, item.AppId, 0);
-                    CreateItemResult createResult = WaitForCallResult<CreateItemResult>(
+                    ulong createCall = Submission.Dispatch("CreateItem", () =>
+                        Native.SteamAPI_ISteamUGC_CreateItem(steamUgc, item.AppId, 0));
+                    CreateItemResult createResult = Submission.Await(() => WaitForCallResult<CreateItemResult>(
                         steamUtils,
                         createCall,
                         CreateItemResultCallback,
                         "CreateItem",
                         0,
                         steamUgc,
-                        log);
+                        log), result => result.Result == 1 && result.PublishedFileId != 0,
+                        result => { if (result.PublishedFileId != 0) ItemCreated?.Invoke(result.PublishedFileId); });
 
-                    if (createResult.Result != 1)
+                    if (createResult.Result != 1 || createResult.PublishedFileId == 0)
                     {
                         throw new InvalidOperationException("CreateItem 失败：" + ResultName(createResult.Result));
                     }
                     publishedFileId = createResult.PublishedFileId;
-                    ItemCreated?.Invoke(publishedFileId);
                     needsLegalAgreement = createResult.UserNeedsToAcceptWorkshopLegalAgreement;
                     log("已创建工坊物品，ID=" + publishedFileId);
                 }
@@ -491,17 +498,18 @@ namespace KleiWorkshopUploader
 
                 log("正在提交更新...");
                 ulong submitCall = NativeSetStringOrNull(
-                    delegate(IntPtr p) { return Native.SteamAPI_ISteamUGC_SubmitItemUpdate(steamUgc, updateHandle, p); },
+                    delegate(IntPtr p) { return Submission.Dispatch("SubmitItemUpdate", () =>
+                        Native.SteamAPI_ISteamUGC_SubmitItemUpdate(steamUgc, updateHandle, p)); },
                     submitChangeNote);
 
-                SubmitItemUpdateResult submitResult = WaitForCallResult<SubmitItemUpdateResult>(
+                SubmitItemUpdateResult submitResult = Submission.Await(() => WaitForCallResult<SubmitItemUpdateResult>(
                     steamUtils,
                     submitCall,
                     SubmitItemUpdateResultCallback,
                     "SubmitItemUpdate",
                     updateHandle,
                     steamUgc,
-                    log);
+                    log), result => result.Result == 1);
 				log("提交更新结果" + submitResult.Result);
                 if (submitResult.Result != 1)
                 {
@@ -612,13 +620,12 @@ namespace KleiWorkshopUploader
                         remotePreviewName,
                         item,
                         log);
-                    if (publishResult.Result != 1)
+                    if (publishResult.Result != 1 || publishResult.PublishedFileId == 0)
                     {
                         throw new InvalidOperationException("PublishWorkshopFile 失败：" + ResultName(publishResult.Result));
                     }
 
                     log("单机版工坊物品创建成功，ID=" + publishResult.PublishedFileId);
-                    ItemCreated?.Invoke(publishResult.PublishedFileId);
                     return new WorkshopUploadResult
                     {
                         PublishedFileId = publishResult.PublishedFileId,
@@ -681,18 +688,19 @@ namespace KleiWorkshopUploader
                 Require(Native.SteamAPI_ISteamRemoteStorage_UpdatePublishedFileVisibility(steamRemoteStorage, updateHandle, item.Visibility), "UpdatePublishedFileVisibility");
                 log("单机版上传忽略更新说明。");
                 log("正在提交单机版工坊更新...");
-                ulong commitCall = Native.SteamAPI_ISteamRemoteStorage_CommitPublishedFileUpdate(steamRemoteStorage, updateHandle);
+                ulong commitCall = Submission.Dispatch("CommitPublishedFileUpdate", () =>
+                    Native.SteamAPI_ISteamRemoteStorage_CommitPublishedFileUpdate(steamRemoteStorage, updateHandle));
                 RemoteStorageUpdatePublishedFileResult updateResult;
                 try
                 {
-                    updateResult = WaitForCallResult<RemoteStorageUpdatePublishedFileResult>(
+                    updateResult = Submission.Await(() => WaitForCallResult<RemoteStorageUpdatePublishedFileResult>(
                         steamUtils,
                         commitCall,
                         RemoteStorageUpdatePublishedFileResultCallback,
                         "CommitPublishedFileUpdate",
                         0,
                         IntPtr.Zero,
-                        log);
+                        log), result => result.Result == 1);
                 }
                 catch (InvalidOperationException ex)
                 {
@@ -906,7 +914,7 @@ namespace KleiWorkshopUploader
                 || message.IndexOf("Busy", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
-        private static RemoteStoragePublishFileResult RemoteStoragePublishWorkshopFile(
+        private RemoteStoragePublishFileResult RemoteStoragePublishWorkshopFile(
             IntPtr steamUtils,
             IntPtr steamRemoteStorage,
             string remoteContentName,
@@ -930,7 +938,7 @@ namespace KleiWorkshopUploader
             return result;
         }
 
-        private static RemoteStoragePublishFileResult RemoteStoragePublishWorkshopFileWithTags(
+        private RemoteStoragePublishFileResult RemoteStoragePublishWorkshopFileWithTags(
             IntPtr steamUtils,
             IntPtr steamRemoteStorage,
             string remoteContentName,
@@ -945,7 +953,8 @@ namespace KleiWorkshopUploader
             IntPtr descriptionPtr = StringToUtf8(item.Description ?? "");
             try
             {
-                ulong publishCall = Native.SteamAPI_ISteamRemoteStorage_PublishWorkshopFile(
+                SteamParamStringArray submittedTags = tagArray;
+                ulong publishCall = Submission.Dispatch("PublishWorkshopFile", () => Native.SteamAPI_ISteamRemoteStorage_PublishWorkshopFile(
                     steamRemoteStorage,
                     contentPtr,
                     previewPtr,
@@ -953,16 +962,17 @@ namespace KleiWorkshopUploader
                     titlePtr,
                     descriptionPtr,
                     item.Visibility,
-                    ref tagArray,
-                    0);
-                return WaitForCallResult<RemoteStoragePublishFileResult>(
+                    ref submittedTags,
+                    0));
+                return Submission.Await(() => WaitForCallResult<RemoteStoragePublishFileResult>(
                     steamUtils,
                     publishCall,
                     RemoteStoragePublishFileResultCallback,
                     "PublishWorkshopFile",
                     0,
                     IntPtr.Zero,
-                    log);
+                    log), result => result.Result == 1 && result.PublishedFileId != 0,
+                    result => { if (result.PublishedFileId != 0) ItemCreated?.Invoke(result.PublishedFileId); });
             }
             finally
             {
@@ -1572,18 +1582,9 @@ namespace KleiWorkshopUploader
                 }
             }
 
-            string tags = queryTags;
-            bool tagsLoaded = tags != null;
-            if (!tagsLoaded)
-            {
-                tags = Utf8String(details.Tags);
-                tagsLoaded = !String.IsNullOrWhiteSpace(tags);
-            }
-            if (tagsLoaded && (!String.IsNullOrWhiteSpace(tags) || !item.TagsLoaded))
-            {
-                item.Tags = tags;
-                item.TagsLoaded = true;
-            }
+            // 详情中的固定长度 Tags 字段不能证明逐条读取完整；失败不得降级为它。
+            // 同一轮任一语言读取失败/结果冲突，整轮标为未知；需一次新的完整查询。
+            WorkshopTagSafety.MergeRead(item, queryTags);
 
             string metadataVersion = ReadVersionFromMetadata(metadata);
             if (!String.IsNullOrWhiteSpace(metadataVersion))
@@ -1673,14 +1674,13 @@ namespace KleiWorkshopUploader
                 return null;
             }
 
-            var tags = new List<string>();
-            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             IntPtr buffer = Marshal.AllocHGlobal(TagBufferSize);
             try
             {
-                for (uint tagIndex = 0; tagIndex < tagCount; tagIndex++)
+                return WorkshopTagSafety.ReadComplete(tagCount, tagIndex =>
                 {
-                    Marshal.WriteByte(buffer, 0);
+                    byte[] bytes = new byte[TagBufferSize];
+                    Marshal.Copy(bytes, 0, buffer, bytes.Length);
                     bool ok;
                     try
                     {
@@ -1692,24 +1692,22 @@ namespace KleiWorkshopUploader
                     }
                     if (!ok)
                     {
-                        continue;
+                        return null;
                     }
-
-                    string tag = PtrToUtf8String(buffer, TagBufferSize).Trim();
-                    if (tag.Length == 0 || seen.Contains(tag))
+                    Marshal.Copy(buffer, bytes, 0, bytes.Length);
+                    int length = Array.IndexOf(bytes, (byte)0);
+                    if (length < 0 || length >= TagBufferSize - 1) return null;
+                    try
                     {
-                        continue;
+                        return new UTF8Encoding(false, true).GetString(bytes, 0, length);
                     }
-
-                    seen.Add(tag);
-                    tags.Add(tag);
-                }
+                    catch (DecoderFallbackException) { return null; }
+                });
             }
             finally
             {
                 Marshal.FreeHGlobal(buffer);
             }
-            return String.Join(", ", tags.ToArray());
         }
 
         private static string ReadVersionFromMetadata(string metadata)

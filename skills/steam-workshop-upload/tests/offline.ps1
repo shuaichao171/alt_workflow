@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([Parameter(Mandatory = $true)][string]$Workspace)
+param([Parameter(Mandatory = $true)][string]$Workspace, [string]$ExecutablePath)
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
@@ -74,11 +74,17 @@ $script:job = [ordered]@{
     source_directory = '../..'; include = @('**'); exclude = @('docs/**', '**/*.bak')
 }
 Save-Job
-$entry = Join-Path $workflowRoot 'scripts\workshop.ps1'
-$shellExecutable = (Get-Process -Id $PID).Path
-$buildOutput = & $shellExecutable -NoProfile -File $entry plan $configPath 2>&1
-if ($LASTEXITCODE -ne 0) { throw ($buildOutput -join [Environment]::NewLine) }
-$script:executable = Join-Path $jobDirectory '_workshop_tool\source\bin\Release\net10.0\win-x86\publish\WorkshopUpload.exe'
+if ($ExecutablePath) {
+    # 已构建的离线测试宿主可阻断所有原生 DLL 调用；生产 x86 构建入口保持不变。
+    $script:executable = (Resolve-Path -LiteralPath $ExecutablePath).Path
+    Run-Cli 'plan'
+} else {
+    $entry = Join-Path $workflowRoot 'scripts\workshop.ps1'
+    $shellExecutable = (Get-Process -Id $PID).Path
+    $buildOutput = & $shellExecutable -NoProfile -File $entry plan $configPath 2>&1
+    if ($LASTEXITCODE -ne 0) { throw ($buildOutput -join [Environment]::NewLine) }
+    $script:executable = Join-Path $jobDirectory '_workshop_tool\source\bin\Release\net10.0\win-x86\publish\WorkshopUpload.exe'
+}
 $plan = Read-Plan
 $paths = @($plan.files | ForEach-Object { $_.path })
 Assert-That ($plan.version -eq '1.1') 'modinfo parsing must ignore comments and nested tables.'
@@ -266,6 +272,28 @@ Write-Fixture 'scripts/sub/中文.lua' '-- script'
 Save-Job
 Run-Cli 'plan'
 Run-Cli 'check'
+
+# 有效 create 计划 + 旧 submitted=false 回执仍必须阻止重复创建，不能靠原生加载失败凑通过。
+foreach ($appId in @(322330, 219740)) {
+    $script:job = [ordered]@{
+        operation = 'create'; app_id = $appId; workshop_id = '0'; source_directory = '../..'
+        include = @('**'); exclude = @('docs/**', '**/*.bak')
+        update_content = $true; update_preview = $true; update_metadata = $true
+        preview_file = '../../filtered.png'; title = 'Offline create guard fixture'; tags = @('item')
+        upload_authorization = @{ decision = 'authorized'; operation = 'create'; app_id = $appId; workshop_id = '0'; user_request = 'Synthetic offline create guard test. Never submit to Steam.' }
+    }
+    Save-Job
+    Run-Cli 'plan'
+    Run-Cli 'check'
+    $receiptPath = [IO.Path]::ChangeExtension($configPath, '.result.json')
+    $oldReceipt = '{"status":"failed_or_uncertain","submitted":false,"workshop_id":"0"}'
+    [IO.File]::WriteAllText($receiptPath, $oldReceipt, [Text.UTF8Encoding]::new($false))
+    Run-Cli 'upload' 1
+    $guardLog = Get-Content -LiteralPath (Join-Path $testRoot 'upload.log') -Raw -Encoding UTF8
+    Assert-That ($guardLog -match '已有执行回执' -and $guardLog -match 'unknown') 'Valid create with a legacy false receipt must stop at the receipt guard.'
+    Assert-That ($guardLog -notmatch 'OFFLINE_TEST|steam_api.dll|Steam 客户端') 'Create receipt guard must run before any Steam/native setup.'
+    Assert-That ((Get-Content -LiteralPath $receiptPath -Raw -Encoding UTF8) -eq $oldReceipt) 'Rejected create must retain the old receipt unchanged.'
+}
 
 Write-Host "PASS: $checks invariant checks, plus source/config/payload tamper and invalid-job rejection."
 Write-Host "Artifacts: $testRoot"

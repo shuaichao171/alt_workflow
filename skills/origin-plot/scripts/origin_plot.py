@@ -6,9 +6,10 @@
 
 spec.json 结构见 skills/origin-plot/SKILL.md 与 examples/。数据可内联 x/y，也可引用 xlsx/csv 的列。
 """
-import argparse, copy, csv, json, os, shutil, sys, time
+import argparse, copy, csv, json, os, sys
+from pathlib import Path
+from _run_artifacts import RunArtifacts, execute_command, require_com, safe_name
 
-sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
 
@@ -99,18 +100,18 @@ def compose_grid(spec, out_dir, st):
     return fn
 
 
-def main():
+def main(argv=None, dispatch=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('spec')
     ap.add_argument('--out', help='输出目录（默认取 spec 的 out_dir，否则为 spec 所在目录）')
     ap.add_argument('--no-opju', action='store_true')
     ap.add_argument('--grid', action='store_true', help='多 panel 时额外输出拼版预览图')
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     spec_path = os.path.abspath(a.spec)
     base = os.path.dirname(spec_path)
-    spec = json.load(open(spec_path, encoding='utf-8'))
-    style = json.load(open(os.path.join(SKILL, 'style.json'), encoding='utf-8'))
+    spec = json.loads(Path(spec_path).read_text(encoding='utf-8'))
+    style = json.loads((Path(SKILL) / 'style.json').read_text(encoding='utf-8'))
     style = {k: v for k, v in style.items() if not k.startswith('_')}
     spec['style'] = deep_merge(style, spec.get('style'))
     if a.out:
@@ -119,38 +120,66 @@ def main():
         out_dir = os.path.abspath(os.path.join(base, spec.get('out_dir') or '.'))
     os.makedirs(out_dir, exist_ok=True)
     spec['out_dir'] = out_dir.replace('\\', '/')
-    for p in spec['panels']:
-        p['series'] = [resolve_series(s, base) for s in p['series']]
-
-    tmp = os.path.join(out_dir, '_origin_tmp')
-    os.makedirs(tmp, exist_ok=True)
-    rs = os.path.join(tmp, 'spec_resolved.json')
-    json.dump(spec, open(rs, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    inner = open(os.path.join(HERE, '_inner_plot.py'), encoding='utf-8').read().replace('@@SPEC@@', rs.replace('\\', '/'))
-    inner_path = os.path.join(tmp, '_inner_plot_run.py')
-    open(inner_path, 'w', encoding='utf-8').write(inner)
-
-    import win32com.client as wc
-    app = wc.Dispatch('Origin.Application')   # 新开一个 Origin 实例，不会接管用户已打开的 Origin
-    app.Visible = 0
+    run = RunArtifacts(out_dir)
+    app = None
+    expected = []
     try:
-        app.NewProject()
-        ok = app.Execute('run -pyf "%s";' % inner_path.replace('\\', '/'))
-        opju = os.path.join(out_dir, spec['name'] + '.opju')
+        safe_name(spec['name'])
+        if not spec.get('panels'):
+            raise ValueError('panels 不能为空')
+        for panel in spec['panels']:
+            panel['series'] = [resolve_series(s, base) for s in panel['series']]
+            if len(spec['panels']) > 1:
+                safe_name(panel['name'])
+            expected.append(spec['name'] + ('_' + panel['name'] if len(spec['panels']) > 1 else '') + '.png')
+        if len(set(expected)) != len(expected):
+            raise ValueError('panel 输出名称重复')
+        spec['out_dir'] = str(run.artifacts).replace('\\', '/')
+        rs = run.root / 'spec_resolved.json'
+        with rs.open('w', encoding='utf-8') as stream:
+            json.dump(spec, stream, ensure_ascii=False, indent=1)
+        inner_path = run.render(Path(HERE) / '_inner_plot.py', SPEC=str(rs))
+        if dispatch is None:
+            import win32com.client as wc
+            dispatch = wc.Dispatch
+        app = dispatch('Origin.Application')
+        app.Visible = 0
+        require_com(app.NewProject(), 'NewProject')
+        require_com(app.Execute(execute_command(inner_path)), 'Execute')
+        actual = run.check_status()
+        if set(actual) != set(expected):
+            raise RuntimeError('inner 完成清单与预期 PNG 不一致')
+        run.validate(expected)
         if not a.no_opju and spec['style']['export'].get('save_opju', True):
-            app.Save(opju)
+            opju = spec['name'] + '.opju'
+            require_com(app.Save(str(run.artifacts / opju)), 'Save')
+            expected.append(opju)
+    except Exception:
+        run.record_exception('画图失败')
     finally:
-        app.Exit()
-    log = open(rs + '.log', encoding='utf-8').read() if os.path.exists(rs + '.log') else '（无日志）'
-    print('Origin 执行:', ok)
-    print(log)
-    if a.grid and len(spec['panels']) > 1:
-        print('拼版预览:', compose_grid(spec, out_dir, spec['style']))
-    if 'Traceback' in log or 'FAIL' in log:
-        print('！有失败的步骤，详见上方日志；中间文件保留在', tmp)
-        sys.exit(1)
-    shutil.rmtree(tmp, ignore_errors=True)
+        if app is not None:
+            try:
+                require_com(app.Exit(), 'Exit')
+            except Exception:
+                run.record_exception('关闭本次 Origin 实例失败')
+    if not run.errors:
+        try:
+            if a.grid and len(spec['panels']) > 1:
+                grid = compose_grid(spec, str(run.artifacts), spec['style'])
+                expected.append(Path(grid).name)
+            run.publish(expected, 'origin_plot_result.json')
+        except Exception:
+            run.record_exception('产物核验或交付失败')
+    if not run.errors:
+        log_path = run.root / 'spec_resolved.json.log'
+        if log_path.is_file():
+            print(log_path.read_text(encoding='utf-8'))
+        for name in expected:
+            print('本次产物:', run.out / name)
+    return run.finish(not run.errors)
 
 
 if __name__ == '__main__':
-    main()
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    sys.exit(main())

@@ -2,9 +2,13 @@
 # 兼容 Origin 2021 的 originpro：没有 op.pages()、GLayer 没有 lt_exec，样式一律用 LabTalk 设置。
 import originpro as op, json, math, re, traceback
 
-SPEC_PATH = '@@SPEC@@'
+SPEC_PATH = @@SPEC@@
+RUN_ID = @@RUN_ID@@
+STATUS_PATH = @@STATUS@@
 BS = chr(92)  # 反斜杠；避免 shell/heredoc 吞掉 \f 之类的转义
 log = []
+artifacts = []
+failed = False
 
 CONNECT = {'spline': 9, 'straight': 1, 'bspline': 8, 'none': 0}
 PTYPE = {'line_symbol': 202, 'line': 200, 'scatter': 201, 'column': 203}
@@ -158,7 +162,8 @@ def fit_legend(p, pts, box, pos, auto, rng, ax):
 
 
 try:
-    spec = json.load(open(SPEC_PATH, encoding='utf-8'))
+    with open(SPEC_PATH, encoding='utf-8') as spec_file:
+        spec = json.load(spec_file)
     st = spec['style']
     out = spec['out_dir']
     wks = op.new_sheet('w', lname=spec['name'] + '_data')
@@ -255,7 +260,13 @@ try:
         # 5. 导出
         fn = spec['name'] + ('_' + p['name'] if len(spec['panels']) > 1 else '') + '.png'
         gp.save_fig(out + '/' + fn, width=st['export']['png_width'])
+        artifacts.append(fn)
         log.append('PNG: ' + fn)
 except Exception:
+    failed = True
     log.append(traceback.format_exc())
-open(SPEC_PATH + '.log', 'w', encoding='utf-8').write(chr(10).join(log))
+with open(SPEC_PATH + '.log', 'w', encoding='utf-8') as log_file:
+    log_file.write(chr(10).join(log))
+with open(STATUS_PATH, 'w', encoding='utf-8') as status_file:
+    json.dump({'run_id': RUN_ID, 'status': 'failed' if failed or any(s.startswith('FAIL:') for s in log) else 'completed',
+               'artifacts': artifacts, 'log': log}, status_file, ensure_ascii=False)

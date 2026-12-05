@@ -21,8 +21,8 @@
   - 实测（2026-11-07）：连续上传三个单机模组时，第三个对固定文件名 `mod_publish_data_file.zip` 的 FileShare 一直返回 Busy（偶尔是 NotLoggedOn），重启 Steam、等几分钟都没用。改用唯一文件名后一次就成功了。
   - 同一次上传里，`CommitPublishedFileUpdate` 回调被标记为失败，但二次检查确认已经提交成功。所以回调失败不等于没提交，以回查结果为准。
   - 单机只改可见性（私有→公开，2026-11-08 沃特）：工具要求至少开一个更新项，只能连同不变的标题简介一起提交；内容没变时工坊更新时间不推进，工具报“未能确认生效”并退出 1，但 `list` 回查 `visibility` 已经变成 0。这种情况用 `list` 核对可见性，不要重复提交。
-  - 遇到不能换名重试的失败时，先看 `job.result.json` 的 `submitted`：为 false 才说明还没提交。
-  - 实测（2026-11-09，连续更新五个单机模组）：20 MB 的包在 FileShare 返回 `Timeout`。查 `Steam/logs/cloud_log.txt` 的 `[AppID 245850]` 行，原因是 UGC 的 HTTP 上传（`steamugcquincy.blob.core.windows.net`）60 秒超时，当时上行约 210 KB/s。之后 Steam 会自动重新同步这个文件，同步期间所有上传的 `FileWrite` 都直接失败（看起来像配额满了，其实不是）。处理方法：确认 `submitted=false`，用 `inspect` 确认工坊版本没变，等 cloud_log 出现 `Upload complete` 后再逐个重试，不要并发或连续重试；这次重试后两个都成功了。
+  - 判断是否进入工坊发布边界应看 schema 2 的 `submission_state`，并检查 `previous_receipt`。只有**本次** `not_started` 说明本次尚未调用创建/提交接口；旧版本的 `submitted=false` 写入时机太晚，不能提供此证明。`unknown` / `request_sent` 都先回查，不能直接重发。
+  - 历史实测（2026-11-09，连续更新五个单机模组）：20 MB 的包在 FileShare 返回 `Timeout`。查 `Steam/logs/cloud_log.txt` 的 `[AppID 245850]` 行，原因是 UGC 的 HTTP 上传（`steamugcquincy.blob.core.windows.net`）60 秒超时，当时上行约 210 KB/s。之后 Steam 会自动重新同步这个文件，同步期间所有上传的 `FileWrite` 都直接失败（看起来像配额满了，其实不是）。当时在 `inspect` 确认版本没变、cloud_log 出现 `Upload complete` 后逐个重试成功。该案例中的旧 `submitted=false` 不能独立证明未提交；当前应结合新回执的阶段、完整历史与实际回查判断，不并发或连续重试。
   - 从 Git Bash 调 `powershell`（5.x）运行 `workshop.ps1` 会被执行策略拦截；用 pwsh 7 运行。
 
 ## 文件规则
@@ -38,11 +38,13 @@
 
 - 所有工坊写入必须有本次任务中用户明确的上传指令；开发、打包、查 ID 或仅确认 ID 不算。执行入口先检查独立 upload_authorization（缺少或不匹配返回 `5`），再检查列表目标确认；force 均不绕过。JSON 记录不能证明真实意图，AI 必须核实原始对话及条件。
 - 上传前确认游戏、物品 ID、版本、实际文件与更新开关；更新时尽量保留已有标题简介、封面、可见性和普通 Tags。
+- Tags 的逐条读取有任何失败即为未知，不把固定长度的详情 Tags 字符串当完整后备；同轮双语失败或冲突也不会被另一成功结果掩盖。自动合并前必须完整，显式替换时由任务提供完整数组；原生上传核心另设标签准备标记，未经完整性处理不能覆盖。
 - `modinfo.lua` 仅静态读取字符串和布尔字面量，不执行 Lua。计算或引用变量的版本需由 AI 核实后在任务里显式提供；显式版本不得与可读字面版本冲突。
 - Steam 预览图控制在 1 MiB 内，且只在要求更新封面时提交；封面可以独立于模组内容过滤规则。
 - 需要找 ID 时，`list` 读取当前账号已发布列表（分页、双语、去重），按名称给出候选；列表取得的目标必须得到本次任务的用户明确确认。提交后回查直接按物品 ID 查询，检查更新时间推进、版本、可见性与预期 Tags，最多查三次，不重复读取完整列表。
 - 若 Steam 要求接受法律协议，或提交后查不到新版本，应报告待确认状态；查询重试和重复上传是不同操作。新建得到 ID 后先落回执，避免因为后续失败重复创建。
 - 失败后保留任务 JSON、计划、快照、日志和回执；无需重新填写标题简介或更新说明。
+- 四个发布边界（联机 CreateItem/SubmitItemUpdate，单机 PublishWorkshopFile/CommitPublishedFileUpdate）在调用前先写 `unknown`，取得有效句柄后写 `request_sent`；等待超时、回调读取/结果失败不会退回 `not_started`。已知新建 ID 会先保存，即使后续内容提交失败也保留。FileWrite/FileShare 是准备阶段，不是工坊发布；准备失败时本次可为 `not_started`，但并不表示没有任何 Steam Cloud 写入。
 
 ## 本次验证范围
 
@@ -53,3 +55,11 @@
 ```powershell
 & "$workflowRoot/skills/steam-workshop-upload/tests/offline.ps1" -Workspace $testWorkspace
 ```
+
+发布状态和 Tags 保护的离线回归使用相同 C# 源码的 AnyCPU 测试宿主，并阻断所有原生 DLL 加载。只使用已安装的 .NET 10 SDK 与本地缓存，NuGet 包源为空；不会登录、查询或提交 Steam：
+
+```powershell
+& "$workflowRoot/skills/steam-workshop-upload/tests/logic.ps1" -Workspace $testWorkspace
+```
+
+该入口还运行既有 CLI 离线用例；它不代替原版 x86 构建、Steam ABI、实际回调及工坊回查验证。`confirmed` 的复查范围仍限当前实现，不等于逐项确认全部元数据变更。

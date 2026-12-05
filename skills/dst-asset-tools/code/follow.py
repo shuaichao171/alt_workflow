@@ -99,6 +99,8 @@ def follow_symbol(target_anim, child_anim, *, symbol, layer=None, frame_pattern=
                   symbol_names=None, layer_names=None):
     """把 child_anim 的内容复制进 target_anim 并跟随锚点（返回新帧列表；不修改输入）。
 
+    返回帧、元素、事件及其可变扩展字段独立于两份输入，也不在输出帧之间共享。
+
     alignment: 'unaligned' | 'relength_child' | 'relength_target'
     """
     if alignment not in ('unaligned', 'relength_child', 'relength_target'):
@@ -170,12 +172,12 @@ def _resampled(child_anim, n, i):
 
 def _copy_frame(f):
     import copy
-    return copy.copy(f)
+    return copy.deepcopy(f)
 
 
 def _el_like(e, m, z):
     import copy
-    ne = copy.copy(e)
+    ne = copy.deepcopy(e)
     ne.a, ne.b, ne.c, ne.d, ne.tx, ne.ty = m
     ne.z = z
     return ne

@@ -19,12 +19,12 @@
 | 动画 ZIP → SCML + PNG（内置反编译） | `tools/decompile_anim.py` | `python tools/decompile_anim.py animation.zip 新目录 [--build-zip build.zip] [--missing-images placeholder] [--json]` |
 | SCML + PNG → 动画 ZIP（内置编译） | `tools/compile_anim.py` | `python tools/compile_anim.py project.scml 新文件.zip [--size-limit 2048] [--format dxt5\|rgba] [--no-mips] [--json]` |
 | SCML ↔ ZIP 统一入口 | `tools/scml_convert.py` | `scml2zip in.scml new.zip [--build 名称]` / `zip2scml in.zip 新目录 [--name SCML文件名]`，各子命令支持 `--help` |
-| 碰撞盒重算（纯几何 C' 公式） | `tools/collision_calc.py` | `python tools/collision_calc.py anim.bin build.bin [--apply]`（f0 与应用逐位一致） |
+| 碰撞盒重算（纯几何 C' 公式） | `tools/collision_calc.py` | `python tools/collision_calc.py anim.bin build.bin [--apply] [--anim NAME]`，按动画变体输出 |
 | 图集打包（shelf 装箱） | `tools/atlas_pack.py` | `python tools/atlas_pack.py PNG目录 输出前缀 [--size 2048] [--gap 0]` |
 | .fsb 音库提取 | `tools/fsb_extract.py` | 自动按格式出 .ogg/.wav/.mp3；`--list` 仅列清单 |
 | .fev 声音工程解析 | `tools/fev_extract.py` | `--fdp out.fdp` 生成 FMOD Designer 骨架 XML |
 | 资源名提取 | `tools/search_names.py` | `python tools/search_names.py scripts.zip out.json`（约 2130 prefab / 2046 build / 1399 bank） |
-| follow / anti_follow 矩阵算法 | `code/follow.py` | 见模块 docstring（与应用运行时逐位一致） |
+| follow / anti_follow 矩阵算法 | `code/follow.py` | 见模块 docstring；`follow_symbol` 返回独立帧，`anti_follow` 原地修改 |
 
 ## 直用模块 API
 
@@ -56,6 +56,12 @@ png_bytes = pngio.encode_png_bytes(w, h, rgba)
 - `Build.alphaverts` 是打包的 24 字节 blob，需 `struct.unpack('<6f', v)`
 - `AnimBin.hashtab_present` / `Build.hashtab_present` 记录原文件是否带尾部名称表计数（含显式空表）；解析后清空 `hash_table` 仍保留计数字段，新对象默认不写空表。
 - `scml.parse_scml` 是低层 XML bytes/str 解析器，不接文件路径；文件入口用 `compile_scml(path)`。旧本地 `Document(symbols,banks)` / `parse_package` / `write_scml` API 不再混入该模块，避免两套同名模型互相误用。
+
+**碰撞与跟随的接口约定（2026-12-05 修复）**：
+
+- `collision_calc.calc` / CLI 的 JSON 为按 ANIM 原始索引排列的列表，每项包含 `index`、`name`、`root_hash`、`facing`、`quads`，替代旧的动画名字典。同名不同变体分别保留；`--anim NAME` 按完整字面名筛选，预览和 `--apply` 使用同一范围。
+- 符号帧按 `num <= frame < num + duration` 唯一匹配；缺符号、缺帧或区间重叠拒绝写入。空元素/无顶点帧输出 `null` 并保留原包围盒。`--apply` 全部算完并重新解析后原子替换输入，普通保存失败不会截断原文件；不提供外部并发修改的文件系统事务。
+- `follow_symbol` 复制帧、元素、事件及可变扩展字段，重复调用不会累积改动输入，输出可独立编辑。合成回归覆盖输入共享、重采样、多锚点和异常中断；这不扩大其他矩阵选项的验证范围。
 
 ## 内置动画反编译
 
