@@ -31,7 +31,7 @@ python scripts/call_agent.py --doctor      # 环境自检：Python、Pillow、pr
 
 | 类型 | 说明 | 需要 |
 | --- | --- | --- |
-| `codex_image` | `codex exec` 调用 Codex 内置生图工具，从 `generated_images` 取回图片 | 已登录 Codex CLI |
+| `codex_image` | `codex exec` 调用内置生图工具，只接收本次独占目录中的显式导出；不扫描共享缓存 | 已登录 Codex CLI |
 | `codex_text` | `codex exec` 只读模式，返回 Codex 的最终回复 | 已登录 Codex CLI |
 | `openai_images` | OpenAI 兼容 `/images/generations`、`/images/edits` | `private/secrets.json` 条目 |
 | `openai_chat` | OpenAI 兼容 `/chat/completions`，图片以 base64 传入 | `private/secrets.json` 条目 |

@@ -1,6 +1,6 @@
 """Codex CLI 后端：走用户已登录的 ChatGPT / Codex 账号额度，不需要 API 密钥。
 
-- codex_image：让 Codex 用内置生图工具出图，再从 generated_images 目录取回。
+- codex_image：让 Codex 用内置生图工具出图，只接收本次独占目录中的显式导出。
 - codex_text ：把图片和问题交给 Codex，返回它的最终回复（识图、问答）。
 
 提示词通过 stdin 传入，避免 Windows 命令行转义问题。不读取 ~/.codex 下的登录凭据。
@@ -8,19 +8,20 @@
 import contextlib
 import os
 import shutil
+import stat
 import subprocess
 import time
+import uuid
 from pathlib import Path
 
-from .common import OUTPUT_DIR, BackendError, copy_outputs, images_newer_than
+from .common import OUTPUT_DIR, BackendError, output_name
 
-DEFAULT_GEN_DIR = "~/.codex/generated_images"
 IMAGE_LOCK = OUTPUT_DIR / "_runs" / ".codex_image.lock"
 
 
 @contextlib.contextmanager
 def _image_lock(timeout):
-    """codex_image 按修改时间从共享的 generated_images 取图，并发运行会拿到彼此的图，所以串行执行。
+    """本脚本的生图调用排队，避免同时占用多个生图任务；产物归属另由独占目录保证。
     超过 timeout+60 秒未释放的锁视为上次异常退出留下的，直接接管。"""
     IMAGE_LOCK.parent.mkdir(parents=True, exist_ok=True)
     deadline = time.time() + timeout
@@ -73,8 +74,8 @@ def check(cfg, ctx):
     return f"Codex CLI 未登录或不可用：{first}"
 
 
-def _run(cfg, ctx, prompt, sandbox, backend):
-    run_dir = ctx.run_dir(backend)
+def _run(cfg, ctx, prompt, sandbox, backend, *, run_dir=None):
+    run_dir = run_dir if run_dir is not None else ctx.run_dir(backend)
     last_msg = run_dir / "last_message.txt"
     cmd = [_exe(cfg), "exec", "--skip-git-repo-check", "-s", sandbox, "-C", str(run_dir)]
     if cfg.get("model"):
@@ -93,10 +94,58 @@ def _run(cfg, ctx, prompt, sandbox, backend):
     (run_dir / "codex_stdout.txt").write_text(proc.stdout or "", encoding="utf-8")
     (run_dir / "codex_stderr.txt").write_text(proc.stderr or "", encoding="utf-8")
     reply = last_msg.read_text(encoding="utf-8", errors="replace").strip() if last_msg.exists() else ""
-    if proc.returncode != 0 and not reply:
+    if proc.returncode != 0 and (backend == "codex_image" or not reply):
         tail = (proc.stderr or proc.stdout or "").strip()[-800:]
         raise BackendError(f"codex 退出码 {proc.returncode}: {tail}")
     return run_dir, reply, None
+
+
+def _image_delivery(run_dir):
+    """原子创建本次私有交付目录，不从共享缓存或最终回复文本推测文件归属。"""
+    delivery = run_dir / ("image_delivery_" + uuid.uuid4().hex)
+    delivery.mkdir(exist_ok=False)
+    target = delivery / "image.png"
+    instruction = (
+        "\n\nDelivery requirements:\n"
+        "After generating the image, export or copy ONLY the image produced by this tool call to:\n"
+        + str(target.resolve()) + "\n"
+        "Use the exact artifact returned by your image-generation tool. Do not search a shared image "
+        "directory or select images by modification time. Do not copy an input/reference image as output. "
+        "The delivery must be a regular, nonempty PNG file, not a symbolic link or junction. "
+        "You may write that delivery file; leave other existing files unchanged. "
+        "If generation or export is unavailable, report failure and leave the delivery path absent."
+    )
+    return target, instruction
+
+
+def _check_delivery(target, run_dir):
+    # 检查交付文件和本次目录，拒绝把链接到共享缓存的文件误当作独占产物。
+    for path in (target, target.parent, run_dir):
+        try:
+            info = path.lstat()
+        except OSError:
+            raise BackendError("Codex 没有交付可读取的本次图片；不从共享目录选择替代图片") from None
+        if (stat.S_ISLNK(info.st_mode)
+                or getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)):
+            raise BackendError("本次图片交付路径是链接或重解析点，无法确认归属")
+        if path == target and (not stat.S_ISREG(info.st_mode) or not info.st_size or info.st_nlink != 1):
+            raise BackendError("本次图片必须是独立、非空的普通文件")
+    if target.resolve().parent != target.parent.resolve() or not target.resolve().is_relative_to(run_dir.resolve()):
+        raise BackendError("本次图片交付路径越出运行目录")
+    # PNG 签名只是格式预检；像素内容与观感仍由调用者的图片检查/复核负责。
+    with target.open("rb") as image:
+        if image.read(8) != b"\x89PNG\r\n\x1a\n":
+            raise BackendError("本次图片交付文件不是 PNG")
+
+
+def _copy_delivery(ctx, target):
+    # 即使两次调用同秒完成且提示词相同，交付到用户目录时也不覆盖前一任务。
+    name = output_name(ctx, 0, 1, ".png")
+    run_id = target.parent.name.removeprefix("image_delivery_")
+    destination = name.with_name(f"{name.stem}_{run_id}.png")
+    with target.open("rb") as source, destination.open("xb") as output:
+        shutil.copyfileobj(source, output)
+    return str(destination)
 
 
 def run_image(cfg, ctx):
@@ -106,18 +155,15 @@ def run_image(cfg, ctx):
     if ctx.transparent:
         prompt += "\n\n" + cfg.get("transparent_suffix", "Use a TRANSPARENT background.")
 
-    if ctx.dry_run:
-        return _run(cfg, ctx, prompt, cfg.get("sandbox", "workspace-write"), "codex_image")[2]
-
-    with _image_lock(ctx.timeout):
-        start = time.time() - 1
-        run_dir, reply, _ = _run(cfg, ctx, prompt, cfg.get("sandbox", "workspace-write"), "codex_image")
-        # Codex 沙盒在本机常报 apply deny-read ACLs、复制不出文件，所以直接去 generated_images 取新图
-        gen_dir = Path(os.path.expanduser(cfg.get("generated_images_dir", DEFAULT_GEN_DIR)))
-        found = images_newer_than(gen_dir, start) or images_newer_than(run_dir, start)
-        if not found:
-            raise BackendError(f"codex 未生成图片。回复：{reply[:500]}")
-        return {"files": copy_outputs(ctx, found), "text": reply, "run_dir": str(run_dir)}
+    with contextlib.nullcontext() if ctx.dry_run else _image_lock(ctx.timeout):
+        run_dir = ctx.run_dir("codex_image")
+        target, instruction = _image_delivery(run_dir)
+        run_dir, reply, dry = _run(cfg, ctx, prompt + instruction,
+                                  cfg.get("sandbox", "workspace-write"), "codex_image", run_dir=run_dir)
+        if dry:
+            return dry
+        _check_delivery(target, run_dir)
+        return {"files": [_copy_delivery(ctx, target)], "text": reply, "run_dir": str(run_dir)}
 
 
 def run_text(cfg, ctx):

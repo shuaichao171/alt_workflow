@@ -170,6 +170,12 @@ class KTex:
         # 翻转为底部向上
         rows = [src[y * w * 4:(y + 1) * w * 4] for y in range(h)]
         src = b''.join(reversed(rows))
+        if fmt == FORMAT_RGB888:
+            # RGB888 的顶层与 mip 下采样都使用紧密三通道数据，丢弃输入 alpha。
+            rgb = bytearray(w * h * 3)
+            for channel in range(3):
+                rgb[channel::3] = src[channel::4]
+            src = bytes(rgb)
         ww, hh = w, h
         while True:
             if fmt in FORMAT_UNCOMPRESSED:

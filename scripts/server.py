@@ -295,7 +295,18 @@ def cmd_ps(args) -> int:
 def cmd_health(args) -> int:
     _, entry = load_server(args.server)
     url = shlex.quote(f"http://127.0.0.1:{args.port}{args.path}")
-    res = remote(entry, f"curl -s -m {args.timeout} {url}")
+    # -w 在正文之后另起一行输出状态码；不依赖较新版本的 --fail-with-body。
+    res = remote(entry, f"curl -sS -m {args.timeout} -w '\\n%{{http_code}}' -- {url}")
+    if res.returncode == 0:
+        body, separator, status = (res.stdout or "").rpartition("\n")
+        if not separator or not re.fullmatch(r"[0-9]{3}", status):
+            res = subprocess.CompletedProcess(res.args, 1, res.stdout, "健康检查缺少可验证的 HTTP 状态码")
+        else:
+            ok = 200 <= int(status) < 300
+            error = res.stderr or ""
+            if not ok:
+                error += f"\n健康检查返回 HTTP {status}（要求 2xx）"
+            res = subprocess.CompletedProcess(res.args, 0 if ok else 1, body, error)
     return 0 if show(res, "健康检查") else 1
 
 
@@ -303,8 +314,9 @@ def cmd_logs(args) -> int:
     _, entry = load_server(args.server)
     cmd = f"docker logs --tail {args.tail}"
     if args.since:
-        cmd = f"docker logs --since {shlex.quote(args.since)}"
-    cmd += f" {shlex.quote(args.container)} 2>&1 | tail -{args.tail}"
+        cmd += f" --since {shlex.quote(args.since)}"
+    # Docker 自己限制行数；不接 tail 管道，以保留日志查询的失败退出码。
+    cmd += f" -- {shlex.quote(args.container)}"
     return 0 if show(remote(entry, cmd)) else 1
 
 
@@ -414,6 +426,184 @@ def cmd_backup(args) -> int:
     return 0 if ok else 1
 
 
+def push_paths(name: str, stamp: str, *, run_id: str | None = None,
+               local_tmp: Path | None = None, remote_tmp: str = "/tmp") -> dict:
+    """只计算路径，不写磁盘；包名不是隔离标识，每次调用的 UUID 才是。"""
+    import uuid
+    run_id = run_id or uuid.uuid4().hex
+    if not re.fullmatch(r"[a-f0-9]{32}", run_id):
+        raise ValueError("push run_id 必须是 32 位十六进制标识")
+    name = re.sub(r"[^a-z0-9._-]+", "-", name.lower()).strip(".-")[:48] or "push"
+    stamp = re.sub(r"[^a-zA-Z0-9._-]+", "-", stamp).strip(".-")[:32] or "src"
+    local_parent = local_tmp or Path(tempfile.gettempdir())
+    local = local_parent / f"altwf-push-{run_id}"
+    remote_root = f"{remote_tmp.rstrip('/')}/altwf-push-{run_id}"
+    filename = f"{name}-{stamp}-{run_id}.tgz"
+    return {"run_id": run_id, "local_parent": local_parent, "local_root": local, "tarball": local / filename,
+            "remote_root": remote_root, "remote_tarball": f"{remote_root}/{filename}",
+            "staging": f"{remote_root}/stage-{run_id}",
+            "snapshot": f"{remote_root}/before-{run_id}.tgz"}
+
+
+def push_remote_header(plan: dict) -> str:
+    return ("set -eu\numask 077\n" + "\n".join(
+        f"{key}={shlex.quote(str(plan[field]))}" for key, field in
+        (("RUN", "run_id"), ("R", "remote_root"), ("P", "remote_tarball"),
+         ("S", "staging"), ("SNAP", "snapshot"))) + "\n")
+
+
+def push_owned_check() -> str:
+    return '''[ ! -L "$R" ] && [ -d "$R" ] && [ ! -L "$R/owner" ] &&
+  [ "$(cat "$R/owner")" = "$RUN" ] || { echo 'ERROR: 推送目录不属于本次运行' >&2; exit 1; }
+'''
+
+
+def build_push_prepare(plan: dict) -> str:
+    body = push_remote_header(plan) + '''mkdir -- "$R"
+if ! (set -C; printf '%s\\n' "$RUN" > "$R/owner"); then
+  rmdir -- "$R" || :
+  exit 1
+fi
+'''
+    return "sh -c " + shlex.quote(body)
+
+
+def build_push_cleanup(plan: dict) -> str:
+    """只清本次有 owner 标记的临时路径；完整快照留供回滚。"""
+    body = push_remote_header(plan) + '''if [ ! -e "$R" ] && [ ! -L "$R" ]; then exit 0; fi
+''' + push_owned_check() + '''if ! mkdir -- "$R/applying"; then
+  echo 'ERROR: 本次远程同步仍在运行或异常中断，未清理其临时目录' >&2
+  exit 1
+fi
+owner_created=0
+remove_root=0
+finish_cleanup() {
+  rc=$?
+  trap - 0
+  if [ ! -L "$R/applying" ] && [ ! -L "$R/applying/cleanup-$RUN" ] && [ -d "$R/applying/cleanup-$RUN" ]; then
+    rmdir -- "$R/applying/cleanup-$RUN" && rmdir -- "$R/applying" || rc=1
+  elif [ "$owner_created" = 0 ] && [ ! -L "$R/applying" ]; then
+    rmdir -- "$R/applying" || rc=1
+  else
+    echo 'ERROR: 清理门的所有者已改变，未释放' >&2
+    rc=1
+  fi
+  if [ "$remove_root" = 1 ] && [ "$rc" = 0 ]; then rmdir -- "$R" || rc=1; fi
+  exit "$rc"
+}
+trap finish_cleanup 0
+trap 'exit 129' 1
+trap 'exit 130' 2
+trap 'exit 143' 15
+mkdir -- "$R/applying/cleanup-$RUN"
+owner_created=1
+rm -rf -- "$S"
+rm -f -- "$P"
+if [ -f "$R/snapshot.ready" ] && [ ! -L "$R/snapshot.ready" ] &&
+   [ "$(cat "$R/snapshot.ready")" = "$RUN" ]; then
+  printf 'SNAPSHOT_RETAINED: %s\\n' "$SNAP"
+else
+  rm -f -- "$SNAP" "$R/snapshot.ready" "$R/owner"
+  remove_root=1
+fi
+'''
+    return "sh -c " + shlex.quote(body)
+
+
+def build_push_apply(plan: dict, dest: str, excludes: list[str], *, rollback: bool = False) -> str:
+    """快照/同步和回滚共用同一目标锁；失败也只释放本次持有的锁。"""
+    rsync_ex = " ".join(f"--exclude={shlex.quote('/' + p)}" for p in excludes)
+    snap_ex = " ".join(f"--exclude={shlex.quote('./' + p)}" for p in excludes)
+    body = push_remote_header(plan) + push_owned_check()
+    body += "D=" + shlex.quote(dest) + "\n"
+    body += r'''
+command -v rsync >/dev/null || { echo 'ERROR: 服务器缺少 rsync' >&2; exit 4; }
+if [ ! -d "$D" ]; then mkdir -p -- "$D"; fi
+D=$(cd -P "$D" && pwd -P)
+LOCK="$D.altwf-push-lock"
+locked=0
+owner_created=0
+stage_created=0
+active_created=0
+active_owner_created=0
+finish() {
+  rc=$?
+  trap - 0
+  if [ "$stage_created" = 1 ]; then rm -rf -- "$S" || rc=1; fi
+  if [ "$active_created" = 1 ]; then
+    if [ ! -L "$R/applying" ] && [ ! -L "$R/applying/apply-$RUN" ] && [ -d "$R/applying/apply-$RUN" ]; then
+      rmdir -- "$R/applying/apply-$RUN" && rmdir -- "$R/applying" || rc=1
+    elif [ "$active_owner_created" = 0 ] && [ ! -L "$R/applying" ]; then
+      rmdir -- "$R/applying" || rc=1
+    else
+      echo 'ERROR: 同步门的所有者已改变，未释放' >&2
+      rc=1
+    fi
+  fi
+  if [ "$locked" = 1 ]; then
+    if [ ! -L "$LOCK" ] && [ ! -L "$LOCK/owner-$RUN" ] && [ -d "$LOCK/owner-$RUN" ]; then
+      rmdir -- "$LOCK/owner-$RUN" && rmdir -- "$LOCK" || rc=1
+    elif [ "$owner_created" = 0 ] && [ ! -L "$LOCK" ]; then
+      rmdir -- "$LOCK" || rc=1
+    else
+      echo 'ERROR: 锁的所有者已改变，未删除锁' >&2
+      rc=1
+    fi
+  fi
+  exit "$rc"
+}
+trap finish 0
+trap 'exit 129' 1
+trap 'exit 130' 2
+trap 'exit 143' 15
+if ! mkdir -- "$LOCK"; then
+  echo 'ERROR: 同一目标已有推送/回滚或残留锁；未同步，不自动抢锁' >&2
+  exit 75
+fi
+locked=1
+mkdir -- "$LOCK/owner-$RUN"
+owner_created=1
+mkdir -- "$R/applying"
+active_created=1
+mkdir -- "$R/applying/apply-$RUN"
+active_owner_created=1
+'''
+    body += push_owned_check()
+    if rollback:
+        body += '''[ ! -L "$R/snapshot.ready" ] && [ "$(cat "$R/snapshot.ready")" = "$RUN" ] || {
+  echo 'ERROR: 没有已完成的代码快照，不能回滚' >&2; exit 1;
+}
+S=$(mktemp -d "$R/rollback-$RUN-XXXXXXXX")
+stage_created=1
+tar xzf "$SNAP" -C "$S"
+'''
+    else:
+        body += f'''(set -C; tar czf - {snap_ex} -C "$D" . > "$SNAP")
+(set -C; printf '%s\\n' "$RUN" > "$R/snapshot.ready")
+printf 'SNAPSHOT_READY: %s\\n' "$SNAP"
+mkdir -- "$S"
+stage_created=1
+tar xzf "$P" -C "$S"
+'''
+    body += f'''rsync -a --delete {rsync_ex} "$S/" "$D/"
+printf 'SYNCED: %s\\n' "$D"
+'''
+    return "sh -c " + shlex.quote(body)
+
+
+def cleanup_push_local(plan: dict) -> None:
+    """Windows 删除前核验最终路径和重解析点，仅删除本次创建的目录。"""
+    import stat
+    root = plan["local_root"]
+    parent = plan["local_parent"].resolve()
+    info = root.lstat()
+    if (root.name != f"altwf-push-{plan['run_id']}" or root.parent.resolve() != parent
+            or root.resolve().parent != parent or stat.S_ISLNK(info.st_mode)
+            or getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)):
+        raise ValueError("本机临时目录边界或所有权已改变，拒绝删除")
+    shutil.rmtree(root)
+
+
 def cmd_push(args) -> int:
     server_name, entry = load_server(args.server)
     dest = check_remote_dest(fix_msys_path(args.dest), args.allow_shallow_dest)
@@ -421,58 +611,68 @@ def cmd_push(args) -> int:
     if not src.is_dir():
         die(f"--src 不是目录：{src}")
     excludes = list(DEFAULT_EXCLUDES) + list(args.exclude or [])
-    name = re.sub(r"[^a-z0-9._-]+", "-", (args.name or src.name).lower()).strip("-") or "push"
-    tarball = Path(tempfile.gettempdir()) / f"{name}-{args.stamp}.tgz"
-    staging = f"/tmp/{name}-push"
-    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    snapshot = f"/tmp/{name}-before-{stamp}.tgz"
     cleaned = [p[2:] if p.startswith("./") else p.lstrip("/") for p in excludes]
+    plan = push_paths(args.name or src.name, args.stamp)
+    tarball = plan["tarball"]
     tar_cmd = ["tar", "czf", str(tarball), "-C", str(src)]
     tar_cmd += [f"--exclude=./{p}" for p in cleaned]
     tar_cmd.append(".")
-    # 前导 / 把排除锚定在同步根目录；被排除的文件不会被 --delete 删掉
-    rsync_ex = " ".join(f"--exclude={shlex.quote('/' + p)}" for p in cleaned)
-    snap_ex = " ".join(f"--exclude={shlex.quote('./' + p)}" for p in cleaned)
-    q_dest, q_stage, q_tgz, q_snap = (shlex.quote(x) for x in (dest, staging, f"/tmp/{tarball.name}", snapshot))
-    rollback = (f"set -e; rm -rf {q_stage}; mkdir -p {q_stage}; tar xzf {q_snap} -C {q_stage}; "
-                f"rsync -a --delete {rsync_ex} {q_stage}/ {q_dest}/; rm -rf {q_stage}")
+    sync = build_push_apply(plan, dest, cleaned)
+    rollback = build_push_apply(plan, dest, cleaned, rollback=True)
 
     head("计划")
+    out(f"  运行 {plan['run_id']}")
     out(f"  本机 {src}")
     out(f"  目标 {target_label(entry)}:{dest}")
     out(f"  排除 {', '.join(excludes)}（服务器端同名文件保留不删）")
-    out(f"  快照 同步前把目标目录打包到 {snapshot}")
+    out(f"  快照 {plan['snapshot']}（只在 snapshot.ready 标记完成后可用）")
     if not args.yes:
         head(READ_ONLY_HINT)
         out("  1) " + " ".join(tar_cmd))
-        out(f"  2) scp  {tarball} → /tmp/{tarball.name}")
-        out(f"  3) ssh  tar czf {snapshot} -C {dest} . && 解包到 {staging} && "
-            f"rsync -a --delete {rsync_ex} {staging}/ {dest}/")
+        out(f"  2) 创建本次远程目录，再 scp → {plan['remote_tarball']}")
+        out(f"  3) 对规范化目标目录取独占锁 → 快照 → 同步；锁忙则失败，不等待或抢锁")
         return 0
 
-    head("1/3 打包")
-    if not show(run(tar_cmd), "tar"):
-        return 1
-    out(f"  → {tarball} ({tarball.stat().st_size} bytes)")
-
-    head("2/3 上传")
-    if not show(run(scp_cmd(entry) + [str(tarball), scp_target(entry, f"/tmp/{tarball.name}")]), "scp 上传"):
-        return 1
-
-    head("3/3 快照并同步到目标目录")
-    sync = (f"set -e; command -v rsync >/dev/null || {{ echo '服务器缺少 rsync' >&2; exit 4; }}; "
-            f"mkdir -p {q_dest}; tar czf {q_snap} {snap_ex} -C {q_dest} .; echo 'snapshot -> {snapshot}'; "
-            f"rm -rf {q_stage}; mkdir -p {q_stage}; tar xzf {q_tgz} -C {q_stage}; "
-            f"rsync -a --delete {rsync_ex} {q_stage}/ {q_dest}/; "
-            f"rm -rf {q_stage}; echo 'synced -> {dest}'")
-    if not show(remote(entry, sync), "rsync"):
-        return 1
-    out()
-    out("后续：跑安装脚本 → 重启容器 → 等 healthy → 验证（见 skills/server-ops/02-部署与更新.md）")
-    out("代码回滚命令（写进交付说明）：")
-    out(f"  python scripts/server.py --server {server_name} exec --yes -- {shlex.quote(rollback)}")
-    out(f"记得清理：本机 {tarball}、服务器 /tmp/{tarball.name}；确认无需回滚后删除 {snapshot}")
-    return 0
+    local_created = remote_attempted = remote_created = False
+    status = 1
+    try:
+        plan["local_root"].mkdir(mode=0o700)
+        local_created = True
+        head("1/3 打包")
+        if not show(run(tar_cmd), "tar"):
+            return 1
+        out(f"  → {tarball} ({tarball.stat().st_size} bytes)")
+        remote_attempted = True
+        if not show(remote(entry, build_push_prepare(plan)), "创建本次远程目录"):
+            return 1
+        remote_created = True
+        head("2/3 上传")
+        if not show(run(scp_cmd(entry) + [str(tarball), scp_target(entry, plan["remote_tarball"])]), "scp 上传"):
+            return 1
+        head("3/3 锁定目标、快照并同步")
+        status = 0 if show(remote(entry, sync), "rsync") else 1
+    finally:
+        if remote_created:
+            try:
+                if not show(remote(entry, build_push_cleanup(plan)), "清理本次远程临时文件"):
+                    status = 1
+                    out(f"本次远程目录可能残留，请核实：{plan['remote_root']}")
+            except (OSError, KeyboardInterrupt):
+                status = 1
+                out(f"未能确认远程清理，请核实：{plan['remote_root']}")
+            out("代码回滚命令（会校验完成标记并取得同一目标锁）：")
+            out(f"  python scripts/server.py --server {server_name} exec --yes -- {shlex.quote(rollback)}")
+        elif remote_attempted:
+            out(f"未确认创建本次远程目录，未自动删除；如有残留请核实：{plan['remote_root']}")
+        if local_created:
+            try:
+                cleanup_push_local(plan)
+            except (OSError, ValueError):
+                status = 1
+                out(f"未能安全清理本机临时目录，请核实：{plan['local_root']}")
+    if status == 0:
+        out("后续：安装/重启/验证；这些步骤不在 push 的同步锁内，见 02-部署与更新.md。")
+    return status
 
 
 # ---------------------------------------------------------------- 入口

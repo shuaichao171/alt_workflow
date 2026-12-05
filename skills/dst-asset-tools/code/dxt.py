@@ -76,7 +76,7 @@ def decode_bc1(data, w, h, out=None, convention='ktech'):
     for by in range(bh):
         for bx in range(bw):
             c0, c1 = struct.unpack_from('<HH', data, o); o += 4
-            pal, punch = pal_fn(c0, c1)
+            pal, four_colors = pal_fn(c0, c1)
             idx = struct.unpack_from('<I', data, o)[0]; o += 4
             for py in range(4):
                 for px in range(4):
@@ -84,8 +84,9 @@ def decode_bc1(data, w, h, out=None, convention='ktech'):
                     if x >= w or y >= h:
                         continue
                     k = py * 4 + px
-                    r, g, b = pal[(idx >> (2 * k)) & 3]
-                    a = 0 if (punch and ((idx >> (2 * k)) & 3) == 3) else 255
+                    color_index = (idx >> (2 * k)) & 3
+                    r, g, b = pal[color_index]
+                    a = 0 if not four_colors and color_index == 3 else 255
                     i = (y * w + x) * 4
                     out[i] = r; out[i + 1] = g; out[i + 2] = b; out[i + 3] = a
     return bytes(out)
