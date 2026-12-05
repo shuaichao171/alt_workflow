@@ -223,15 +223,21 @@ class FsbBank:
     # FSB5 MPEG 布局（实测 31 流）：MP3 帧之间用 0x00 填充到固定步进（如 64kbps/44100
     # 帧 209B→步进 212；160kbps/44100 帧 523B→步进 524），末帧零填充补齐至流声明长度；
     # 部分 FMOD 音效在实音帧后重复空 LAME 信息帧+零填充作静音尾（见 wandatocksfx）。
-    _MP3_BITR = {1: 32, 2: 40, 3: 48, 4: 56, 5: 64, 6: 80, 7: 96, 8: 112,
-                 9: 128, 10: 160, 11: 192, 12: 224, 13: 256, 14: 320}
+    # Layer III，键为帧头 version 位：3=MPEG-1，2=MPEG-2；索引 0/free-format 不支持。
+    # FFmpeg 7: mpegaudiotabs.h / mpegaudiodecheader.c（见技能文档来源）。
+    _MP3_BITR = {
+        3: (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320),
+        2: (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160),
+    }
     _MP3_RATES = {(3, 0): 44100, (3, 1): 48000, (3, 2): 32000,
                   (2, 0): 22050, (2, 1): 24000, (2, 2): 16000}
 
     def to_mp3(self, stream: Stream, data: bytes) -> bytes:
-        """MPEG 流 -> 标准 MP3 帧链（剥除帧间/尾部 0x00 填充，仅保留完整帧）。
+        """MPEG-1/2 Layer III -> MP3 帧链（剥除帧间/尾部 0x00 填充）。
 
         零填充会破坏标准 demuxer 的帧链探测，故输出剥填充后的干净帧序列。
+        拒绝截断、MPEG-2.5、保留版本、Layer I/II、free-format 和无效索引；
+        这里只验证帧头与边界，不解码音频载荷或验证可选 CRC。
         """
         if self.format != 11:
             raise ValueError(f'not an MPEG bank (format={self.format})')
@@ -246,13 +252,19 @@ class FsbBank:
             if d[o] == 0xFF and (d[o + 1] & 0xE0) == 0xE0:
                 b1, b2 = d[o + 1], d[o + 2]
                 ver, layer = (b1 >> 3) & 3, (b1 >> 1) & 3
-                br = self._MP3_BITR.get((b2 >> 4) & 0xF)
+                if ver not in self._MP3_BITR or layer != 1:
+                    raise ValueError(f'unsupported MPEG version/layer at {o}: only MPEG-1/2 Layer III')
+                bitrate_index = (b2 >> 4) & 0xF
+                if not 1 <= bitrate_index <= 14:
+                    raise ValueError(f'invalid or free-format MPEG bitrate index at {o}')
+                br = self._MP3_BITR[ver][bitrate_index]
                 sr = self._MP3_RATES.get((ver, (b2 >> 2) & 3))
                 pad = (b2 >> 1) & 1
-                if (br is None or sr is None or ver not in (2, 3)
-                        or layer != 1):
+                if sr is None:
                     raise ValueError(f'invalid or unsupported MPEG frame header at {o}')
-                flen = 144 * br * 1000 // sr + pad
+                # MPEG-1 Layer III 每帧 1152 样本；MPEG-2 为 576，故系数减半。
+                coefficient = 144 if ver == 3 else 72
+                flen = coefficient * br * 1000 // sr + pad
                 _require_range(o, flen, len(d), f'stream {stream.index} MPEG frame')
                 out += d[o:o + flen]
                 o += flen

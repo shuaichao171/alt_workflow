@@ -3,7 +3,7 @@
 验证依据：对 DST 官方贴图逐字节比对（cookbook 256×256 差 9/262,144，为 565 混合舍入余项）。
 关键公式：
 - 565→888 位复制扩展: 5bit->(v<<3)|(v>>2), 6bit->(v<<2)|(v>>4)
-- BC3 alpha 8 值模式: v_k=( (8-k)a0 + k*a1 )/7  (k=0..7)
+- BC3 alpha 8 值模式(a0>a1): 索引 2..7 为 ((8-i)a0 + (i-1)a1)/7
 - BC3 alpha 6 值模式(a0<=a1): /5 插值 + {0,255}
 - 预乘路径: RGB 存储为预乘 alpha（DST 常见），输出直通 alpha 时反预乘
 """
@@ -216,7 +216,8 @@ def encode_bc2_alpha(block_alpha):
 
 
 def encode_bc3_alpha(block_alpha):
-    a0, a1 = min(block_alpha), max(block_alpha)
+    # 八值调色板要求写出的 alpha_0 > alpha_1；升序会让解码器切到六值模式。
+    a0, a1 = max(block_alpha), min(block_alpha)
     if a0 == a1:
         return bytes([a0, a1]) + b'\x00' * 6
     pal = _alpha_pal8(a0, a1)

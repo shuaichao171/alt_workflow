@@ -23,7 +23,7 @@
 | 图集打包（shelf 装箱） | `tools/atlas_pack.py` | `python tools/atlas_pack.py PNG目录 输出前缀 [--size 2048] [--gap 0]` |
 | .fsb 音库提取 | `tools/fsb_extract.py` | 自动按格式出 .ogg/.wav/.mp3；`--list` 仅列清单 |
 | .fev 声音工程解析 | `tools/fev_extract.py` | `--fdp out.fdp` 生成 FMOD Designer 骨架 XML |
-| 资源名提取 | `tools/search_names.py` | `python tools/search_names.py scripts.zip out.json`（约 2130 prefab / 2046 build / 1399 bank） |
+| 资源名提取 | `tools/search_names.py` | `python tools/search_names.py scripts.zip out.json`；语言名称用 `names.po` 替换输入 |
 | follow / anti_follow 矩阵算法 | `code/follow.py` | 见模块 docstring；`follow_symbol` 返回独立帧，`anti_follow` 原地修改 |
 
 ## 直用模块 API
@@ -62,7 +62,10 @@ png_bytes = pngio.encode_png_bytes(w, h, rgba)
 - `tex2png` 默认按格式自动反预乘；`--raw` 显式禁止反预乘，仍会翻正行序。`--mip N` 从 0 起，只接受存在的非负层号；选项可放在路径前后，重复 `--mip` 取最后一个。省略输出路径时始终使用输入同名 `.png`，选项值不会变成输出文件名。
 - `FsbBank.parse` 检查 FSB5 v0/v1 头部、流头/扩展块、名字表及声明数据区的完整性；偏移必须落在所属区域，截断统一报 `ValueError`。保留合法尾随字节、流间填充和零采样空流。`--list` 只做此结构检查，不代表音频包可导出或可播放。
 - FSB 导出进一步检查 PCM 采样所需字节、Vorbis 长度前缀/包体和 MPEG 帧边界；坏输入及不支持的导出格式返回非零。全部音轨转换成功后才创建输出目录/文件，因此会同时持有源银行和各流输出；大银行需留出相应内存。路径链接/拒绝覆盖规则保持不变，磁盘 I/O 失败仍可能留下部分输出，不提供跨文件事务。
-- 新增回归只使用合成字节，覆盖 raw/default 像素、mip 参数和上述截断边界；未重跑历史游戏语料或执行音频解码。MPEG2 码率表/帧长算法与旧 BC3 编码器不在这次修复范围，不能把结构检查通过视为这些格式的完整正确性证明。
+- MPEG 导出支持 MPEG-1/2 **Layer III** 的标准码率索引：按版本选择码率表和 144/72 帧长系数，并计入 padding 位；允许各帧变码率及 FSB 的帧间零填充。MPEG-2.5、保留版本、Layer I/II、free-format、无效索引和截断仍明确拒绝。依据 [FFmpeg 7 码率表](https://ffmpeg.org/doxygen/7.0/mpegaudiotabs_8h.html)与[帧头实现](https://www.ffmpeg.org/doxygen/7.0/mpegaudiodecheader_8c_source.html#l00091)；只做帧边界提取，不验证音频载荷或可选 CRC，也不保证可播放性。
+- 旧 `dxt.encode_bc3_alpha` / `encode_bc23(..., 'bc3')` 的非常量 alpha 块使用降序端点，确保写出块按[Microsoft BC3 八值模式](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression#bc3)解码；常量 alpha 保持精确。该简单编码器仍为有损端点量化，不承诺最佳压缩误差；KTEX 主编码链路继续使用 `squish_port`。
+- `search_names.py` 的 ZIP 输出仍是各类资源名的排序去重数组字典；PO 输出为按原顺序排列的 `[内部名, 译名]` 数组，保留重复条目，空结果为 `[]`。PO 扫描只面向单行 `STRINGS.NAMES.*` context 与非空单行译文的简单正则提取，不是完整 gettext 解析器；没有新增多行、转义或复数语义支持。
+- 新增回归只使用合成字节，覆盖 raw/default 像素、mip 参数、上述截断边界、MPEG-1/2 帧长与拒绝范围、BC3 写出调色板以及 PO/ZIP CLI 模型；未重跑历史游戏语料或执行音频解码。
 
 **碰撞与跟随的接口约定（2026-12-05 修复）**：
 
@@ -88,7 +91,7 @@ python tools/decompile_anim.py animation.zip new_project --missing-images placeh
 - 名称只使用包内与哈希一致的名称表；缺名以 `symbol_hash_...` 等占位并保留原始 hash，不靠全局字典猜原名。缺图默认失败；显式占位时输出 1×1 透明 PNG 并在摘要中逐项警告。
 - 输出仅允许新目录；转换在内存完成后暂存发布，不覆盖输入、既有工程或转换期间出现的目录。若发布阶段 I/O 失败，报告部分目录供检查，不伪装成完整成功。
 - 限制 ZIP 输入 256 MiB / 展开 512 MiB / 20000 条目，拒绝路径穿越、大小写重名、符号链接和 CRC 错误；限制单图 32M 像素、累计图集/素材各 128M 像素、100000 输出文件、1000000 SCML key、512 MiB 输出。纯 Python 像素重建速度可能低于原 Node 实现。
-- DXT 像素复用本项目 `ktech` 解码约定（插值/反预乘舍入）；与 dst-lan 的 alpha 舍入约定不同，不能宣称任意 DXT 输入逐像素完全一致。透明像素的 RGB 归零，SCML 时序/矩阵/引用语义按源算法保留。2026-12 的反编译整合先修复 BC2/BC3 倒序端点四色规则；2026-12-05 后续修复 RGB888 编码的三通道缓冲、长度和 mip，以及 BC1 解码的透明分支。新增合成测试覆盖 RGB/RGBA 单层与多层往返、PNG→TEX CLI、两种解码约定下 BC1 的正序/倒序/相等端点及全部索引，并回归 BC2/BC3 四色规则；未重跑真实游戏语料，也未扩展到旧 BC3 编码器。
+- DXT 像素复用本项目 `ktech` 解码约定（插值/反预乘舍入）；与 dst-lan 的 alpha 舍入约定不同，不能宣称任意 DXT 输入逐像素完全一致。透明像素的 RGB 归零，SCML 时序/矩阵/引用语义按源算法保留。2026-12 的反编译整合先修复 BC2/BC3 倒序端点四色规则；2026-12-05 后续修复 RGB888 编码的三通道缓冲、长度和 mip，以及 BC1 解码的透明分支。新增合成测试覆盖 RGB/RGBA 单层与多层往返、PNG→TEX CLI、两种解码约定下 BC1 的正序/倒序/相等端点及全部索引，并回归 BC2/BC3 四色规则；未重跑真实游戏语料。旧 BC3 alpha 编码修复的范围见上文。
 
 ## 内置 SCML 编译
 
