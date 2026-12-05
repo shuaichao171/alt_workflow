@@ -8,12 +8,14 @@ Remotion 用 React 组件描述每一帧。Studio 提供可拖动的时间线，
 - **新工程**：从一个位于 Git 仓库以外的目录运行下列命令。`--yes` 在已有 Git 仓库里会退出。若目标项目在 Git 仓库内，可以在仓库外创建空模板，再将模板源文件、清单和锁文件放入目标项目的视频子目录，在该处安装依赖。已有 React 工程也可按官方步骤直接接入。[创建工程](https://www.remotion.dev/docs/cli/create-video) · [接入已有工程](https://www.remotion.dev/docs/brownfield)
 - **Codex 插件**（可选）：ChatGPT 桌面端的插件页搜索 Remotion。启用后在项目对话里用 `$remotion` 描述镜头、素材和交付格式。插件和命令行都使用本地工程。[官方插件说明](https://www.remotion.dev/docs/agents/codex-plugin)
 
+准备下载创建器前，按[工具安装约定](../../rules/50-tool-installation.md)核实版本与授权；已有授权不重复询问。将下例 `<固定版本>` 替换为实际选定的版本，记录创建器及生成工程的依赖版本，不默认执行浮动最新版。
+
 ```powershell
-npx create-video@latest --yes --blank my-video
+npx "create-video@<固定版本>" --yes --blank my-video
 cd my-video
 ```
 
-以下命令都在视频工程目录执行。若工程依赖尚未安装，有 npm 锁文件用 `npm ci`，首次建 npm 工程且没有锁文件用 `npm install`。保留锁文件以便重现。首次安装依赖或渲染时可能需要联网获取平台组件及 Chrome Headless Shell，按工作流的[工具安装约定](../../rules/00-general.md)执行。[浏览器依赖](https://www.remotion.dev/docs/cli/browser)
+以下命令都在视频工程目录执行。若工程依赖尚未安装，有 npm 锁文件用 `npm ci`，首次建 npm 工程且没有锁文件用 `npm install`。保留锁文件以便重现。首次安装依赖或渲染时可能需要联网获取平台组件及 Chrome Headless Shell，按工作流的[工具安装约定](../../rules/50-tool-installation.md)执行。[浏览器依赖](https://www.remotion.dev/docs/cli/browser)
 
 ## 三秒样片：从局部拉远到完整截图
 
