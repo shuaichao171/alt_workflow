@@ -1,3 +1,8 @@
+---
+name: rea
+description: 使用 REA 分析无源码的已发布产物、安装包、打包代码和抓包文件，或对比发布版本的行为；有完整可读源码的普通分析不使用。
+---
+
 # 逆向分析（REA）
 
 > 何时使用：任务结论依赖**无源码的已发布产物**——反编译/分析原生二进制（PE/ELF/Mach-O）、安装包（APK/IPA/DMG/MSIX）、Electron/ASAR/打包 JS、.NET 程序集、固件、HAR 抓包文件，或对比两个已发布版本的行为差异。**有完整可读源码的普通代码/架构分析不用本技能**。
@@ -7,10 +12,7 @@
 用之前先检测 REA 工具在本会话是否可用，来源二选一：
 
 1. **MCP 工具（首选）**：当前会话存在 rea 的 MCP 工具就直接用——pi 中为 `mcp__rea` 命名空间（或 mcp 网关里名为 `rea` 的服务器），Claude Code 等客户端中为 `mcp__rea__*` 工具。能用就**不要**先跑诊断/doctor，直接分析。
-2. **CLI 回退（会话里没有 MCP 工具时）**：`npx -y rea-agents@latest <命令> --json`。JS/Electron 静态分析零引擎依赖，例如：
-   ```bash
-   npx -y rea-agents@latest analyze-javascript-application <绝对路径> --json
-   ```
+2. **CLI 回退（会话里没有 MCP 工具时）**：先查私有路径表与 PATH，复用已安装、已验证可用的 CLI，或 `REA_HOME` 中已构建并验证的入口。命令与脚本路径以实际安装说明和文件为准，不猜可执行路径；记录所用版本。没有可用版本时，按 [工具安装规则](../../rules/50-tool-installation.md) 说明来源、固定版本与安装方案，获授权后再安装和验证，不自动下载执行浮动版本。JS/Electron 静态分析不需要额外反编译引擎，可通过所选 CLI 的 `analyze-javascript-application` 命令分析目标并输出 JSON。
 
 - REA 本地源码在 `REA_HOME`（查 [private/paths.md](../../private/paths.md)）；深入用法读 `REA_HOME\skill-src\reverse-engineer-anything\SKILL.md` 及其 `references\`，按需选读不全读。
 - 需要 Node.js ≥22.19。
@@ -48,7 +50,7 @@
 
 - **Claude Code**：使用内置 `Agent` 工具启动独立子代理（保留文件读取、Bash 与 `mcp__rea__*` 权限），只提供下方「复核包」，不要把主代理整段探索过程灌给它，避免顺着主代理思路确认偏误。
 - **Codex**：使用原生子代理能力（`spawn_agent`，授予文件读取、命令执行及 REA MCP/CLI 访问权限）；若当前宿主不支持独立子代理或子代理无权调用 REA，须在交付结论中显式标注「未做独立子代理复核」并说明受限原因。
-- **原生二进制会话注意**：`binary_session` 通常绑定在主会话内；子代理复核原生产物时需传产物路径让其独立 `open_binary`（复核后 `close_binary`）或走 `npx -y rea-agents@latest ... --json` 重新查证。
+- **原生二进制会话注意**：`binary_session` 通常绑定在主会话内；子代理复核原生产物时需传产物路径让其独立 `open_binary`（复核后 `close_binary`），或使用主代理已确认的本地 CLI 入口与版本重新查证，不为复核另行下载新版本。
 
 ### 3. 交给复核者的材料（复核包）
 
@@ -79,5 +81,5 @@
 ## 注意事项
 
 - 本机 Windows 边界（依据 REA 官方文档，未实测）：Hopper 仅 macOS；Ghidra 在 Windows 为实验性只读；JS/Electron 静态分析、.NET、APK、HAR 抓包分析**不依赖**这些引擎，本机可直接用。
-- `npx rea-agents setup` 会往各 AI 客户端安装 REA 自带技能指引，与本技能并存时以本路由表为唯一入口，避免双重触发。
+- REA 的 `setup` 子命令会往各 AI 客户端安装自带技能指引，不是分析任务的必需前置步骤；仅在用户授权配置客户端时，通过已验证的本地 CLI 执行。与本技能并存时以本路由表为唯一入口，避免双重触发。
 - REA 本地运行，不需要密钥。

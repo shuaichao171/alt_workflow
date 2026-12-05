@@ -1,16 +1,24 @@
 # alt_workflow · AI 工作流入口
 
 > 这是工作流的**启动文件**。任何 AI（Claude、Codex 等）开始工作前，先完整读完本文件，再按「启动流程」执行。
-> 本工作流内所有路径都是**相对于本文件所在目录（工作流根目录）** 的相对路径。
+> **路径约定**：Markdown 链接相对于链接所在文件；正文中的工作流路径相对于本文件所在目录（工作流根目录）。命令的输入、输出路径相对于命令的工作目录，另有明确说明时按该说明解析。
 
 ## 启动流程
 
-1. **加载通用守则**：读取 [rules/](rules/) 下全部 `*.md`。这些规则对每个任务都生效，优先级高于技能。
-2. **选择技能**：根据当前任务内容，在 [skills/INDEX.md](skills/INDEX.md) 的路由表里挑选**最少数量**的相关技能；动手前完整读取每个选中技能的 `SKILL.md`。与当前任务无关的技能不要读。
-3. **调用子代理**：技能明确要求调用子代理时，按技能规定执行（例如 [REA 逆向分析](skills/rea/SKILL.md) 在含推断性结论时的交付前复核，使用宿主原生子代理而非 `call_agent.py`）。其他任务需要补充能力（识图、代码审查等）时，查 [agents/INDEX.md](agents/INDEX.md)，通过 `python scripts/call_agent.py <代理名> ...` 调用。位图生成按所选技能的调用方式执行。
+1. **加载核心规则**：先读 [通用守则](rules/00-general.md) 与 [敏感信息](rules/20-secrets.md)。其余规则只在下表条件触发时读取；适用的规则优先于技能，不把专项流程用于无关任务。
+2. **选择技能**：根据当前任务内容，在 [skills/INDEX.md](skills/INDEX.md) 中选择覆盖任务所需的最少技能；动手前完整读取选中技能的 `SKILL.md`，参考资料按需读取。没有匹配技能时直接使用现有能力。
+3. **调用子代理**：优先使用当前宿主足够胜任的工具和原生子代理；需要补充能力或指定后端时，再查 [agents/INDEX.md](agents/INDEX.md) 使用脚本代理。技能明确要求的独立复核按其流程执行；位图生成按所选技能执行。
 4. **本机环境信息**：需要本机软件路径、游戏目录等信息时，查 [private/paths.md](private/paths.md)。该文件不存在时，参照 [private.example/](private.example/) 提示用户补充，不要自己猜测路径。
    - 涉及**远程服务器**（部署、更新、数据迁移、备份回滚、Nginx/宝塔、巡检排障）时：连接凭据在 [private/secrets.json](private/secrets.json) 的服务器条目里（由脚本读取，不要读值或复述），方法与铁律读 [skills/server-ops/SKILL.md](skills/server-ops/SKILL.md)。
-5. **任务内容变化时**：重新执行第 2、3 步，重新判断需要的技能和子代理。
+5. **任务内容变化时**：重新判断适用规则、技能与子代理；已读且仍在上下文中的未变内容无需重复加载。
+
+| 触发条件 | 操作前读取 |
+| --- | --- |
+| 操作 Windows 应用界面 | [桌面操作](rules/10-computer-use.md) |
+| Android 真机 USB 测试、截图或界面自动化 | [真机调试](rules/12-android-usb-debugging.md) |
+| 命令确实需要 Windows 管理员权限 | [UAC / 管理员权限](rules/30-elevation.md) |
+| 工坊写入、上传方案或目标核对 | [工坊授权](rules/40-workshop-upload.md)；只有明确发布指令才执行写入 |
+| 所需工具缺失，准备下载或安装 | [工具安装](rules/50-tool-installation.md) |
 
 ## 目录结构
 
@@ -18,7 +26,7 @@
 | --- | --- | --- |
 | `AGENTS.md` | 启动入口（本文件） | 公开 |
 | `CLAUDE.md` | 让 Claude Code 自动加载本文件 | 公开 |
-| `rules/` | 通用工作守则，每个任务都加载 | 公开 |
+| `rules/` | 核心规则必读，专项规则按上表加载 | 公开 |
 | `skills/` | 按任务选用的方法，`INDEX.md` 为路由表 | 公开 |
 | `agents/` | 子代理定义：`INDEX.md` 为清单，每个代理一个子目录 | 公开 |
 | `scripts/` | 子代理统一调用脚本及各后端实现 | 公开 |
@@ -30,6 +38,7 @@
 ## 维护约定
 
 - 新增技能：复制 [skills/_template/](skills/_template/)，并在 [skills/INDEX.md](skills/INDEX.md) 登记。
+- 规则写明适用条件；区分必须遵守的边界、可调整的默认做法与带版本/日期的实测经验。新增专项规则在上方触发表登记。
 - 新增子代理：复制 [agents/_template/](agents/_template/)，并在 [agents/INDEX.md](agents/INDEX.md) 登记。
 - 密钥、账号、本机绝对路径一律只写进 `private/`；公开文件里只用占位名引用（如 `DST_DATA_DIR`），具体值在 [private/paths.md](private/paths.md) 中查找。
 - 工作流参考素材放在 `references/`，不放进 `private/`；本机来源路径仍在私有路径表登记，参考清单使用占位名。

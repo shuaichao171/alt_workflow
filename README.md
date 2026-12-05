@@ -6,14 +6,16 @@
 
 ```
 AGENTS.md（启动入口）
- ├─ rules/        通用守则：每个任务都加载
+ ├─ rules/        核心规则必读，专项规则按入口触发条件加载
  ├─ skills/       技能：按 INDEX.md 路由表挑选最少数量
  ├─ agents/       子代理：画图 painter、识图 vision……AI 按需自行调用
  │    └─ scripts/call_agent.py 统一调用，按 agent.json 依次尝试后端
  └─ private/      密钥、本机路径（不公开）
 ```
 
-AI 读到 `AGENTS.md` 后：加载 `rules/` → 根据任务查 `skills/INDEX.md` 选技能 → 需要额外能力时查 `agents/INDEX.md` 调用子代理 → 需要本机路径时查 `private/paths.md`。
+AI 读到 `AGENTS.md` 后：读取 `rules/00-general.md` 与 `rules/20-secrets.md` → 按入口条件读取专项规则 → 根据 `skills/INDEX.md` 选择覆盖任务所需的最少技能。优先复用宿主能力，需要脚本代理时查 `agents/INDEX.md`；需要本机路径时查 `private/paths.md`。
+
+Markdown 链接相对所在文件；正文中的工作流路径相对工作流根目录；命令输入、输出路径相对命令工作目录，明确指定的基准优先。已读且仍在上下文中的未变规则无需重复读取。
 
 ## 产物落位（重要）
 
@@ -32,6 +34,7 @@ AI 读到 `AGENTS.md` 后：加载 `rules/` → 根据任务查 `skills/INDEX.md
 - `output/` 只用于**工作流自身调用的子代理**（生图、识图等）产生的临时输出；它不是任务工作区，任务结束时清理自己产生的文件。
 - 不能确定产物该放哪里时，先问用户，不要默认丢进工作流目录。
 - 需要跨任务复用一个固定工作目录时，把路径登记到 `private/paths.md`，公开文件里用占位名引用。
+- 维护工作流本身时，本仓库就是目标项目；审查报告与临时文件放本仓库 `_ai_work/`，已被忽略。
 
 ## 快速开始
 

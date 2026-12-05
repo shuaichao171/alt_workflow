@@ -9,3 +9,6 @@ __pycache__/
 
 # 部署打包临时目录（server-ops 流程）
 .deploy-tmp/
+
+# 工作流维护任务的审查报告与临时文件
+/_ai_work/
