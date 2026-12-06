@@ -466,6 +466,20 @@ internal static class WorkshopTagSafety
         return string.Join(", ", tags.Distinct(StringComparer.OrdinalIgnoreCase));
     }
 
+    internal static string ReadUntruncatedTags(byte[] tags, bool truncated)
+    {
+        // m_rgchTags 是 1025 字节定长缓冲：Steam 用 m_bTagsTruncated 标记列表被截断；没有 NUL 结尾同样不可信。
+        if (truncated || tags == null || tags.Length == 0) return null;
+        int length = Array.IndexOf(tags, (byte)0);
+        if (length < 0) return null;
+        if (length == 0) return "";
+        try
+        {
+            return new UTF8Encoding(false, true).GetString(tags, 0, length);
+        }
+        catch (DecoderFallbackException) { return null; }
+    }
+
     internal static void MergeRead(WorkshopPublishedItem item, string tags)
     {
         bool conflict = item.TagsLoaded && tags != null && !new HashSet<string>(

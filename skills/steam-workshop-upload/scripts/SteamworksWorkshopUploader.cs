@@ -281,7 +281,7 @@ namespace KleiWorkshopUploader
                                 continue;
                             }
 
-                            string queryTags = GetQueryTags(steamUgc, query, i);
+                            (bool Supported, string Tags) queryTags = GetQueryTags(steamUgc, query, i);
                             if (details.ConsumerAppId != appId)
                             {
                                 throw new InvalidOperationException("工坊物品不属于指定游戏，实际 AppID=" + details.ConsumerAppId);
@@ -1545,7 +1545,7 @@ namespace KleiWorkshopUploader
             SteamUgcDetails details,
             string metadata,
             string previewUrl,
-            string queryTags,
+            (bool Supported, string Tags) queryTags,
             WorkshopQueryLanguage language, bool languageSelected = false, bool longDescriptionRequested = false)
         {
             WorkshopPublishedItem item;
@@ -1583,9 +1583,10 @@ namespace KleiWorkshopUploader
                     && WorkshopVerification.ReadCompleteText(details.Description, out _);
             }
 
-            // 详情中的固定长度 Tags 字段不能证明逐条读取完整；失败不得降级为它。
+            // 优先逐条读取；Steamworks DLL 不提供逐条接口（技能自带的 steam_api.dll 即如此）时，
+            // 只有详情字段明确未截断且有 NUL 结尾才可作为完整结果，否则仍标为未知。
             // 同一轮任一语言读取失败/结果冲突，整轮标为未知；需一次新的完整查询。
-            WorkshopTagSafety.MergeRead(item, queryTags);
+            WorkshopTagSafety.MergeRead(item, queryTags.Supported ? queryTags.Tags : WorkshopTagSafety.ReadUntruncatedTags(details.Tags, details.TagsTruncated));
 
             string metadataVersion = ReadVersionFromMetadata(metadata);
             if (!String.IsNullOrWhiteSpace(metadataVersion))
@@ -1662,7 +1663,7 @@ namespace KleiWorkshopUploader
             }
         }
 
-        private static string GetQueryTags(IntPtr steamUgc, ulong query, uint index)
+        private static (bool Supported, string Tags) GetQueryTags(IntPtr steamUgc, ulong query, uint index)
         {
             const int TagBufferSize = 512;
             uint tagCount;
@@ -1672,13 +1673,14 @@ namespace KleiWorkshopUploader
             }
             catch (EntryPointNotFoundException)
             {
-                return null;
+                return (false, null);
             }
 
             IntPtr buffer = Marshal.AllocHGlobal(TagBufferSize);
             try
             {
-                return WorkshopTagSafety.ReadComplete(tagCount, tagIndex =>
+                bool perTagApi = true;
+                string tags = WorkshopTagSafety.ReadComplete(tagCount, tagIndex =>
                 {
                     byte[] bytes = new byte[TagBufferSize];
                     Marshal.Copy(bytes, 0, buffer, bytes.Length);
@@ -1689,6 +1691,7 @@ namespace KleiWorkshopUploader
                     }
                     catch (EntryPointNotFoundException)
                     {
+                        perTagApi = false;
                         return null;
                     }
                     if (!ok)
@@ -1704,6 +1707,7 @@ namespace KleiWorkshopUploader
                     }
                     catch (DecoderFallbackException) { return null; }
                 });
+                return (perTagApi, tags);
             }
             finally
             {

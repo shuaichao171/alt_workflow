@@ -317,6 +317,17 @@ Assert-That ($dynamicPlan.version -eq '1.2' -and $dynamicPlan.version_compatible
 Write-Fixture 'modinfo.lua' "version='2.0'"
 Run-Cli 'plan' 1
 Assert-That ((Get-Content -LiteralPath (Join-Path $testRoot 'plan.log') -Raw -Encoding UTF8) -match '字面版本不一致') 'A real literal conflict must still be rejected.'
+# 顶层调用会使从未赋值的 version_compatible 保持未知；核实确无该字段后，显式 "" 必须被采用而不是当作未提供。
+$script:job.Remove('version_compatible')
+Save-Job
+Write-Fixture 'modinfo.lua' "version='1.2'`nfor i = 1, 1 do key = string.upper('a') end"
+Run-Cli 'plan' 1
+Assert-That ((Get-Content -LiteralPath (Join-Path $testRoot 'plan.log') -Raw -Encoding UTF8) -match 'version_compatible 无法静态确定') 'A top-level call must keep an undefined version_compatible unknown instead of empty.'
+$script:job.version_compatible = ''
+Save-Job
+Run-Cli 'plan'
+Run-Cli 'check'
+Assert-That ((Read-Plan).version_compatible -eq '') 'A verified explicit empty version_compatible must be honored.'
 $script:job.app_id = 219740
 $script:job.Remove('version_compatible')
 Save-Job

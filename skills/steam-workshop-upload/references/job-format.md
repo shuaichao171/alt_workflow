@@ -23,7 +23,7 @@ JSON 文件与日志、计划和快照放在目标项目的 `_ai_work/workshop/`
 | `update_tags` | `false` | 主动替换 Tags，需显式 tags 数组 |
 | `tags` | 未设置 | 未设置时更新会保留普通工坊 Tags；提供数组时以该数组为基础替换，并按需要补充版本/单机兼容 Tags |
 | `update_version_metadata` | `true` | 联机文件更新同步版本 metadata；更新标题简介时原生核心也会同步可读版本 |
-| `version` / `version_compatible` | 从 modinfo 读取 | 从支持的顶层字面量读取；动态或控制流值在核实后显式提供，不与截断字符串比较；version 不得与真实字面量冲突 |
+| `version` / `version_compatible` | 从 modinfo 读取 | 从支持的顶层字面量读取；动态或控制流值在核实后显式提供，不与截断字符串比较；version 不得与真实字面量冲突。`version_compatible` 省略或 null 才读取 modinfo，显式 `""` 表示已核实该字段为空 |
 | `change_note` | `""` | 联机更新说明；单机旧接口忽略 |
 | `visibility` | 更新时保留；新建 `2` | `0` 公开、`1` 好友、`2` 私有、`3` 不列出 |
 | `force` | `false` | 跳过普通文件更新的“版本相同/旧版本未知”检查；版本相同时默认自增本地版本号而非使用 force（见 SKILL.md）；不跳过上传授权、目标确认、清单校验或封面大小检查 |

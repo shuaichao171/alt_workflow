@@ -63,6 +63,12 @@ internal static class LogicTests
         var empty = new WorkshopPublishedItem();
         WorkshopTagSafety.MergeRead(empty, "");
         Check(empty.TagsLoaded && empty.Tags == "", "Explicitly read empty set must be distinguishable from unknown");
+        byte[] detailTags = new byte[1025];
+        System.Text.Encoding.UTF8.GetBytes("item, version:2").CopyTo(detailTags, 0);
+        Check(WorkshopTagSafety.ReadUntruncatedTags(detailTags, false) == "item, version:2", "Untruncated detail tags are a complete read when the DLL lacks the per-tag API");
+        Check(WorkshopTagSafety.ReadUntruncatedTags(detailTags, true) == null, "Steam-reported truncation must keep tags unknown");
+        Check(WorkshopTagSafety.ReadUntruncatedTags(Enumerable.Repeat((byte)0x61, 1025).ToArray(), false) == null, "Detail tag buffer without NUL must stay unknown");
+        Check(WorkshopTagSafety.ReadUntruncatedTags(new byte[1025], false) == "", "Empty untruncated detail buffer is a complete empty set");
         Reject(() => WorkshopTagSafety.RequirePreservedTags(item, null), "Incomplete existing tags must block preservation");
         WorkshopTagSafety.RequirePreservedTags(item, new[] { "user supplied complete list" });
         WorkshopTagSafety.RequirePreservedTags(empty, null);

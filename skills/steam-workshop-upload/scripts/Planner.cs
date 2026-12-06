@@ -22,7 +22,7 @@ internal static class Planner
             ? needsVersion ? versionRead.StringOrEmpty("version").Trim() : literalVersion
             : context.Job.Version.Trim();
         LuaFieldValue compatibleRead = ModInfo.InspectField(lua, "version_compatible");
-        plan.VersionCompatible = string.IsNullOrWhiteSpace(context.Job.VersionCompatible)
+        plan.VersionCompatible = context.Job.VersionCompatible == null
             ? context.Job.AppId == 322330 && needsVersion ? compatibleRead.StringOrEmpty("version_compatible").Trim()
                 : compatibleRead.Kind == "string" ? compatibleRead.Value.Trim() : ""
             : context.Job.VersionCompatible.Trim();

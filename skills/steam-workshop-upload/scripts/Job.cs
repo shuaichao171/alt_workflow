@@ -28,7 +28,7 @@ internal sealed class UploadJob
     public string DescriptionFile { get; set; } = "";
     public string[] Tags { get; set; }
     public string Version { get; set; } = "";
-    public string VersionCompatible { get; set; } = "";
+    public string VersionCompatible { get; set; } // null=未提供（从 modinfo 读取）；""=已核实为空
     public string ChangeNote { get; set; } = "";
     public int? Visibility { get; set; }
     public bool Force { get; set; }
