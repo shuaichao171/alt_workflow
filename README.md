@@ -13,7 +13,7 @@ AGENTS.md（启动入口）
  └─ private/      密钥、本机路径（不公开）
 ```
 
-AI 读到 `AGENTS.md` 后：读取 `rules/00-general.md` 与 `rules/20-secrets.md` → 按入口条件读取专项规则 → 根据 `skills/INDEX.md` 选择覆盖任务所需的最少技能。优先复用宿主能力，需要脚本代理时查 `agents/INDEX.md`；需要本机路径时查 `private/paths.md`。
+AI 读到 `AGENTS.md` 后：读取 `rules/00-general.md` 与 `rules/20-secrets.md` → 按入口条件读取专项规则 → 根据 `skills/INDEX.md` 选择覆盖任务所需的最少技能。优先复用宿主能力，需要脚本代理时查 `agents/INDEX.md`；需要本机路径时查 `private/paths.md`。改动了仓库文件时，结束前按通用守则的「Git 提交」提交自己的改动。
 
 Markdown 链接相对所在文件；正文中的工作流路径相对工作流根目录；命令输入、输出路径相对命令工作目录，明确指定的基准优先。已读且仍在上下文中的未变规则无需重复读取。
 
