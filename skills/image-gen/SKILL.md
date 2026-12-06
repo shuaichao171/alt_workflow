@@ -10,7 +10,7 @@ description: 生成或编辑位图、贴图、图标、插画与透明素材；�
 ## 饥荒模组贴图
 
 - Codex 先读取宿主的 `imagegen` 技能，再调用内置 `image_gen` 工具生成或编辑位图。把用户提供的三视图或设定图作为参考，分件需要透明时请求透明背景。
-- 画人物分件前，使用 [DST 人物拆件](../dst-modding/mod-skills/dst-character-parts/SKILL.md)，从[原版全角色参考库](../dst-modding/mod-skills/dst-character-parts/references/vanilla-character-library.md)按实际结构选看 PNG 与 SCML。头部止于完整下颌，不得带脖子、颈柱、衣领或肩膀；不要把“接头覆盖余量”写成给头部增加一截脖子。旺达与 Wilson 的边界对照由人物拆件技能提供。
+- 画人物分件前，使用 [DST 人物拆件](../dst-modding/mod-skills/dst-character-parts/SKILL.md)，从[原版全角色参考库](../dst-modding/mod-skills/dst-character-parts/references/vanilla-character-library.md)按实际结构选看 PNG 与 SCML。**原版角色只作位置参考**（部件位置、肢体大致大小与摆放形状），部件外观一律按用户三视图设计；传给生图的位置引导须是去掉内部细节和原版配色的中性灰剪影或包围框，不传原版 PNG/拼装渲染图作画面参考，也不写“重画该部件只改颜色”。头部止于完整下颌，不得带脖子、颈柱、衣领或肩膀；不要把“接头覆盖余量”写成给头部增加一截脖子。旺达与 Wilson 的边界对照由人物拆件技能提供。
 - 无宿主 `imagegen` 技能时，通过下文的 `painter` 并指定 `--backend codex_image`，让 Codex CLI 调用其内置生图工具。生图能力不可用时，向用户说明情况。贴图主体由 ImageGen 生成；后续图像编辑遵循宿主的工具要求，允许脚本处理时再用脚本裁剪、修整透明边缘或合成，资产对齐与打包按项目需要执行。
 
 ## painter 调用方式

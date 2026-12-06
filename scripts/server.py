@@ -2,17 +2,19 @@
 """服务器运维封装（alt_workflow · skills/server-ops）。
 
 设计原则：
-- **只读优先**：doctor / ps / health / logs / pull 随时可跑；
+- **只读优先**：list / check 离线检查；doctor / ps / health / logs / pull 随时可跑；
   写操作（exec / push / backup）必须显式加 `--yes`，否则只打印将要执行的命令。
 - **目标显式**：`--server <条目名>` 选择 `private/secrets.json` 里的服务器条目（带 host 或 ssh_alias 的条目）；
   只有一个服务器条目时可省略，有多个时必须指定，否则报错退出，避免把命令发到错误的服务器。
   每条命令开头打印目标条目名。
 - **凭据不回显**：连接信息只从 `private/secrets.json` 读取，
-  密钥路径和主机地址在打印的命令里显示为 <hidden>/<host>；认证走 SSH 别名或密钥（本机 Windows 无 sshpass，不支持密码认证）。
+  已知连接信息在打印的命令与响应中脱敏；认证走 SSH 别名或密钥（不支持密码认证）。
 - **push 有护栏**：--dest 拒绝浅层/系统目录；rsync --delete 不删排除项；同步前在服务器 /tmp 打快照并给出回滚命令。
 - 只用 Python 标准库 + 本机 `ssh` / `scp` / `tar`。
 
 用法示例（有多个服务器条目时每条都要加 --server <条目名>，写在子命令前后均可）：
+    python scripts/server.py list
+    python scripts/server.py check
     python scripts/server.py --server vps_la doctor
     python scripts/server.py ps --server vps_la
     python scripts/server.py health --port 8787
@@ -26,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import ipaddress
 import json
 import re
 import shlex
@@ -49,8 +52,23 @@ PROTECTED_DESTS = {"/", "/root", "/home", "/etc", "/var", "/usr", "/opt", "/srv"
 
 READ_ONLY_HINT = "只打印将要执行的命令；确认无误后加 --yes 真正执行"
 
-# load_server 读到的主机名/IP，打印命令时替换成占位符
+# 仅用于输出脱敏，绝不修改传给 subprocess 的参数。
 _SENSITIVE: list[str] = []
+_USERS: list[str] = []
+
+
+class ConfigError(ValueError):
+    """可直接展示的配置错误；消息不得包含配置值。"""
+
+
+class ServerSelection(argparse.Action):
+    """重复指定同一目标可接受，不同目标必须报错，不能以后者覆盖。"""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        previous = getattr(namespace, self.dest, None)
+        if previous is not None and previous != values:
+            parser.error("重复的 --server 不一致，拒绝选择目标")
+        setattr(namespace, self.dest, values)
 
 
 def out(text: str = "") -> None:
@@ -106,13 +124,121 @@ def server_entry_names(data: dict) -> list[str]:
             if not k.startswith("_") and isinstance(v, dict) and ("host" in v or "ssh_alias" in v)]
 
 
-def load_server(name: str | None) -> tuple[str, dict]:
-    if not SECRETS.exists():
-        die(f"缺少 {SECRETS}（从 private.example/ 复制后填写）")
+def _unique_object(pairs: list[tuple[str, object]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ConfigError("private/secrets.json 含重复 JSON 字段，请在本机修正")
+        result[key] = value
+    return result
+
+
+def read_server_data() -> dict:
+    """读取配置，但错误信息不带原文、路径或字段值。"""
     try:
-        data = json.loads(SECRETS.read_text(encoding="utf-8"))
+        data = json.loads(SECRETS.read_text(encoding="utf-8-sig"), object_pairs_hook=_unique_object)
+    except FileNotFoundError:
+        raise ConfigError("缺少 private/secrets.json（从 private.example/ 复制后填写）") from None
     except json.JSONDecodeError as exc:
-        die(f"{SECRETS} 不是合法 JSON：{exc}")
+        raise ConfigError(f"private/secrets.json 不是合法 JSON（第 {exc.lineno} 行，第 {exc.colno} 列）") from None
+    except (OSError, UnicodeError):
+        raise ConfigError("无法读取 private/secrets.json，请检查权限与 UTF-8 编码") from None
+    if not isinstance(data, dict):
+        raise ConfigError("private/secrets.json 顶层必须是 JSON 对象")
+    if any(not key or any(ord(c) < 32 or ord(c) == 127 for c in key) for key in data):
+        raise ConfigError("private/secrets.json 条目名不能为空或含控制字符")
+    return data
+
+
+def _text_field(entry: dict, field: str) -> str:
+    value = entry.get(field)
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        raise ConfigError(f"{field} 必须是字符串")
+    if any(ord(c) < 32 or ord(c) == 127 for c in value):
+        raise ConfigError(f"{field} 不能含控制字符")
+    value = value.strip()
+    return "" if value.startswith("<") else value
+
+
+def normalize_server(entry: dict, *, check_key: bool = False) -> dict:
+    """别名模式完全沿用 ssh_config；直接连接模式才使用其他字段。"""
+    known_hosts = _text_field(entry, "known_hosts_path")
+    if known_hosts and check_key:
+        _check_file(known_hosts, "known_hosts_path")
+    extra = {"known_hosts_path": known_hosts} if known_hosts else {}
+    alias = _text_field(entry, "ssh_alias")
+    if alias:
+        if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", alias):
+            raise ConfigError("ssh_alias 必须是单个 SSH 别名，不能含选项、空白或路径")
+        return {"ssh_alias": alias, **extra}
+
+    host = _text_field(entry, "host")
+    if not host:
+        raise ConfigError("host 与 ssh_alias 均未填写（占位值视为未填写）")
+    if host.startswith("[") and host.endswith("]"):
+        host = host[1:-1]
+    if ":" in host:
+        try:
+            ipaddress.IPv6Address(host)
+        except ValueError:
+            raise ConfigError("host 不是有效的 IPv6 地址") from None
+        if not re.fullmatch(r"[A-Za-z0-9_.:%-]+", host):
+            raise ConfigError("host 含不支持的字符")
+    elif not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", host):
+        raise ConfigError("host 必须是主机名或 IP，不能含选项、用户、空白或路径")
+
+    user = _text_field(entry, "user") or "root"
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]*\$?", user):
+        raise ConfigError("user 不是支持的 SSH 用户名格式")
+    port = entry.get("port")
+    if isinstance(port, str):
+        port = port.strip()
+        if not port or port.startswith("<"):
+            port = None
+        elif not re.fullmatch(r"[0-9]+", port):
+            raise ConfigError("port 必须是 1 到 65535 的整数")
+        else:
+            port = int(port)
+    if port is None:
+        port = 22
+    if type(port) is not int or not 1 <= port <= 65535:
+        raise ConfigError("port 必须是 1 到 65535 的整数")
+    key = _text_field(entry, "key_path")
+    if key and check_key:
+        _check_file(key, "key_path")
+    return {"host": host, "user": user, "port": port, "key_path": key, **extra}
+
+
+def _check_file(value: str, field: str) -> None:
+    try:
+        exists = Path(value).expanduser().is_file()
+    except (OSError, RuntimeError, ValueError):
+        exists = False
+    if not exists:
+        raise ConfigError(f"{field} 指向的文件不存在或不可访问")
+
+
+def _remember_sensitive(entry: dict) -> None:
+    for field in ("host", "ssh_alias", "key_path", "known_hosts_path", "password", "bootstrap_password"):
+        value = entry.get(field)
+        if isinstance(value, str) and value.strip() and not value.strip().startswith("<"):
+            _SENSITIVE.append(value.strip())
+            if field in ("key_path", "known_hosts_path"):
+                _SENSITIVE.append(value.strip().replace("\\", "\\\\"))
+                try:
+                    path = Path(value.strip()).expanduser()
+                    _SENSITIVE.extend((str(path), path.as_posix(), str(path).replace("\\", "\\\\")))
+                except (OSError, RuntimeError, ValueError):
+                    pass  # 未参与连接的旧字段不应阻断别名模式。
+    user = entry.get("user")
+    if isinstance(user, str) and user.strip() and not user.strip().startswith("<"):
+        _USERS.append(user.strip())
+
+
+def load_server(name: str | None) -> tuple[str, dict]:
+    data = read_server_data()
     names = server_entry_names(data)
     if not name:
         if not names:
@@ -121,27 +247,37 @@ def load_server(name: str | None) -> tuple[str, dict]:
             die(f"private/secrets.json 里有多个服务器条目（{'、'.join(names)}），"
                 "请用 --server <条目名> 指定目标服务器")
         name = names[0]
-    entry = data.get(name)
-    if not isinstance(entry, dict):
+    if name not in names:
         die(f"private/secrets.json 里没有服务器条目 `{name}`（现有服务器条目：{'、'.join(names) or '无'}）")
-    if not entry.get("ssh_alias") and not entry.get("host"):
-        die(f"条目 `{name}` 既没有 host 也没有 ssh_alias")
-    host = str(entry.get("host") or "").strip()
-    if host and not host.startswith("<"):
-        _SENSITIVE.append(host)
+    raw = data[name]
+    try:
+        entry = normalize_server(raw, check_key=True)
+    except ConfigError as exc:
+        raise ConfigError(f"条目 `{name}`：{exc}") from None
+    _remember_sensitive(raw)
+    _remember_sensitive(entry)
     out(f"目标服务器：{name}（ssh {target_label(entry)}）")
     return name, entry
 
 
 def target_label(entry: dict) -> str:
-    """给人看的连接目标：有别名显示别名，否则不显示真实主机。"""
-    alias = str(entry.get("ssh_alias") or "").strip()
-    return alias or f"{entry.get('user', 'root')}@<host>"
+    """只显示连接模式，具体目标由上一行的服务器条目名辨认。"""
+    return "<ssh-alias>" if entry.get("ssh_alias") else "<user>@<host>"
+
+
+def known_hosts_options(entry: dict) -> list[str]:
+    path = entry.get("known_hosts_path")
+    if not path:
+        return []
+    path = Path(path).expanduser().as_posix().replace('"', '\\"')
+    return ["-o", f'UserKnownHostsFile="{path}"', "-o", "StrictHostKeyChecking=yes"]
 
 
 def ssh_cmd(entry: dict) -> list[str]:
     """构造 ssh 基础命令（不包含远程命令本身）。"""
+    entry = normalize_server(entry)
     base = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=30"]
+    base += known_hosts_options(entry)
     alias = str(entry.get("ssh_alias") or "").strip()
     if alias:
         return base + [alias]
@@ -157,12 +293,14 @@ def ssh_cmd(entry: dict) -> list[str]:
 
 def scp_cmd(entry: dict) -> list[str]:
     """scp 的选项部分（主机/别名由 scp_target 用 `目标:路径` 形式给出）。"""
+    entry = normalize_server(entry)
     base = ["scp", "-q", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10"]
+    base += known_hosts_options(entry)
     alias = str(entry.get("ssh_alias") or "").strip()
     key = str(entry.get("key_path") or "").strip()
     if alias:
-        # 走 ssh_config 别名时，端口/私钥都由别名提供
-        return base + (["-i", str(Path(key).expanduser())] if key else [])
+        # 与 ssh 一致：别名模式的用户、端口和私钥全部由 ssh_config 提供。
+        return base
     port = str(entry.get("port") or 22)
     cmd = base + ["-P", port]
     if key:
@@ -172,6 +310,7 @@ def scp_cmd(entry: dict) -> list[str]:
 
 def scp_target(entry: dict, remote_path: str) -> str:
     """给 scp 用的 `[user@]host:path` 目标（别名优先，scp 同样认 ~/.ssh/config 别名）。"""
+    entry = normalize_server(entry)
     alias = str(entry.get("ssh_alias") or "").strip()
     if alias:
         return f"{alias}:{remote_path}"
@@ -179,6 +318,8 @@ def scp_target(entry: dict, remote_path: str) -> str:
     if not host:
         die("条目里既没有 ssh_alias 也没有 host，scp 无法构造目标")
     user = str(entry.get("user") or "root").strip()
+    if ":" in host:
+        host = f"[{host}]"
     return f"{user}@{host}:{remote_path}"
 
 
@@ -188,17 +329,24 @@ def run(cmd: list[str], quiet: bool = False) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
+def _mask_text(text: str) -> str:
+    for value in sorted(set(_SENSITIVE), key=len, reverse=True):
+        text = text.replace(value, "<hidden>")
+    for user in set(_USERS):
+        # 不把 /root 等路径中的同名片段替换掉。
+        text = re.sub(r"(?<![\w/\\.-])" + re.escape(user) + r"(?![\w/\\.-])", "<user>", text)
+    return text
+
+
 def _mask(cmd: list[str]) -> list[str]:
-    """打印前隐藏敏感项：-i 后的私钥路径、命令里出现的服务器主机名/IP。"""
+    """打印前隐藏已知连接信息及 -i 后的私钥路径。"""
     masked, skip = [], False
     for part in cmd:
         if skip:
             masked.append("<hidden>")
             skip = False
             continue
-        for s in _SENSITIVE:
-            part = part.replace(s, "<host>")
-        masked.append(part)
+        masked.append(_mask_text(part))
         if part in ("-i", "--password-stdin"):
             skip = True
     return masked
@@ -230,15 +378,43 @@ def show(res: subprocess.CompletedProcess, what: str = "") -> bool:
     body = (res.stdout or "").rstrip()
     err = (res.stderr or "").rstrip()
     if body:
-        out(body)
+        out(_mask_text(body))
     if err:
-        out(("[stderr] " if ok else "ERROR: ") + err)
+        out(("[stderr] " if ok else "ERROR: ") + _mask_text(err))
     if not ok and not err:
         out(f"ERROR: {what or '命令'} 退出码 {res.returncode}")
     return ok
 
 
 # ---------------------------------------------------------------- 子命令
+
+def cmd_config(args) -> int:
+    """list/check 只读本地配置，绝不启动 SSH 或其他子进程。"""
+    data = read_server_data()
+    names = server_entry_names(data)
+    if args.server:
+        if args.server not in names:
+            raise ConfigError("指定的服务器条目不存在；用 list 查看条目名")
+        names = [args.server]
+    if not names:
+        out("尚未登记服务器（需要带 host 或 ssh_alias 的条目）")
+        return 1 if args.subcommand == "check" else 0
+    failed = False
+    out("服务器条目 | 连接模式 | 本地配置")
+    for name in names:
+        entry = data[name]
+        alias = entry.get("ssh_alias")
+        mode = "SSH 别名" if isinstance(alias, str) and alias.strip() and not alias.strip().startswith("<") else "主机直连"
+        try:
+            normalize_server(entry, check_key=True)
+            status = "有效"
+        except ConfigError as exc:
+            failed = True
+            status = f"无效：{exc}"
+        out(f"{name} | {mode} | {status}")
+    out("仅检查本地配置；未验证网络、SSH 别名解析、密钥认证或服务状态。")
+    return 1 if failed else 0
+
 
 def cmd_doctor(args) -> int:
     _, entry = load_server(args.server)
@@ -253,7 +429,7 @@ def cmd_doctor(args) -> int:
     out(f"  私钥   {'<已配置>' if entry.get('key_path') else '(用 ssh 别名/默认密钥)'}")
     out(f"  入口   ssh {target_label(entry)}")
     if not entry.get("ssh_alias") and not entry.get("key_path"):
-        out("  提示   没有别名也没有 key_path：若只能密码登录，本机无法脚本化（无 sshpass）")
+        out("  提示   server.py 仅支持密钥登录；只有密码时按 00-服务器登记与多机管理.md 的首次接入流程处理")
 
     head("连通性")
     res = remote(entry, "hostname; uptime | tr -s ' '; cat /etc/os-release | sed -n 2p; uname -r")
@@ -264,18 +440,38 @@ def cmd_doctor(args) -> int:
         return 1
 
     head("运行时")
-    show(remote(entry, "docker --version; docker-compose version 2>/dev/null | head -1; "
-                       "docker compose version 2>/dev/null | head -1; "
-                       "command -v node >/dev/null && node -v || echo 'node: MISSING(宿主机)'"))
+    probe = remote(entry, "if command -v docker >/dev/null 2>&1; then echo DOCKER_PRESENT; "
+                          "else echo DOCKER_MISSING; fi", quiet=True)
+    docker_present = probe.returncode == 0 and probe.stdout.strip() == "DOCKER_PRESENT"
+    if probe.returncode != 0 or probe.stdout.strip() not in ("DOCKER_PRESENT", "DOCKER_MISSING"):
+        show(probe, "Docker 安装状态探测")
+        problems.append("无法确认 Docker 安装状态；容器和网络检查已跳过")
+    elif not docker_present:
+        out("  Docker 未安装：跳过容器和 Docker 网络检查（新机可正常登记）")
+    else:
+        if not show(remote(entry, "docker --version"), "Docker 版本"):
+            problems.append("Docker 已安装，但版本检查失败")
+        compose = ("if docker compose version >/dev/null 2>&1; then docker compose version; "
+                   "elif command -v docker-compose >/dev/null 2>&1; then docker-compose version; "
+                   "else echo 'Compose 未安装（可选）'; fi")
+        if not show(remote(entry, compose), "Compose 版本"):
+            problems.append("Compose 版本检查失败")
+    if not show(remote(entry, "if command -v node >/dev/null 2>&1; then node -v; "
+                              "else echo 'node 未安装（宿主机可选）'; fi"), "Node 版本"):
+        problems.append("Node 版本检查失败")
 
     head("资源")
-    show(remote(entry, "free -m | head -2; df -h / | tail -1"))
+    if not show(remote(entry, "free -m && df -h /"), "资源检查"):
+        problems.append("服务器资源检查失败")
 
-    head("容器")
-    show(remote(entry, 'docker ps --format "{{.Names}}|{{.Image}}|{{.Status}}|{{.Ports}}"'))
+    if docker_present:
+        head("容器")
+        if not show(remote(entry, 'docker ps --format "{{.Names}}|{{.Image}}|{{.Status}}|{{.Ports}}"'), "容器检查"):
+            problems.append("Docker 容器检查失败（检查服务状态和权限）")
 
-    head("网络")
-    show(remote(entry, 'docker network ls --format "{{.Name}}"'))
+        head("网络")
+        if not show(remote(entry, 'docker network ls --format "{{.Name}}"'), "Docker 网络检查"):
+            problems.append("Docker 网络检查失败")
 
     if problems:
         head("结论")
@@ -330,7 +526,7 @@ def cmd_exec(args) -> int:
         die("没给要执行的命令，例如：exec --yes -- 'uname -a'")
     if not args.yes:
         head(READ_ONLY_HINT)
-        out(f"$ ssh {target_label(entry)} {command!r}")
+        out(_mask_text(f"$ ssh {target_label(entry)} {command!r}"))
         return 0
     return 0 if show(remote(entry, command)) else 1
 
@@ -677,21 +873,25 @@ def cmd_push(args) -> int:
 
 # ---------------------------------------------------------------- 入口
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    _SENSITIVE.clear()
+    _USERS.clear()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     server_help = ("private/secrets.json 里的服务器条目名；只有一个服务器条目时可省略，"
                    "有多个时必须指定。写在子命令前后均可")
     parser = argparse.ArgumentParser(description="服务器运维封装（只读优先，写操作需 --yes）")
-    parser.add_argument("--server", default=None, help=server_help)
+    parser.add_argument("--server", dest="server_before", default=None, action=ServerSelection, help=server_help)
     # 子命令也接受 --server；SUPPRESS 保证子命令里没写时不会覆盖主命令上的值
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--server", default=argparse.SUPPRESS, help=server_help)
+    common.add_argument("--server", default=argparse.SUPPRESS, action=ServerSelection, help=server_help)
     sub = parser.add_subparsers(dest="subcommand", required=True)
 
     def add(name, **kw):
         return sub.add_parser(name, parents=[common], **kw)
 
+    add("list", help="离线：列出服务器条目、连接模式与配置状态").set_defaults(func=cmd_config)
+    add("check", help="离线：检查全部或指定服务器配置").set_defaults(func=cmd_config)
     add("doctor", help="只读：本机依赖 + 连通性 + 服务器基线").set_defaults(func=cmd_doctor)
     add("ps", help="只读：容器列表").set_defaults(func=cmd_ps)
 
@@ -733,9 +933,16 @@ def main() -> int:
     p.add_argument("--allow-shallow-dest", action="store_true", help="允许少于 3 级的目标目录")
     p.set_defaults(func=cmd_push)
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    after = getattr(args, "server", None)
+    if args.server_before and after and args.server_before != after:
+        parser.error("子命令前后的 --server 不一致，拒绝选择目标")
+    args.server = after or args.server_before
     try:
         return args.func(args)
+    except ConfigError as exc:
+        out(f"ERROR: {exc}")
+        return 1
     except KeyboardInterrupt:
         out("已中断")
         return 130

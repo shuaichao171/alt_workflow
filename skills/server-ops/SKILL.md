@@ -5,7 +5,9 @@ description: 登记与选择远程服务器，执行部署、更新、迁移、�
 
 # 服务器运维
 
-> 何时使用：在远程服务器（VPS / 云主机）上做部署、更新、容器与数据迁移、备份回滚、Nginx / 宝塔配置、只读巡检与排障时。
+> 何时使用：新增服务器、维护多服务器清单与服务归属，或在远程服务器（VPS / 云主机）上做部署、更新、容器与数据迁移、备份回滚、Nginx / 宝塔配置、只读巡检与排障时。
+
+仅登记本地连接配置和档案时，按 [00-服务器登记与多机管理.md](00-服务器登记与多机管理.md) 操作；下列备份、变更、回滚与分层验证要求适用于实际远程变更。
 
 ## 铁律（动手前先读完）
 
@@ -25,6 +27,7 @@ description: 登记与选择远程服务器，执行部署、更新、迁移、�
 
 | 文件 | 什么时候读 |
 | --- | --- |
+| [00-服务器登记与多机管理.md](00-服务器登记与多机管理.md) | 新增服务器、选择目标、整理服务归属或扩展到更多机器 |
 | [01-连接与只读巡检.md](01-连接与只读巡检.md) | 第一次连服务器、日常巡检、排障前收集事实 |
 | [02-部署与更新.md](02-部署与更新.md) | 推代码、跑安装脚本、重启容器 |
 | [03-数据与凭据迁移.md](03-数据与凭据迁移.md) | 迁移账号/密钥/配置，或把本机数据搬到服务器 |
@@ -32,18 +35,17 @@ description: 登记与选择远程服务器，执行部署、更新、迁移、�
 | [05-验证清单.md](05-验证清单.md) | 变更之后；选择适用层级，按目标服务调整命令示例 |
 | [06-宝塔与-Nginx.md](06-宝塔与-Nginx.md) | 域名 / 反代 / 证书 / SSE 相关 |
 | [07-踩坑与实测结论.md](07-踩坑与实测结论.md) | 动手前扫一眼，避免重复踩坑 |
-| [services/](services/) | 具体服务的事实档案：目录、容器、数据文件、管理 API、依赖方 |
-| `private/services/`（不公开） | 含端口、协议组合、网络拓扑的个人服务档案与实测记录，按服务名找；不含密钥值，可以直接读 |
+| [services/](services/) | 已有服务参考；只适用于档案标明的服务器，不作为所有机器的默认配置 |
+| `private/servers/INDEX.md`（不公开） | 服务器 ID、用途、档案入口；先确定目标再操作 |
+| `private/services/<服务器条目名>/`（不公开） | 各台机器的服务实例与实测记录；旧档案位置由服务器清单指向，不含密钥值，可以直接读 |
 
 ## 环境与凭据
 
-- 连接信息：`private/secrets.json` 里带 `host` 或 `ssh_alias` 的条目就是服务器条目（字段 `host` / `port` / `user` / `ssh_alias` / `key_path`），可以有多条。只用密钥认证，不保存 SSH 密码（脚本也不支持密码登录）。
-  **不要读值、不要在回复里复述**；交给 `scripts/server.py` 或 `ssh <别名>` 用。
-- **选择目标服务器**：`scripts/server.py` 用 `--server <条目名>` 指定目标，写在子命令前后都可以。只有一个服务器条目时可以省略；有多个时必须写，否则脚本报错退出，并列出可选的条目名。
-  每条命令开头会打印「目标服务器：<条目名>」，执行写操作前先核对。哪个服务部署在哪个条目上，看服务档案。
-- 服务器目录：占位名写在 `private/paths.md` 的「服务器」小节（`VPS_DOCKER_ROOT`、`VPS_LOOMY_DEPLOY_DIR`、
-  `VPS_BT_VHOST_DIR` …）；本文件与子文件里一律只用占位名。
-- 统一用 `ssh <alias>`（别名定义在 `~/.ssh/config`）与密钥认证，不要在文档里散落 IP。
+- 连接信息：`private/secrets.json` 里带 `host` 或 `ssh_alias` 的条目就是服务器条目，可以有多条。凭据结构保持不变；**不要读值、不要在回复里复述**，交给 `scripts/server.py` 使用。长期连接只用密钥认证；只有密码时的初次接入按 [00 的临时凭据流程](00-服务器登记与多机管理.md) 处理，验证密钥登录后删除本次临时密码；历史凭据不在登记其他服务器时顺带删除。
+- **选择目标服务器**：先查 `private/servers/INDEX.md` 与对应服务档案，再用 `--server <条目名>` 指定目标，写在子命令前后都可以。AI 生成的远程命令始终带目标；脚本兼容只有一个条目时省略，多条目时省略会报错。目标不明确时先澄清，不按“第一台”或历史印象选择。
+  每条远程命令开头会打印「目标服务器：<条目名>」，执行写操作前核对。跨机迁移须分别标明源服务器、目标服务器及其目录，不能复用同一套路径假设。
+- 服务器目录统一在 `private/paths.md` 登记，新增占位名包含服务器 ID（如 `SRV_<服务器ID大写>_<用途>_DIR`）。旧 `VPS_*` 保留原归属，不能改指向新机器；同机的目录、服务与运行时见该机档案。
+- 支持 SSH 别名与直接主机两种模式。有有效 `ssh_alias` 时，SSH / SCP 都完全使用 `~/.ssh/config` 中的身份，忽略条目中的 host / port / user / key_path；别名未填时才使用这些字段。空白和 `<...>` 占位值均视为未填写。两种模式都只走密钥认证，不要在文档里散落 IP。
 - 先核实本机与目标服务器当前的 shell、运行时和命令可用性。历史 Windows + MSYS 环境曾没有 `rsync` / `sshpass`，不能把该记录当成当前或其他机器的事实。本机缺少 `rsync`、但具备 `tar` / `scp` 且服务器具备 `rsync` 时，可本机打包上传，再在服务器侧同步；工具变化不改变上述密钥认证要求。
   通过 Git Bash / MSYS 执行命令时，还需注意它会改写 POSIX 路径参数（把 `/www/...` 变成 Git 安装目录下的路径）。
   优先交给 `scripts/server.py` 处理远程路径；在该 shell 中手工执行 ssh/scp 时加 `MSYS_NO_PATHCONV=1` 前缀，不把这个 shell 专属设置套用到其他环境。
@@ -52,19 +54,24 @@ description: 登记与选择远程服务器，执行部署、更新、迁移、�
 
 命令中的 `scripts/` 相对于工作流根目录；在其他项目里工作时写成 `python <工作流根目录>/scripts/server.py …`。
 
-下例的 loomy-proxy 部署在 `vps_la` 条目上；换服务时把 `--server` 换成该服务所在的条目名。
+先离线列出与检查连接配置；远程示例中的条目、容器、端口与目录都需从目标档案确认。
 
 ```bash
-# 只读，随时可跑
-python scripts/server.py --server vps_la doctor     # 本机依赖 + 连通性 + 服务器基线 + 容器状态
-python scripts/server.py --server vps_la ps
-python scripts/server.py --server vps_la health --port 8787
-python scripts/server.py --server vps_la logs --container loomy-proxy --tail 100
+# 离线，不连接服务器；只显示条目名、模式和配置状态
+python scripts/server.py list
+python scripts/server.py check
+python scripts/server.py --server <条目名> check
+
+# 远程只读
+python scripts/server.py --server <条目名> doctor
+python scripts/server.py --server <条目名> ps
+python scripts/server.py --server <条目名> health --port <服务端口>
+python scripts/server.py --server <条目名> logs --container <容器名> --tail 100
 
 # 写操作：默认只打印要执行的命令，必须加 --yes 才真跑
-python scripts/server.py --server vps_la exec    --yes -- 'cd <VPS_LOOMY_DEPLOY_DIR> && docker-compose ps'
-python scripts/server.py --server vps_la backup  --yes --dir <VPS_LOOMY_DEPLOY_DIR> --files data/accounts.json data/keys.json
-python scripts/server.py --server vps_la push    --yes --src E:/path/to/project --dest <VPS_LOOMY_SRC_DIR>
+python scripts/server.py --server <条目名> exec    --yes -- '<远程命令>'
+python scripts/server.py --server <条目名> backup  --yes --dir <部署目录> --files <相对文件>
+python scripts/server.py --server <条目名> push    --yes --src <本地项目目录> --dest <服务器源码目录>
 ```
 
 脚本只用标准库 + 本机 `ssh` / `scp` / `tar`，`--help` 看全部参数。
@@ -79,9 +86,4 @@ python scripts/server.py --server vps_la push    --yes --src E:/path/to/project 
 
 ## 新增服务器 / 服务
 
-1. `private/secrets.json` 加一条连接凭据。只有公开文件会引用这个条目名时，才在 `private.example/secrets.json` 加同名占位条目（见 [rules/20](../../rules/20-secrets.md)）。
-2. `private/paths.md` 的「服务器」小节补目录占位名；同样只有被公开文件引用的占位名才进 `private.example/paths.md`。
-3. 建服务档案（目录、容器或 systemd 单元、数据文件、管理 API、依赖方、更新与回滚）：
-   - 不含可识别个人服务器的信息时，写 `services/<服务名>.md`，由本文「文档索引」的 services/ 一行统一覆盖；
-   - 含端口、协议组合、网络拓扑时，写 `private/services/<服务名>.md`，公开文件里不要链接它。
-4. `python scripts/server.py --server <条目名> doctor` 确认能连上并看到该服务。
+按 [00-服务器登记与多机管理.md](00-服务器登记与多机管理.md) 完成：稳定 ID → 凭据条目 → 服务器清单与档案 → 离线检查 → 指定目标只读验证。新增一台通常只改 `private/`，不需要复制技能或改脚本。

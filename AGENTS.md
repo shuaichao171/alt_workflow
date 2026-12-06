@@ -9,7 +9,7 @@
 2. **选择技能**：根据当前任务内容，在 [skills/INDEX.md](skills/INDEX.md) 中选择覆盖任务所需的最少技能；动手前完整读取选中技能的 `SKILL.md`，参考资料按需读取。没有匹配技能时直接使用现有能力。
 3. **调用子代理**：优先使用当前宿主足够胜任的工具和原生子代理；需要补充能力或指定后端时，再查 [agents/INDEX.md](agents/INDEX.md) 使用脚本代理。技能明确要求的独立复核按其流程执行；位图生成按所选技能执行。
 4. **本机环境信息**：需要本机软件路径、游戏目录等信息时，查 [private/paths.md](private/paths.md)。该文件不存在时，参照 [private.example/](private.example/) 提示用户补充，不要自己猜测路径。
-   - 涉及**远程服务器**（部署、更新、数据迁移、备份回滚、Nginx/宝塔、巡检排障）时：连接凭据在 [private/secrets.json](private/secrets.json) 的服务器条目里（由脚本读取，不要读值或复述），方法与铁律读 [skills/server-ops/SKILL.md](skills/server-ops/SKILL.md)。
+   - 涉及**远程服务器**（新增登记、部署、更新、数据迁移、备份回滚、Nginx/宝塔、巡检排障）时：先查 `private/servers/INDEX.md` 确认服务器与服务归属；连接凭据在 [private/secrets.json](private/secrets.json) 的同名服务器条目里（由脚本读取，不要读值或复述），方法与铁律读 [skills/server-ops/SKILL.md](skills/server-ops/SKILL.md)。清单缺失时用 `python scripts/server.py list` 离线列出条目，不猜目标。
 5. **任务内容变化时**：重新判断适用规则、技能与子代理；已读且仍在上下文中的未变内容无需重复加载。
 
 | 触发条件 | 操作前读取 |

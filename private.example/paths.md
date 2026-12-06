@@ -54,6 +54,10 @@
 
 ## 服务器（VPS）
 
+每台服务器按 ID 分组，服务器清单见 [servers/INDEX.md](servers/INDEX.md)。新增目录占位名使用 `SRV_<ID大写>_<用途>_DIR`；只在私有档案中引用的新增占位名无需加入本公开模板。
+
+下列旧 `VPS_*` 固定属于其原有服务器，在该机档案中明确归属。新增机器不能覆盖这些值，即使两台机器的目录字符串恰好相同。
+
 | 占位名 | 说明 | 路径 |
 | --- | --- | --- |
 | `VPS_LA_ALIAS` | 服务器 SSH 别名（配合 `~/.ssh/config` 使用） | `<别名，如 vps-la>` |
@@ -64,4 +68,4 @@
 | `VPS_BT_VHOST_DIR` | 宝塔 Nginx vhost 目录 | `<如 /www/server/panel/vhost/nginx>` |
 | `VPS_BT_CERT_DIR` | 宝塔证书目录 | `<如 /www/server/panel/vhost/cert>` |
 
-> 连接信息（host / port / user / ssh_alias / key_path）写在 `secrets.json` 的服务器条目里，不写在本文件。只用密钥认证，不在任何文件里保存 SSH 密码。
+> 连接信息（host / port / user / ssh_alias / key_path / known_hosts_path）由 `secrets.json` 的对应服务器条目提供，本表只登记路径与用途。日常连接只用密钥认证；本表不存 SSH 密码，首次接入的临时密码处理见 [服务器登记流程](../skills/server-ops/00-服务器登记与多机管理.md)。

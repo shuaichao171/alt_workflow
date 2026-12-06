@@ -61,7 +61,7 @@
 
 ## 贴图与美术
 
-- 生成或改画模组贴图时，按[生成/编辑位图](../image-gen/SKILL.md)使用 ImageGen 生成位图素材，并按 mod-skills 的 `dst-texture-style` 把风格要求写进提示词。根据三视图制作角色贴图时，将三视图作为参考，按需要生成各朝向和透明分件。
+- 生成或改画模组贴图时，按[生成/编辑位图](../image-gen/SKILL.md)使用 ImageGen 生成位图素材，并按 mod-skills 的 `dst-texture-style` 把风格要求写进提示词。根据三视图制作角色贴图时，三视图是唯一的外观参考，按需要生成各朝向和透明分件；原版角色素材只提供位置、肢体大致大小和摆放形状，不作画面参考（规则见人物拆件技能「原版参考的使用边界」）。
 - SVG、Canvas 和其他程序绘图仅在用户明确要求相应画源时用于绘制贴图主体。生图后的裁剪、对齐、合成预览和打包可以用脚本完成。维护既有 Canvas 画源或校样时，参照[饥荒手绘美术](../dst-canvas-art/SKILL.md)。
 - 解析、转换 `.tex`、`build.bin`、`anim.bin`，或打包图集，用 [../dst-asset-tools/SKILL.md](../dst-asset-tools/SKILL.md)。
 

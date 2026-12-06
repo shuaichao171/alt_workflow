@@ -51,8 +51,9 @@ Markdown 链接相对所在文件；正文中的工作流路径相对工作流�
    python scripts/call_agent.py --doctor   # 更全面的环境自检（Pillow、private 配置、子模块）
    ```
 
-4. 需要连服务器时（可选）：在 `private/secrets.json` 填好服务器条目，先跑只读自检 `python scripts/server.py --server <条目名> doctor`（只有一个服务器条目时可省略 `--server`）；
-   方法与铁律见 `skills/server-ops/SKILL.md`（部署更新、数据迁移、备份回滚、验证清单、Nginx/宝塔）。
+4. 需要连服务器时（可选）：每台服务器在 `private/secrets.json` 使用独立、稳定的条目名，在 `private/servers/INDEX.md` 登记用途与服务归属。
+   先运行 `python scripts/server.py list` 和 `python scripts/server.py check` 离线检查，再对目标运行 `python scripts/server.py --server <条目名> doctor`。
+   新增步骤见 [服务器登记与多机管理](skills/server-ops/00-服务器登记与多机管理.md)；运维方法与铁律见 [服务器运维](skills/server-ops/SKILL.md)。
 
 ## 接入其他项目
 
@@ -73,7 +74,7 @@ Markdown 链接相对所在文件；正文中的工作流路径相对工作流�
 - **饥荒手绘美术**用于明确指定的 Canvas 手绘、既有画源维护和游戏视距校样，附带变宽墨线、分件工具、离线样张和图集检查脚本。见 [饥荒手绘美术](skills/dst-canvas-art/SKILL.md)。
 - **子代理**：复制 `agents/_template/`，在 `agents/INDEX.md` 登记；需要新的调用方式时在 `scripts/backends/` 加后端。
 - Python 脚本使用 Python 3.9+ 标准库；图片检查与 `--fix-alpha` 需要 Pillow。
-- **服务器运维**：技能在 `skills/server-ops/`，服务事实档案在 `skills/server-ops/services/`；配套 `scripts/server.py`（只读优先，写操作要 `--yes`，凭据只从 `private/secrets.json` 读、不回显）。
+- **服务器运维**：技能在 `skills/server-ops/`，私有服务器清单在 `private/servers/INDEX.md`；新建部署档案按 `private/services/<服务器条目名>/<服务名>.md` 区分同名服务的不同实例。配套 `scripts/server.py` 提供离线 `list` / `check` 和显式 `--server` 选择（只读优先，写操作要 `--yes`，凭据由脚本读取）。
 - **饥荒工坊上传**：技能在 `skills/steam-workshop-upload/`，配套 `scripts/workshop.ps1`（精简 C# 核心 + Klei 的 32 位 `steam_api.dll`，需要 .NET 10 SDK 与 x86 运行时）。授权规则只在 [rules/40-workshop-upload.md](rules/40-workshop-upload.md) 维护；任务配置、快照和构建产物放在目标项目的 `_ai_work/workshop/`。
 
 ## 公开前检查
