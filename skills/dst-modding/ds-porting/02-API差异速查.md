@@ -88,7 +88,7 @@
 - **加载与注册**：动作文件必须在 SG 文件前 `modimport`；构造期 `inst.prefab` 为 nil（`SpawnPrefab` 返回后才设）；`AddPrefabPostInit` 按名字挂，派生 prefab 需单独注册。
 - **常用签名**：`GetString(character, key)` 第一参传角色名字符串（`inst.prefab`）；`GetDistanceSqToPoint` 旧版只收 `Vector3`；停命名音用 `SoundEmitter:KillSound`。
 - **受击、图层与跟随**：霸体用 `not_hit_stunned`（忽略 `nointerrupt`）；自建帽子只切 `HEAD_HAIR` 不藏 `HEAD_HAT`；符号跟随单独用 `FollowSymbol`，不叠 `SetParent`；判状态查 `inst.sg.sg.states[name]`。
-- **无敌与随从存档**：`Health/Hunger:DoDelta` 对无敌实体直接返回（需 `ignore_invincible = true`）；自管宠物跨洞穴/火山须包装 `SaveGameIndex:GetSaveFollowers` 临时移出 `followers` 防复制。
+- **无敌与随从存档**：`Health/Hunger:DoDelta` 对无敌实体直接返回（需 `ignore_invincible = true`）；但 `DoDelta` 先执行 `health.redirect` 再判无敌，`SetVal`/`Kill` 不受无敌影响（细节见 02b `Health:DoDelta`）。自管宠物跨洞穴/火山须包装 `SaveGameIndex:GetSaveFollowers` 临时移出 `followers` 防复制。
 
 按子系统检索细节（**不要整篇读**）→ [02b-API细节检索](02b-API细节检索.md)：[动作与物品栏](02b-API细节检索.md#动作与物品栏)（`Action`/`deployable`/`GIVE`）、[组件事件时序](02b-API细节检索.md#组件事件时序)（`Pickable`/`Workable`/`Trader`/`Hunger`/`Fueled`/`ComplexProjectile`/轮盘/`PushScreen`）、[状态图与表现](02b-API细节检索.md#状态图与表现)（HUD/`HookCallback`/`FollowSymbol`/地图与 TMI/`wilsonbrain`/`HEAD_HAIR`）、[随从与 AI](02b-API细节检索.md#随从与-ai)（无人机/`IsWater`/拾取过滤/`merm`/`GetLeader`）、[存档与世界身份](02b-API细节检索.md#存档与世界身份)（`GetSaveFollowers`/水上跟随/室内切世界）。
 
