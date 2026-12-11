@@ -3,6 +3,8 @@
 //   node render.mjs stills <page.html> <outDir> t1 t2 ...        渲染若干静帧 PNG
 //   node render.mjs video  <page.html> <out.mp4> <start> <end> [fps] [workers]
 //       逐帧截图并通过管道交给 FFmpeg 编码（无声），多个浏览器标签并行渲染
+//   node render.mjs probe  <page.html> <events.json> <总时长> [fps]
+//       不截图，逐帧调用页面的 window.probeSfx 收集音效事件（供 sfx.mjs 使用）
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -62,6 +64,11 @@ async function openTab(port) {
       const shot = await send('Page.captureScreenshot', format === 'png' ? { format: 'png' } : { format: 'jpeg', quality: 95 });
       return Buffer.from(shot.data, 'base64');
     },
+    async evaluate(expr) {
+      const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
+      if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails.exception?.description || r.exceptionDetails));
+      return r.result.value;
+    },
     close() { ws.close(); },
   };
 }
@@ -111,4 +118,19 @@ if (mode === 'stills') {
   ff.stdin.end();
   await new Promise(r => ff.on('close', r));
   console.log(`完成 ${n} 帧，用时 ${((Date.now() - t0) / 1000).toFixed(1)} s → ${outArg}`);
+}
+ else if (mode === 'probe') {
+  const total = Number(rest[0]), fps = Number(rest[1] || 30), n = Math.ceil(total * fps), CH = 300;
+  const b = await launch(); const t0 = Date.now(); const ev = [];
+  try {
+    const tab = await openTab(b.port);
+    for (let f = 0; f < n; f += CH) {
+      ev.push(...JSON.parse(await tab.evaluate(`window.probeSfx(${f}, ${Math.min(n, f + CH)}, ${fps})`)));
+      if ((f / CH) % 10 === 0) console.log(`${f}/${n} 帧，${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    }
+    tab.close();
+  } finally { b.close(); }
+  writeFileSync(outArg, JSON.stringify(ev));
+  const count = {}; for (const [, k] of ev) count[k] = (count[k] || 0) + 1;
+  console.log(`事件 ${ev.length} 个`, JSON.stringify(count), `→ ${outArg}`);
 }
