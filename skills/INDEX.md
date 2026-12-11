@@ -4,7 +4,7 @@
 
 | 技能 | 何时使用 | 文件 |
 | --- | --- | --- |
-| 视频制作（探索中） | 使用实录、图片或代码动画剪视频、加字幕和配乐，或用 Remotion 预览与导出成片 | [video-production/SKILL.md](video-production/SKILL.md) |
+| 视频制作（探索中） | 使用实录、图片或代码动画剪视频、加字幕和配乐，或用 Remotion 预览与导出成片；没有素材时用代码画面 + AI 旁白 + 合成配乐做讲解/纪录类短片（如人物生平、技术史） | [video-production/SKILL.md](video-production/SKILL.md) |
 | 生成/编辑位图 | 需要制作或修改位图时使用 ImageGen，包括《饥荒》/《饥荒联机版》的模组贴图、角色分件和图标。有三视图或设定图时，作为生图参考。Codex 优先使用宿主 `imagegen` 技能和内置 `image_gen` 工具。 | [image-gen/SKILL.md](image-gen/SKILL.md) |
 | Chrome CDP 直连 | 在 Windows 上操作用户的真实 Chrome、复用现有标签页或登录态，或用户明确要求 CDP／不使用 computer-use 或 MCP server | [chrome-cdp/SKILL.md](chrome-cdp/SKILL.md) |
 | Windows 应用跨桌面启动 | 用户明确要求在另一个虚拟桌面启动应用，或启动后立即移走窗口；普通启动不自动移动 | [windows-app-launch/SKILL.md](windows-app-launch/SKILL.md) |

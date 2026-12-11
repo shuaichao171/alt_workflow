@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>代码视频骨架</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="lib.js"></script>
+<script src="timeline.js"></script>
+<script src="beats.js"></script>
+<script>
+// 画面页约定：window.ready() 做字体加载与预计算；window.renderFrame(t) 只由 t 决定画面（固定种子，不读系统时间）。
+const ctx = document.getElementById('c').getContext('2d');
+const TL = TIMELINE, TOTAL = TL.total, BEATS = beatTimes(TL);
+const FONT = '"Microsoft YaHei"';
+const beatAt = t => { let b = BEATS[0]; for (const x of BEATS) if (t >= x.t0) b = x; return b; };
+
+// 镜头：从 0 开始按固定步长积分平滑跟随，任意帧单独渲染结果都一致（可多标签并行、分段渲染）
+function desired(t) { const i = BEATS.indexOf(beatAt(t)); return { x: i * 900, z: i % 2 ? 1.15 : 1 }; }
+function camera(t) {
+  const c = { x: 0, z: 1 }, dt = 1 / 60;
+  for (let u = 0; u < t; u += dt) { const d = desired(u); c.x += (d.x - c.x) * (1 - Math.exp(-2.6 * dt)); c.z += (d.z - c.z) * (1 - Math.exp(-2 * dt)); }
+  return c;
+}
+
+window.ready = async () => { await loadFonts([`bold 96px ${FONT}`, `44px ${FONT}`]); makeGrain(); };
+
+window.renderFrame = t => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#05070d'; ctx.fillRect(0, 0, W, H);
+  const cam = camera(t);
+  // 世界层：一排节点，镜头跟着当前节拍移动
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(cam.z, cam.z); ctx.translate(-cam.x, 0);
+  BEATS.forEach((b, i) => {
+    const on = t >= b.t0, k = on ? easeOut((t - b.t0) / 0.6) : 0;
+    ctx.fillStyle = on ? `rgba(120,215,255,${0.4 + 0.6 * k})` : 'rgba(150,170,200,0.25)';
+    ctx.beginPath(); ctx.arc(i * 900, 0, 14 + 10 * k, 0, 7); ctx.fill();
+    if (b.big && on) { const q = clamp((t - b.t0) / 1.4); ctx.strokeStyle = `rgba(255,196,110,${1 - q})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(i * 900, 0, 30 + 500 * easeOut(q), 0, 7); ctx.stroke(); }
+  });
+  ctx.restore();
+  // 卡片：节拍开始后显现，下一个节拍前淡出
+  const b = beatAt(t), a = clamp((t - b.t0) / 0.5) * clamp((b.t1 - 0.1 - t) / 0.4);
+  ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.fillStyle = '#f2f6fb';
+  ctx.font = `bold 96px ${FONT}`; ctx.fillText(b.title, W / 2, 330);
+  ctx.font = `44px ${FONT}`; ctx.fillStyle = 'rgba(190,208,226,0.9)'; ctx.fillText(b.note, W / 2, 410); ctx.restore();
+  bloom(ctx, 0.45, 6); drawGrain(ctx, t, 0.035);
+  // 字幕：只在本句 [a, b] 内显示，前后 0.12 s 淡入淡出，避免两句重叠
+  for (const c of TL.clips) for (const s of c.subs) {
+    if (t < s.a || t > s.b) continue;
+    ctx.save(); ctx.globalAlpha = clamp(Math.min((t - s.a) / 0.12, (s.b - t) / 0.12));
+    ctx.font = `44px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#f2f5f8'; ctx.shadowColor = 'rgba(0,0,0,0.95)'; ctx.shadowBlur = 12;
+    ctx.fillText(s.text, W / 2, H - 80); ctx.restore();
+  }
+  const dark = Math.max(1 - clamp(t / 1.0), clamp((t - (TOTAL - 1.4)) / 1.2));
+  if (dark > 0) { ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.fillRect(0, 0, W, H); }
+};
+</script></body></html>

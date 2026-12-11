@@ -18,6 +18,7 @@
 | `CHROME_EXE` | Google Chrome 可执行文件（现有会话连接要求 144+） | `<chrome.exe 路径>` |
 | `CHROME_USER_DATA_DIR` | Chrome 数据根目录（包含 DevToolsActivePort，不是 Default 子目录） | `<数据根目录>` |
 | `BLENDER_DIR` | Blender | `<安装目录>` |
+| `QWEN3_TTS_DIR` | Qwen3-TTS 本地包（含 `model/` 与 `runtime/`；代码驱动视频的旁白配音用，可选） | `<安装目录>` |
 | `CLAUDE_DESKTOP_DIR` | Claude Desktop 安装目录（可选） | `<安装目录>` |
 | `REA_HOME` | REA（rea-agents）逆向工具本地源码（可选，逆向分析技能用） | `<目录>` |
 | `ORIGIN_DIR` | Origin 2021（COM ProgID `Origin.Application`；origin-plot 技能用） | `<安装目录>` |
