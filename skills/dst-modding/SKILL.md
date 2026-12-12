@@ -1,6 +1,11 @@
+---
+name: dst-modding
+description: 制作《饥荒》及《饥荒联机版》模组、人物动画、动作与贴图，调试、隔离测试或移植到单机版。做人物动作、角色动画或模仿某个动作梗时，默认先解包原版参考，沿用现有玩家外观。
+---
+
 # 《饥荒》开发
 
-> 何时使用：制作《饥荒》/《饥荒联机版》相关内容（模组、动作、贴图、调试日志等）。
+> 何时使用：制作《饥荒》/《饥荒联机版》模组、动作、贴图，调试测试或移植。给玩家做人物动画时，从[现有玩家动作](animation/07-现有玩家动作.md)开始。
 
 下文的大写占位名（如 `DST_DATA_DIR`）对应的实际路径记录在 [../../private/paths.md](../../private/paths.md)。
 
@@ -47,9 +52,9 @@
 ## 饥荒动作制作
 
 - 先读[动作流程入口](animation/README.md)和 [00-注意事项](animation/00-注意事项.md)，按用户要改变的对象选路线。
-- **给现有玩家加动作**时先读 [07-现有玩家动作](animation/07-现有玩家动作.md)。用户说“做一个饥荒人物动作”“人物能用的动作”“照原版 idle 做”时，先查原版调用并解包同形态待机或近似动作，再做新关键帧。保留玩家自身 Build 和换装，无需设计新人物或绘制三视图。仅为确需新增或修改的部件走美术流程。
+- **“饥荒人物动画”“角色动作”“人物能用的动作”默认给现有玩家加动作**，直接读 [07-现有玩家动作](animation/07-现有玩家动作.md)。提到其他游戏、人物、视频或梗时提取动作节奏和姿势。先查播放调用、实际解包同形态原版待机或近似动作，再排关键帧。沿用玩家的 Bank、当前 Build 与换装。没有新增美术需求时跳过人物设计、三视图、拆件生图和新人物注册。
   - 从[二进制资产工具的查帧与解包示例](../dst-asset-tools/SKILL.md#玩家动作查帧与解包)开始，按 [SCML 动作制作](mod-skills/dst-make-scml-animation/SKILL.md)检查轨道。需要接入时查[动画、Build 与图集](mod-skills/dst-assets-animation-atlas/SKILL.md)，实机按上节选测试流程。
-  - [玩家射箭复盘](../../references/dst/player-actions/bow-attack.md)记录选参考、排节奏、处理双手和换装、对齐事件与实测方法。帧数、触发方式和测试范围只属于该例。
+  - 按资源需求选案例。只动现有分件先看[回眸撩发闪避](../../references/dst/player-actions/hair-dodge.md)，默认交付仅含 `anim.bin` 的动作包。新增专属道具再看[玩家射箭](../../references/dst/player-actions/bow-attack.md)，只为新增部件制作贴图和 Build。帧数、触发方式与测试结果不可照搬。
 - 制作**新人物外观或新生物**时走 01、02 的外观与拆件流程。只有换皮需求时先查[玩家 Build 兼容要点](mod-skills/dst-character-parts/references/player-build-compatibility.md)。
 - 相关工具（ktools、FMOD Designer、动画贴图打包工具、OpenSpine 等）路径见 `private/paths.md`。
 - animation/ 流程按可独立发布设计，内部用 `*_HOME` 环境变量名引用工具路径；在本工作流内使用时按下表映射到 `private/paths.md` 的占位名取实际路径：

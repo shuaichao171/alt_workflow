@@ -3,6 +3,7 @@
 ## 玩家动作
 
 - [现有玩家动作流程与新对话模板](../../skills/dst-modding/animation/07-现有玩家动作.md)
+- [回眸撩发闪避](player-actions/hair-dodge.md)适合只加动作的任务。用待机和扶帽手势定挂点，保留玩家换装，编译纯 ANIM 并换人试播。
 - [玩家射箭复盘](player-actions/bow-attack.md)记录从原版待机和双手动作选参考、编排四向姿势、保留换装到游戏内验收的过程。
 
 ## 人物拆件

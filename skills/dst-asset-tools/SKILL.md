@@ -1,3 +1,8 @@
+---
+name: dst-asset-tools
+description: 解析、转换或校验《饥荒》及《饥荒联机版》的动画、Build、贴图与音频二进制资源，包括原版玩家动作查帧、解包、纯动作包核验、SCML 与动画 ZIP 互转、图集与哈希工具。
+---
+
 # 《饥荒》二进制资产工具
 
 > 何时使用：需要解析、修改或转换《饥荒》二进制资产——`anim.bin`、`build.bin`、`.tex`、`.fsb`、`.fev`，或做 Klei 哈希反查、碰撞盒重算、图集打包、资源名提取，或 **SCML ↔ 动画 ZIP 互转**。纯 Python 标准库；基础二进制工具来自 DMT 行为分析，SCML 主链路移植自 dst-lan，并按官方 SCML 规范修正采样。各模块验证范围见下文，不将历史全语料结论推广到新增功能。
@@ -17,6 +22,7 @@
 | PNG → .tex | `tools/png2tex.py` | `python tools/png2tex.py in.png out.tex [--fmt dxt5\|rgb\|rgba] [--no-mips] [--no-premultiply]` |
 | 动画改名/朝向/帧率（anim.bin/build.bin/zip） | `tools/anim_edit.py` | `--list` / `--rename-anim OLD NEW` / `--rename-symbol OLD NEW` / `--set-facing NAME 0x30` / `--framerate 30` |
 | 只读查原版动作、换装图层与挂点 | [tools/action_reference.py](tools/action_reference.py) | `python tools/action_reference.py action.zip --anim idle_loop --build-zip player.zip --frame 0`，见[查帧与解包示例](#玩家动作查帧与解包) |
+| 只读核验现有玩家的纯动作 ZIP | [tools/check_player_action.py](tools/check_player_action.py) | 核对包内只有 `anim.bin`、动作名、bank、方向、帧率和逐帧通道，见[纯动作包检查](#纯动作包检查) |
 | 动画 ZIP → SCML + PNG（内置反编译） | `tools/decompile_anim.py` | `python tools/decompile_anim.py animation.zip 新目录 [--build-zip build.zip] [--missing-images placeholder] [--json]` |
 | SCML + PNG → 动画 ZIP（内置编译） | `tools/compile_anim.py` | `python tools/compile_anim.py project.scml 新文件.zip [--size-limit 2048] [--format dxt5\|rgba] [--no-mips] [--json]` |
 | SCML ↔ ZIP 统一入口 | `tools/scml_convert.py` | `scml2zip in.scml new.zip [--build 名称]` / `zip2scml in.zip 新目录 [--name SCML文件名]`，各子命令支持 `--help` |
@@ -109,6 +115,27 @@ python tools/decompile_anim.py $pack $refDir --build-zip $hero --name idle_refer
 ```
 
 给反编译器传入 `--build-zip` 后，它只使用指定包的 Build。若原动作另有专属贴图，须单独核对原包。透明占位只帮助阅读轨道，不能据此验收实际外观。反编译出来的 `looping` 也要回到实际播放调用核对。
+
+## 纯动作包检查
+
+[现有玩家动作](../dst-modding/animation/07-现有玩家动作.md)复用游戏内现有分件时，按纯 ANIM 交付。下方的 `compile_anim.py` 和 `scml_convert.py scml2zip` 默认生成带 Build 与图集的完整包，不能直接用含人物示意图的工程来交付纯动作。官方链可从只含 `animation.xml` 的中间 ZIP 构建，详见[验收导出与游戏接入](../dst-modding/animation/04-验收导出与游戏接入.md#53-游戏实际贴图替换与原点验证)。
+
+在本技能目录，令 `$runtimeZip` 指向已编译的游戏动作包。下面是[回眸撩发闪避](../../references/dst/player-actions/hair-dodge.md)的检查参数。按新动作实际契约修改。
+
+```powershell
+$checks = @(
+    '--anim', 'avd_hair_dodge', '--bank', 'wilson',
+    '--facing', '0x05', '0x08', '0x02', '--frames', '60', '--no-events',
+    '--layers', 'HEAD', 'HEAD_HAT', 'HAT', 'ARM_normal', 'ARM_carry', 'SWAP_BODY', 'SWAP_BODY_TALL',
+    '--symbols', 'headbase', 'headbase_hat', 'swap_hat', 'swap_object', 'torso', 'foot', 'foot', 'hand', 'hand', 'hand'
+)
+python tools/check_player_action.py $runtimeZip @checks
+if ($LASTEXITCODE -ne 0) { throw '玩家纯动作包核验失败' }
+```
+
+- 仅用于根目录只有 `anim.bin` 的包。校验 ZIP、ANIM v4、目标基名的全部变体、指定 bank、方向集合、30 Hz 和非空帧。`--facing` 填实际掩码，`--bank` 默认 `wilson`。失败返回非零，成功输出 JSON、动画二进制 SHA-256 与同包尚未检查的其他动作名。多段动作需分段核对。
+- `--frames`、`--no-events`、`--layers`、`--symbols` 均可省略。图层和符号分别按哈希统计每一帧，重复名称表示最少出现次数。示例中三条 `hand` 引用包含空手和持物两种互斥分支。只在部分帧出现的通道另用 `action_reference.py --frame` 定位。检查不判断显隐、姿势、素材是否存在或实机效果。
+- 有专属道具 Build 的完整包走常规验包和实际装备核对，不适用此纯包检查。不能为了通过检查删除必需素材。
 
 ## 内置动画反编译
 
