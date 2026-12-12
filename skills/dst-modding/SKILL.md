@@ -46,7 +46,11 @@
 
 ## 饥荒动作制作
 
-- 动作制作流程：[animation/README.md](animation/README.md)，先读其中的 [00-注意事项](animation/00-注意事项.md)。
+- 先读[动作流程入口](animation/README.md)和 [00-注意事项](animation/00-注意事项.md)，按用户要改变的对象选路线。
+- **给现有玩家加动作**时先读 [07-现有玩家动作](animation/07-现有玩家动作.md)。用户说“做一个饥荒人物动作”“人物能用的动作”“照原版 idle 做”时，先查原版调用并解包同形态待机或近似动作，再做新关键帧。保留玩家自身 Build 和换装，无需设计新人物或绘制三视图。仅为确需新增或修改的部件走美术流程。
+  - 从[二进制资产工具的查帧与解包示例](../dst-asset-tools/SKILL.md#玩家动作查帧与解包)开始，按 [SCML 动作制作](mod-skills/dst-make-scml-animation/SKILL.md)检查轨道。需要接入时查[动画、Build 与图集](mod-skills/dst-assets-animation-atlas/SKILL.md)，实机按上节选测试流程。
+  - [玩家射箭复盘](../../references/dst/player-actions/bow-attack.md)记录选参考、排节奏、处理双手和换装、对齐事件与实测方法。帧数、触发方式和测试范围只属于该例。
+- 制作**新人物外观或新生物**时走 01、02 的外观与拆件流程。只有换皮需求时先查[玩家 Build 兼容要点](mod-skills/dst-character-parts/references/player-build-compatibility.md)。
 - 相关工具（ktools、FMOD Designer、动画贴图打包工具、OpenSpine 等）路径见 `private/paths.md`。
 - animation/ 流程按可独立发布设计，内部用 `*_HOME` 环境变量名引用工具路径；在本工作流内使用时按下表映射到 `private/paths.md` 的占位名取实际路径：
 

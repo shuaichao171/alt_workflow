@@ -16,6 +16,7 @@
 | .tex → PNG | `tools/tex2png.py` | `python tools/tex2png.py atlas-0.tex out.png [--mip 3] [--raw]` |
 | PNG → .tex | `tools/png2tex.py` | `python tools/png2tex.py in.png out.tex [--fmt dxt5\|rgb\|rgba] [--no-mips] [--no-premultiply]` |
 | 动画改名/朝向/帧率（anim.bin/build.bin/zip） | `tools/anim_edit.py` | `--list` / `--rename-anim OLD NEW` / `--rename-symbol OLD NEW` / `--set-facing NAME 0x30` / `--framerate 30` |
+| 只读查原版动作、换装图层与挂点 | [tools/action_reference.py](tools/action_reference.py) | `python tools/action_reference.py action.zip --anim idle_loop --build-zip player.zip --frame 0`，见[查帧与解包示例](#玩家动作查帧与解包) |
 | 动画 ZIP → SCML + PNG（内置反编译） | `tools/decompile_anim.py` | `python tools/decompile_anim.py animation.zip 新目录 [--build-zip build.zip] [--missing-images placeholder] [--json]` |
 | SCML + PNG → 动画 ZIP（内置编译） | `tools/compile_anim.py` | `python tools/compile_anim.py project.scml 新文件.zip [--size-limit 2048] [--format dxt5\|rgba] [--no-mips] [--json]` |
 | SCML ↔ ZIP 统一入口 | `tools/scml_convert.py` | `scml2zip in.scml new.zip [--build 名称]` / `zip2scml in.zip 新目录 [--name SCML文件名]`，各子命令支持 `--help` |
@@ -50,7 +51,7 @@ png_bytes = pngio.encode_png_bytes(w, h, rgba)
 **API 名坑**（历史教训：错名被 except 吞掉得出"0 结果"假象）：
 - `Build.parse` / `AnimBin.parse` / `KTex.parse` / `FsbBank.parse` 是类方法；模块没有同名顶层函数
 - `klei_hash` 模块无 `strhash`；哈希函数也叫 `klei_hash`（`from klei_hash import klei_hash`）
-- `AnimBin` 无 `bank_name`（anim.bin 无 bank 层，bank 名来自 build/实体名）
+- `AnimBin` 无 `bank_name`。逐条读取 `anim.root_hash`，用包内名称表交叉核对 bank。玩家的动画 bank 与提供贴图的 Build 名可能不同。
 - 符号名优先查 `bd.hash_table.get(s.namehash)`（build 自带尾表），`s.resolved_name()` 只查全局字典
 - `fsb.FsbBank` 的导出是方法 `b.to_ogg/to_wav/to_mp3(stream, data)`；格式在 `b.format`（15=Vorbis、11=MPEG、1-5=PCM）
 - `Build.alphaverts` 是打包的 24 字节 blob，需 `struct.unpack('<6f', v)`
@@ -77,6 +78,37 @@ png_bytes = pngio.encode_png_bytes(w, h, rgba)
 - 符号帧按 `num <= frame < num + duration` 唯一匹配；缺符号、缺帧或区间重叠拒绝写入。空元素/无顶点帧输出 `null` 并保留原包围盒。`--apply` 全部算完并重新解析后原子替换输入，普通保存失败不会截断原文件；不提供外部并发修改的文件系统事务。
 - `follow_symbol` 复制帧、元素、事件及可变扩展字段，重复调用不会累积改动输入，输出可独立编辑。合成回归覆盖输入共享、重采样、多锚点和异常中断；这不扩大其他矩阵选项的验证范围。
 - 后续部分继承修复按列向量使用 `T * R * S * Local * Child`，两个位置轴继承的是锚点世界坐标，不再被旋转/缩放；旋转圆平均仍保留各锚点自己的位置。合成回归覆盖位置/旋转/缩放开关、圆平均、镜像与非等比缩放、局部和子元素矩阵；默认全继承保留原始锚点矩阵（含剪切/退化矩阵）。未改 `anti_follow`，未重跑真实游戏或应用对照。
+
+## 玩家动作查帧与解包
+
+给[现有玩家制作动作](../dst-modding/animation/07-现有玩家动作.md)时，在本技能目录运行。先按本机路径表设置 `DST_DATA_DIR`。下例从原版普通玩家待机取一帧，换动作时先用 `anim_edit.py 包名.zip --list` 找实际动作名。
+
+```powershell
+$animDir = Join-Path $env:DST_DATA_DIR 'anim'
+$pack = Join-Path $animDir 'player_idles.zip'
+$hero = Join-Path $animDir 'wilson.zip'
+$raw = python tools/action_reference.py $pack --anim idle_loop --build-zip $hero --frame 0
+if ($LASTEXITCODE -ne 0) { throw '查帧失败' }
+$ref = $raw | ConvertFrom-Json
+$ref.variants | Select-Object bank,name,facing,fps,frame_count,events
+$side = $ref.variants | Where-Object { $_.facing -eq 5 }
+$side.poses[0].elements | Select-Object z_index,layer,occurrence,symbol,symbol_frame
+$ref.unresolved | Group-Object symbol,reason | Select-Object Name,Count
+```
+
+- 命令只读 ZIP，向标准输出写 JSON。按 `--anim` 字面名保留所有 bank 和方向。省略 `--frame` 只看摘要。可重复指定 `--frame 0 --frame 6`，帧号从 0 起，须在每个匹配变体内有效。上例 `5` 是该待机的左右掩码。
+- `elements` 按反编译器的 `z_index` 升序排列。`index` 为 BIN 原始下标，`occurrence` 为本帧同层第几次出现，从 0 起。`matrix` 的两行为 `[a,c,tx]`、`[b,d,ty]`。未知名称显示十六进制哈希。
+- `matches` 分列动作自带的 `embedded` 与补充的 `external` Build。按素材帧号与持续区间匹配，`pivot_px` 从完整画布左上角向右、向下量取。结果不模拟装备覆盖优先级，也不检查纹理可见性。
+- `unresolved` 汇总所选动作**所有帧**在给定 Build 中都未匹配的引用，区分缺 symbol 和帧号空档。无 Build 时为 `null`。查皮肤、装备、特效或角色差异后再判断，不能直接忽略或判定缺图。
+
+**实际解包**另用下方反编译器。先将 `$project` 设为目标项目的绝对目录，输出到不存在的新目录。该命令处理整个 ZIP。下例仅供本地分析含外部换装通道的原版包，逐项复核 `warnings`。正常解包默认去掉 `--missing-images placeholder`，缺图即报错。
+
+```powershell
+$refDir = Join-Path $project '_ai_work/refs/idle-reference'
+python tools/decompile_anim.py $pack $refDir --build-zip $hero --name idle_reference --missing-images placeholder --json
+```
+
+给反编译器传入 `--build-zip` 后，它只使用指定包的 Build。若原动作另有专属贴图，须单独核对原包。透明占位只帮助阅读轨道，不能据此验收实际外观。反编译出来的 `looping` 也要回到实际播放调用核对。
 
 ## 内置动画反编译
 
