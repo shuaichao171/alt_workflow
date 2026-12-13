@@ -9,6 +9,7 @@
 2. 公开文件引用到的 private/paths.md 占位名和 private/secrets.json 条目名，在 private.example/ 模板里都有。
    只在 private/ 内部使用的条目不要求进模板。本机没有 private/ 时跳过此项。
 3. skills/ 下每个技能都在 skills/INDEX.md 登记，agents/ 下每个子代理都在 agents/INDEX.md 登记。
+4. 工程登记表有效，父仓库的公开清单不含本机工程。克隆后无需本机工程即可检查。
 """
 import json
 import re
@@ -17,6 +18,11 @@ import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote
+
+if __package__:
+    from . import projects
+else:
+    import projects
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_EXTS = {".md", ".py", ".ps1", ".psm1", ".json", ".cs", ".mjs", ".js", ".txt", ".cmd", ".bat", ".sh",
@@ -69,6 +75,10 @@ def public_files(recurse_submodules=False, *, root=None, exclude_sensitive=True)
     def collect(repo, prefix=""):
         tracked = checked_git(repo, "ls-files", "-z").split("\0")
         untracked = checked_git(repo, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
+        # 在读取任何工程内容前拦截强制暂存、意外取消忽略及误登记的嵌套仓库。
+        if not prefix and any(name.startswith("projects/") and name != "projects/INDEX.md"
+                              and not name.startswith("projects/_template/") for name in tracked + untracked):
+            raise CheckError("公开清单出现本机工程。请检查 projects/ 的忽略规则和暂存范围")
         candidates.extend(prefix + name for name in tracked + untracked if name)
         if recurse_submodules:
             for sub in submodule_paths(repo):
@@ -208,6 +218,12 @@ def check_template_coverage():
 
 def check_registration():
     problems = []
+    try:
+        projects.registry(ROOT)
+    except (OSError, UnicodeError):
+        raise CheckError("无法读取 projects/INDEX.md") from None
+    except ValueError as exc:
+        problems.append(str(exc))
     skills_index = read(ROOT / "skills/INDEX.md")
     for d in sorted((ROOT / "skills").iterdir()):
         if d.is_dir() and not d.name.startswith("_") and (d / "SKILL.md").exists():
@@ -249,7 +265,7 @@ def main():
         for p in problems:
             print(f"  - {p}")
         sys.exit(1)
-    print("[lint_workflow] 通过：链接有效、模板覆盖公开引用、技能与子代理均已登记。")
+    print("[lint_workflow] 通过：链接有效、模板覆盖公开引用、技能、子代理与工程索引已检查。")
 
 
 if __name__ == "__main__":

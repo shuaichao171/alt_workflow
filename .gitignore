@@ -12,3 +12,8 @@ __pycache__/
 
 # 工作流维护任务的审查报告与临时文件
 /_ai_work/
+
+# 只共享工程索引与空白模板。各工程独立保存，避免成片、本机配置和缓存进入工作流仓库。
+/projects/*
+!/projects/INDEX.md
+!/projects/_template/
