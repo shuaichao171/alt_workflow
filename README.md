@@ -9,7 +9,7 @@ AGENTS.md（启动入口）
  ├─ rules/        核心规则必读，专项规则按入口触发条件加载
  ├─ projects/     工程：按 INDEX.md 选工作区，每个工程一个目录
  ├─ skills/       技能：按 INDEX.md 路由表挑选最少数量
- ├─ agents/       子代理：画图 painter、识图 vision……AI 按需自行调用
+ ├─ agents/       画图子代理 painter，AI 按需调用
  │    └─ scripts/call_agent.py 统一调用，按 agent.json 依次尝试后端
  └─ private/      密钥、本机路径（不公开）
 ```
@@ -45,7 +45,7 @@ python scripts/projects.py check gameintroduce_video
        └─ out/           # 中间与最终产物
   ```
 
-- `output/` 只用于**工作流自身调用的子代理**（生图、识图等）产生的临时输出；它不是任务工作区，任务结束时清理自己产生的文件。
+- `output/` 只用于**工作流自身调用的子代理**产生的临时输出（如生成的图片）；它不是任务工作区，任务结束时清理自己产生的文件。
 - 不能确定产物该放哪里时，先问用户，不要默认丢进工作流目录。
 - 需要跨任务复用工作流外部的固定目录时，把路径登记到 `private/paths.md`，公开文件里用占位名引用。
 - 维护工作流本身时，本仓库就是目标项目；审查报告与临时文件放本仓库 `_ai_work/`，已被忽略。

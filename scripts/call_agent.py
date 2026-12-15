@@ -4,7 +4,6 @@
     python scripts/call_agent.py --list                         # 列出子代理及后端可用情况
     python scripts/call_agent.py --doctor                      # 环境自检：Pillow、private 配置、子模块、后端
     python scripts/call_agent.py painter "a red apple icon" --transparent -o out/
-    python scripts/call_agent.py vision "图里有什么文字？" -i shot.png
     python scripts/call_agent.py painter "..." --backend openai_images --dry-run
 
 按 agents/<名称>/agent.json 中 backends 的顺序依次尝试：未配置的跳过，失败的换下一个。

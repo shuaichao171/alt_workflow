@@ -42,7 +42,7 @@ description: "用于《饥荒》或《饥荒联机版》模组明确要求的 Ca
   - 游戏里的屏幕显示倍率仍要用实机截图校准。
 - **拆件与动作**：人物部件参照 mod-skills 的 `dst-character-parts`，SCML 动作参照 `dst-make-scml-animation`。动作制作流程见 [animation/README.md](../dst-modding/animation/README.md)。
 - **打包与声明**：PNG 转 `.tex` 和图集打包用 dst-asset-tools。Asset 声明和 bank/build/atlas 注册按 mod-skills 的 `dst-assets-animation-atlas` 做。
-- **游戏内验证**：联机版用 mod-skills `dst-dedicated-server-testing` 的隔离客户端测试（`dst_client_run.py`），它会自动进服并截图，流程见 [client-workflow.md](../dst-modding/mod-skills/dst-dedicated-server-testing/references/client-workflow.md)。单机版见 [06-测试与存档安全](../dst-modding/ds-porting/06-测试与存档安全.md)。截图、透明稿或同场校样看不清时，调用识图子代理 `vision`（见 [agents/INDEX.md](../../agents/INDEX.md)），但它不能代替实机核对。
+- **游戏内验证**：联机版用 mod-skills `dst-dedicated-server-testing` 的隔离客户端测试（`dst_client_run.py`），它会自动进服并截图，流程见 [client-workflow.md](../dst-modding/mod-skills/dst-dedicated-server-testing/references/client-workflow.md)。单机版见 [06-测试与存档安全](../dst-modding/ds-porting/06-测试与存档安全.md)。用宿主看图工具或人工复核截图、透明稿和同场校样，最终效果仍需实机核对。
 - **无界面导出 PNG**：样张里的“导出透明 PNG”按钮要人手点击。AI 自己导出时，按以下步骤（2026-11-28 用 Chrome 157 实测：样张导出 256×192 RGBA，四角 alpha 为 0）：
   1. 复制一份画源 HTML。在 `</body>` 前插入一段脚本，把目标画布的 `toDataURL("image/png")` 写进页面里的一个 `<pre>`。
   2. 用 `CHROME_EXE --headless --disable-gpu --no-first-run --user-data-dir=<临时目录> --dump-dom file:///<路径>/export.html > dom.html` 运行这份 HTML。
