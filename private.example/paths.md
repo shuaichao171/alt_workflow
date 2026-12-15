@@ -13,7 +13,8 @@
 | `FMOD_DESIGNER_DIR` | FMOD Designer | `<安装目录>` |
 | `DST_MOD_TOOLS_DIR` | 《饥荒》动画贴图打包工具目录 | `<安装目录>` |
 | `OPENSPINE_DIR` | OpenSpine | `<安装目录>` |
-| `POWERSHELL_DIR` | PowerShell | `<安装目录>` |
+| `PWSH_DIR` | PowerShell 7（优先使用，`pwsh.exe`） | `<安装目录>` |
+| `POWERSHELL_DIR` | Windows PowerShell 5.1（兼容旧版，`powershell.exe`） | `<安装目录>` |
 | `NODE_EXE` | Node.js 可执行文件（Chrome CDP 技能建议 22.4+） | `<node.exe 路径>` |
 | `CHROME_EXE` | Google Chrome 可执行文件（现有会话连接要求 144+） | `<chrome.exe 路径>` |
 | `CHROME_USER_DATA_DIR` | Chrome 数据根目录（包含 DevToolsActivePort，不是 Default 子目录） | `<数据根目录>` |

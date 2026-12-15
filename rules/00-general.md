@@ -9,6 +9,8 @@
 
 - 任务结束时清理本次创建的临时窗口与测试实例；用户需要继续使用的交付界面可保留并说明。不要关闭用户原有的软件或丢弃未保存内容。
 - 优先使用当前宿主足够胜任的工具；能力不足或任务要求独立复核、指定后端时再调用子代理。
+- 在 Windows 上执行命令和 PowerShell 脚本时，优先使用 **PowerShell 7**。宿主已运行 PowerShell 7 时直接复用当前环境，无需再启动新进程。
+  - 需要另行启动 PowerShell 时，优先调用 `pwsh.exe`（`PWSH_DIR`）。仅在旧版模块、系统组件或脚本需要兼容时，才调用 Windows PowerShell 5.1 的 `powershell.exe`（`POWERSHELL_DIR`）。
 - 找不到本机某个软件或工具的安装路径时，先查阅 [../private/paths.md](../private/paths.md)，不要凭空猜测。
 - 仅在用户明确要求在另一个虚拟桌面启动应用或启动后立即移走时，使用 [Windows 应用跨桌面启动](../skills/windows-app-launch/SKILL.md)；普通启动不自动移动。
 
