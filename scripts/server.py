@@ -30,6 +30,8 @@ import argparse
 import datetime
 import ipaddress
 import json
+import os
+import posixpath
 import re
 import shlex
 import shutil
@@ -631,7 +633,7 @@ def push_paths(name: str, stamp: str, *, run_id: str | None = None,
         raise ValueError("push run_id 必须是 32 位十六进制标识")
     name = re.sub(r"[^a-z0-9._-]+", "-", name.lower()).strip(".-")[:48] or "push"
     stamp = re.sub(r"[^a-zA-Z0-9._-]+", "-", stamp).strip(".-")[:32] or "src"
-    local_parent = local_tmp or Path(tempfile.gettempdir())
+    local_parent = (local_tmp or Path(tempfile.gettempdir())).resolve()
     local = local_parent / f"altwf-push-{run_id}"
     remote_root = f"{remote_tmp.rstrip('/')}/altwf-push-{run_id}"
     filename = f"{name}-{stamp}-{run_id}.tgz"
@@ -642,6 +644,14 @@ def push_paths(name: str, stamp: str, *, run_id: str | None = None,
 
 
 def push_remote_header(plan: dict) -> str:
+    run_id, root = plan["run_id"], plan["remote_root"]
+    if (not re.fullmatch(r"[a-f0-9]{32}", run_id) or not posixpath.isabs(root)
+            or posixpath.normpath(root) != root or posixpath.basename(root) != f"altwf-push-{run_id}"
+            or plan["staging"] != f"{root}/stage-{run_id}"
+            or plan["snapshot"] != f"{root}/before-{run_id}.tgz"
+            or plan["remote_tarball"] != f"{root}/{plan['tarball'].name}"
+            or not plan["tarball"].name.endswith(f"-{run_id}.tgz")):
+        raise ValueError("远端推送临时路径与运行标识不匹配")
     return ("set -eu\numask 077\n" + "\n".join(
         f"{key}={shlex.quote(str(plan[field]))}" for key, field in
         (("RUN", "run_id"), ("R", "remote_root"), ("P", "remote_tarball"),
@@ -649,8 +659,24 @@ def push_remote_header(plan: dict) -> str:
 
 
 def push_owned_check() -> str:
-    return '''[ ! -L "$R" ] && [ -d "$R" ] && [ ! -L "$R/owner" ] &&
-  [ "$(cat "$R/owner")" = "$RUN" ] || { echo 'ERROR: 推送目录不属于本次运行' >&2; exit 1; }
+    return '''owned || { echo 'ERROR: 推送目录不属于本次运行' >&2; exit 1; }
+'''
+
+
+PUSH_FILE_CHECKS = r'''
+present() { [ -e "$1" ] || [ -L "$1" ]; }
+plain_file() { [ ! -L "$1" ] && [ -f "$1" ]; }
+owned() {
+  [ ! -L "$R" ] && [ -d "$R" ] && [ "$(cd -P "$R" && pwd -P)" = "$R" ] &&
+  plain_file "$R/owner" && [ "$(cat "$R/owner")" = "$RUN" ]
+}
+remove_file() {
+  present "$1" || return 0
+  if ! owned || ! plain_file "$1" || ! rm -- "$1" || present "$1"; then
+    echo "ERROR: 临时文件未能安全清理：$1" >&2
+    return 1
+  fi
+}
 '''
 
 
@@ -666,7 +692,7 @@ fi
 
 def build_push_cleanup(plan: dict) -> str:
     """只清本次有 owner 标记的临时路径；完整快照留供回滚。"""
-    body = push_remote_header(plan) + '''if [ ! -e "$R" ] && [ ! -L "$R" ]; then exit 0; fi
+    body = push_remote_header(plan) + PUSH_FILE_CHECKS + '''if ! present "$R"; then exit 0; fi
 ''' + push_owned_check() + '''if ! mkdir -- "$R/applying"; then
   echo 'ERROR: 本次远程同步仍在运行或异常中断，未清理其临时目录' >&2
   exit 1
@@ -693,13 +719,20 @@ trap 'exit 130' 2
 trap 'exit 143' 15
 mkdir -- "$R/applying/cleanup-$RUN"
 owner_created=1
-rm -rf -- "$S"
-rm -f -- "$P"
-if [ -f "$R/snapshot.ready" ] && [ ! -L "$R/snapshot.ready" ] &&
-   [ "$(cat "$R/snapshot.ready")" = "$RUN" ]; then
+remove_file "$P"
+# 只由创建 stage 的同步进程清理。遗留目录可能从未被本次 mkdir 成功创建。
+if present "$S"; then
+  echo "ERROR: 遗留暂存目录无法确认归属，已保留：$S" >&2
+  exit 1
+fi
+if present "$R/snapshot.ready" || present "$SNAP"; then
+  plain_file "$R/snapshot.ready" && plain_file "$SNAP" &&
+    [ "$(cat "$R/snapshot.ready")" = "$RUN" ] || {
+      echo "ERROR: 快照或标记异常，已保留：$R" >&2; exit 1;
+    }
   printf 'SNAPSHOT_RETAINED: %s\\n' "$SNAP"
 else
-  rm -f -- "$SNAP" "$R/snapshot.ready" "$R/owner"
+  remove_file "$R/owner"
   remove_root=1
 fi
 '''
@@ -710,7 +743,7 @@ def build_push_apply(plan: dict, dest: str, excludes: list[str], *, rollback: bo
     """快照/同步和回滚共用同一目标锁；失败也只释放本次持有的锁。"""
     rsync_ex = " ".join(f"--exclude={shlex.quote('/' + p)}" for p in excludes)
     snap_ex = " ".join(f"--exclude={shlex.quote('./' + p)}" for p in excludes)
-    body = push_remote_header(plan) + push_owned_check()
+    body = push_remote_header(plan) + PUSH_FILE_CHECKS + push_owned_check()
     body += "D=" + shlex.quote(dest) + "\n"
     body += r'''
 command -v rsync >/dev/null || { echo 'ERROR: 服务器缺少 rsync' >&2; exit 4; }
@@ -720,12 +753,31 @@ LOCK="$D.altwf-push-lock"
 locked=0
 owner_created=0
 stage_created=0
+stage_id=
+partial_snapshot=0
 active_created=0
 active_owner_created=0
+remove_stage() {
+  present "$S" || return 0
+  owned && [ ! -L "$R/applying" ] && [ ! -L "$R/applying/apply-$RUN" ] &&
+    [ -d "$R/applying/apply-$RUN" ] && [ ! -L "$S" ] && [ -d "$S" ] &&
+    [ "$(cd -P "$S" && pwd -P)" = "$S" ] && [ -n "$stage_id" ] &&
+    [ "$(stat -c '%d:%i' -- "$S")" = "$stage_id" ] || return 1
+  # rsync -a 允许项目中有符号链接。检查和删除均不解引用，链接目标可以位于项目外。
+  links=$(find -P "$S" -type l -print -quit) || return 1
+  if [ -n "$links" ]; then echo '暂存目录含符号链接，仅移除链接本身。'; fi
+  rm -r -- "$S" && ! present "$S"
+}
 finish() {
   rc=$?
   trap - 0
-  if [ "$stage_created" = 1 ]; then rm -rf -- "$S" || rc=1; fi
+  if [ "$stage_created" = 1 ] && ! remove_stage; then
+    echo "ERROR: 暂存目录未能安全清理：$S" >&2
+    [ "$rc" != 0 ] || rc=1
+  fi
+  if [ "$partial_snapshot" = 1 ] && ! present "$R/snapshot.ready"; then
+    remove_file "$SNAP" || { [ "$rc" != 0 ] || rc=1; }
+  fi
   if [ "$active_created" = 1 ]; then
     if [ ! -L "$R/applying" ] && [ ! -L "$R/applying/apply-$RUN" ] && [ -d "$R/applying/apply-$RUN" ]; then
       rmdir -- "$R/applying/apply-$RUN" && rmdir -- "$R/applying" || rc=1
@@ -766,38 +818,70 @@ active_owner_created=1
 '''
     body += push_owned_check()
     if rollback:
-        body += '''[ ! -L "$R/snapshot.ready" ] && [ "$(cat "$R/snapshot.ready")" = "$RUN" ] || {
+        body += '''plain_file "$SNAP" && plain_file "$R/snapshot.ready" && [ "$(cat "$R/snapshot.ready")" = "$RUN" ] || {
   echo 'ERROR: 没有已完成的代码快照，不能回滚' >&2; exit 1;
 }
 S=$(mktemp -d "$R/rollback-$RUN-XXXXXXXX")
-stage_created=1
-tar xzf "$SNAP" -C "$S"
+PACKAGE="$SNAP"
 '''
     else:
-        body += f'''(set -C; tar czf - {snap_ex} -C "$D" . > "$SNAP")
+        body += f'''plain_file "$P" || {{ echo 'ERROR: 上传包缺失或为链接' >&2; exit 1; }}
+if present "$SNAP" || present "$R/snapshot.ready"; then
+  echo 'ERROR: 快照位置已占用，未覆盖' >&2; exit 1
+fi
+set -C
+exec 3>"$SNAP"
+set +C
+partial_snapshot=1
+tar czf - {snap_ex} -C "$D" . >&3
+exec 3>&-
 (set -C; printf '%s\\n' "$RUN" > "$R/snapshot.ready")
+partial_snapshot=0
 printf 'SNAPSHOT_READY: %s\\n' "$SNAP"
 mkdir -- "$S"
-stage_created=1
-tar xzf "$P" -C "$S"
+PACKAGE="$P"
 '''
-    body += f'''rsync -a --delete {rsync_ex} "$S/" "$D/"
+    body += f'''stage_created=1
+stage_id=$(stat -c '%d:%i' -- "$S")
+tar xzf "$PACKAGE" -C "$S"
+rsync -a --delete {rsync_ex} "$S/" "$D/"
 printf 'SYNCED: %s\\n' "$D"
 '''
     return "sh -c " + shlex.quote(body)
 
 
 def cleanup_push_local(plan: dict) -> None:
-    """Windows 删除前核验最终路径和重解析点，仅删除本次创建的目录。"""
+    """只删除本次打包文件及已空的目录，遇到未知内容或重解析点则保留并报错。"""
     import stat
-    root = plan["local_root"]
-    parent = plan["local_parent"].resolve()
-    info = root.lstat()
-    if (root.name != f"altwf-push-{plan['run_id']}" or root.parent.resolve() != parent
-            or root.resolve().parent != parent or stat.S_ISLNK(info.st_mode)
-            or getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)):
+
+    def linked(info):
+        return stat.S_ISLNK(info.st_mode) or (
+            getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+
+    root, package = plan["local_root"], plan["tarball"]
+    if (root != plan["local_parent"].resolve() / f"altwf-push-{plan['run_id']}"
+            or package.parent != root or package.name != posixpath.basename(plan["remote_tarball"])
+            or not package.name.endswith(f"-{plan['run_id']}.tgz")):
+        raise ValueError("本机临时文件不属于本次推送")
+    try:
+        info = root.lstat()
+    except FileNotFoundError:
+        return
+    if linked(info) or not stat.S_ISDIR(info.st_mode) or root.resolve() != root:
         raise ValueError("本机临时目录边界或所有权已改变，拒绝删除")
-    shutil.rmtree(root)
+    try:
+        member = package.lstat()
+    except FileNotFoundError:
+        pass
+    else:
+        if linked(member) or not stat.S_ISREG(member.st_mode) or package.resolve() != package:
+            raise ValueError("本机临时包已被替换，拒绝删除")
+        package.unlink()
+    if os.path.lexists(package) or any(root.iterdir()):
+        raise OSError(f"本机暂存目录仍有文件，已保留：{root}")
+    root.rmdir()
+    if os.path.lexists(root):
+        raise OSError(f"本机暂存目录清理失败：{root}")
 
 
 def cmd_push(args) -> int:
@@ -863,9 +947,9 @@ def cmd_push(args) -> int:
         if local_created:
             try:
                 cleanup_push_local(plan)
-            except (OSError, ValueError):
+            except (OSError, ValueError) as exc:
                 status = 1
-                out(f"未能安全清理本机临时目录，请核实：{plan['local_root']}")
+                out(f"未能安全清理本机临时目录，请核实：{plan['local_root']}（{exc}）")
     if status == 0:
         out("后续：安装/重启/验证；这些步骤不在 push 的同步锁内，见 02-部署与更新.md。")
     return status

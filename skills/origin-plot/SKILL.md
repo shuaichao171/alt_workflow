@@ -123,5 +123,5 @@ python <工作流>/skills/origin-plot/scripts/opju_export.py <输出目录>/<xxx
 - （同上）中文要用富文本 `\f:SimSun(中文)` 包起来，其余文字跟随对象的西文字体。在 bash heredoc 里写反斜杠会被吞掉，代码里用 `chr(92)`。
 - （同上）`merge_graph` 在脚本里合并多图会失败。论文子图建议单独导出、在 Word 里排版；`--grid` 只生成预览拼图。
 - （同上）内嵌图的隐藏数据集取 Y 用 `%(i,@D)`，`@X` 返回 `###`，X 列名只能按命名规律推断（如 `Book2_B` → `Book2_A`），导出后要人工核对 X/Y 配对。
-- （同上）读 OLE 复合文档用 `pythoncom.StgOpenStorage`，读完要 `del` 存储对象，否则临时文件被锁、删不掉。
+- （同上）`ole_extract.py` 使用 `pythoncom.StgOpenStorageOnILockBytes` 在内存中读取 OLE 复合文档，无需写入临时 `.bin`。输出的 `.opj` 如遇重名会追加 `_2`、`_3` 等序号，后续步骤使用脚本打印的实际文件名。
 - 每次运行都会新开一个 Origin 实例并在结束时关闭。若脚本异常中断，用任务管理器结束本次多出来的 `Origin64.exe`，不要关闭用户原本开着的 Origin。

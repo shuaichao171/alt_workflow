@@ -12,6 +12,8 @@ import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import run_history
+
 # 工作流根目录：scripts/backends/common.py 往上两级
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE_DIR = ROOT / "private"
@@ -33,21 +35,27 @@ class Context:
     timeout: int = 600
     dry_run: bool = False
     secrets: dict = field(default_factory=dict)
+    _active: dict = field(default_factory=dict, init=False, repr=False)
 
     def run_dir(self, backend):
-        """每次调用一个独立的临时工作目录，放 last_message.txt 等中间文件。
-        目录名带时间戳，按名字排序即按时间排序；超过保留数量的旧目录自动删除。"""
+        """独占创建运行目录。只轮换已完成且内容未变的历史记录。"""
         stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         runs = OUTPUT_DIR / "_runs"
-        d = runs / f"{stamp}_{self.agent}_{backend}"
-        d.mkdir(parents=True, exist_ok=True)
-        keep = int(os.environ.get("ALTWF_KEEP_RUNS", "30"))
-        if keep >= 0:
-            # 本次目录永远保留，其余按时间只留最近 keep 个
-            old = sorted(p for p in runs.iterdir() if p.is_dir() and p != d)
-            for p in (old if keep == 0 else old[:-keep]):
-                shutil.rmtree(p, ignore_errors=True)
+        for parent in (OUTPUT_DIR, runs):
+            parent.mkdir(exist_ok=True)
+            run_history.directory_id(parent)
+        d = runs / f"{stamp}_{slugify(self.agent)}_{slugify(backend)}_{uuid.uuid4().hex}"
+        d.mkdir(mode=0o700)
+        if not self.dry_run:
+            self._active[d] = run_history.directory_id(d)
+            run_history.prune(runs, int(os.environ.get("ALTWF_KEEP_RUNS", "30")))
         return d
+
+    def finish_run(self, path):
+        """交付完成后才标记，失败、中断和干跑目录不参与历史轮换。"""
+        identity = self._active.pop(path, None)
+        if identity is not None:
+            run_history.complete(path, identity)
 
 
 # ---------- 密钥 ----------

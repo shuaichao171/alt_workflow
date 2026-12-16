@@ -154,6 +154,45 @@ class PushCommandTests(unittest.TestCase):
         remove.assert_not_called()
         self.assertTrue(self.src.is_dir())
 
+    def test_local_cleanup_keeps_foreign_files_and_reports_residue(self):
+        root = self.plan["local_root"]
+        root.mkdir()
+        self.plan["tarball"].write_bytes(b"package")
+        other = root / "foreign"
+        other.mkdir()
+        (other / "keep").write_bytes(b"preserve")
+        with self.assertRaisesRegex(OSError, "已保留"):
+            server.cleanup_push_local(self.plan)
+        self.assertFalse(self.plan["tarball"].exists())
+        self.assertEqual((other / "keep").read_bytes(), b"preserve")
+
+    def test_local_cleanup_is_idempotent_and_detects_failed_unlink(self):
+        self.plan["local_root"].mkdir()
+        self.plan["tarball"].write_bytes(b"package")
+        with mock.patch.object(Path, "unlink"), self.assertRaises(OSError):
+            server.cleanup_push_local(self.plan)
+        self.assertTrue(self.plan["tarball"].exists())
+        server.cleanup_push_local(self.plan)
+        server.cleanup_push_local(self.plan)
+        self.assertFalse(self.plan["local_root"].exists())
+
+    def test_local_cleanup_rejects_wrong_tarball_or_directory(self):
+        self.plan["local_root"].mkdir()
+        other = self.plan["local_root"] / "other.tgz"
+        other.write_bytes(b"preserve")
+        with self.assertRaises(ValueError):
+            server.cleanup_push_local(dict(self.plan, tarball=other))
+        self.plan["tarball"].mkdir()
+        with self.assertRaises(ValueError):
+            server.cleanup_push_local(self.plan)
+        self.assertTrue(self.plan["tarball"].is_dir())
+        self.assertEqual(other.read_bytes(), b"preserve")
+
+    def test_remote_cleanup_rejects_paths_outside_run(self):
+        for field in ("remote_root", "remote_tarball", "snapshot", "staging"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                server.build_push_cleanup(dict(self.plan, **{field: "/tmp/unrelated"}))
+
     @unittest.skipUnless(os.name == "nt", "Windows junction test")
     def test_local_cleanup_rejects_junction_even_with_same_resolved_parent(self):
         result = subprocess.run(["cmd", "/d", "/c", "mklink", "/J", str(self.plan["local_root"]), str(self.src)],
@@ -305,6 +344,102 @@ class PushFilesystemTests(unittest.TestCase):
         self.assertFalse(Path(str(self.dest) + ".altwf-push-lock").exists())
         self.assertEqual(self.execute(server.build_push_cleanup(plan)).returncode, 0)
         self.assertFalse(self.physical(plan).exists())
+
+    def test_cleanup_never_adopts_preexisting_stage_or_snapshot(self):
+        for field in ("staging", "snapshot"):
+            with self.subTest(field=field):
+                plan = self.prepare()
+                root = self.physical(plan)
+                sentinel = root / Path(plan[field]).name
+                if field == "staging":
+                    sentinel.mkdir()
+                    sentinel = sentinel / "keep"
+                sentinel.write_bytes(b"foreign data")
+                self.assertNotEqual(self.execute(self.apply(plan), self.copy).returncode, 0)
+                result = self.execute(server.build_push_cleanup(plan))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("ERROR", result.stderr)
+                self.assertEqual(sentinel.read_bytes(), b"foreign data")
+                self.assertFalse((root / "applying").exists())
+                self.assertEqual((self.dest / "version.txt").read_text(), "before")
+
+    def test_stage_replaced_during_sync_is_preserved(self):
+        plan = self.prepare()
+        replace = 'rsync() { mv -- "$S" "$R/original"; mkdir -- "$S"; echo keep > "$S/other"; }\n'
+        result = self.execute(self.apply(plan), replace)
+        self.assertNotEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(Path(str(self.dest) + ".altwf-push-lock").exists())
+        self.assertNotEqual(self.execute(server.build_push_cleanup(plan)).returncode, 0)
+        stage = self.physical(plan) / Path(plan["staging"]).name
+        self.assertEqual((stage / "other").read_text().strip(), "keep")
+
+    def test_stage_cleanup_unlinks_nested_symlink_without_following_it(self):
+        plan = self.prepare()
+        if os.name == "nt":
+            self.env["MSYS"] = "winsymlinks:sys"
+        prelude = '''rsync() {
+  mkdir -- "$S/sub"
+  ln -s -- "$D" "$S/sub/link" || return 77
+  [ -L "$S/sub/link" ] || return 77
+  cp -- "$S/version.txt" "$D/version.txt"
+}
+'''
+        result = self.execute(self.apply(plan), prelude)
+        if result.returncode == 77:
+            self.skipTest("本机 sh 无法建立符号链接")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("仅移除链接本身", result.stdout)
+        self.assertEqual((self.dest / "version.txt").read_text(), "after")
+        self.assertEqual((self.dest / ".env").read_text(), "synthetic server setting")
+        self.assertFalse((self.physical(plan) / Path(plan["staging"]).name).exists())
+        self.assertEqual(self.execute(server.build_push_cleanup(plan)).returncode, 0)
+
+    def test_stage_root_replaced_with_symlink_keeps_link_and_sync_error(self):
+        plan = self.prepare()
+        if os.name == "nt":
+            self.env["MSYS"] = "winsymlinks:sys"
+        prelude = '''rsync() {
+  mv -- "$S" "$R/original"
+  ln -s -- "$D" "$S" || return 77
+  [ -L "$S" ] || return 77
+  return 17
+}
+'''
+        result = self.execute(self.apply(plan), prelude)
+        if result.returncode == 77:
+            self.skipTest("本机 sh 无法建立符号链接")
+        self.assertEqual(result.returncode, 17, result.stderr)
+        self.assertIn("ERROR", result.stderr)
+        self.assertNotEqual(self.execute(server.build_push_cleanup(plan)).returncode, 0)
+        test_link = 'test -L ' + shlex.quote(plan["staging"])
+        self.assertEqual(subprocess.run([self.shell, "-c", test_link], env=self.env, timeout=10).returncode, 0)
+        self.assertEqual((self.dest / "version.txt").read_text(), "before")
+        self.assertFalse(Path(str(self.dest) + ".altwf-push-lock").exists())
+
+    def test_incomplete_stage_removal_is_reported_and_not_retried(self):
+        plan = self.prepare()
+        result = self.execute(self.apply(plan), self.copy + 'rm() { return 0; }\n')
+        root = self.physical(plan)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ERROR", result.stderr)
+        self.assertFalse(Path(str(self.dest) + ".altwf-push-lock").exists())
+        self.assertFalse((root / "applying").exists())
+        self.assertNotEqual(self.execute(server.build_push_cleanup(plan)).returncode, 0)
+        self.assertTrue((root / Path(plan["staging"]).name / "version.txt").exists())
+        self.assertTrue((root / "snapshot.ready").is_file())
+
+    def test_cleanup_detects_noop_and_accepts_missing_package(self):
+        plan = self.prepare()
+        root = self.physical(plan)
+        cleanup = server.build_push_cleanup(plan)
+        result = self.execute(cleanup, 'rm() { return 0; }\n')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ERROR", result.stderr)
+        self.assertTrue((root / "owner").exists())
+        (root / Path(plan["remote_tarball"]).name).unlink()
+        self.assertEqual(self.execute(cleanup).returncode, 0)
+        self.assertFalse(root.exists())
+        self.assertEqual(self.execute(cleanup).returncode, 0)
 
     def test_lock_with_changed_owner_is_not_released(self):
         plan = self.prepare()

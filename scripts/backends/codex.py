@@ -163,7 +163,9 @@ def run_image(cfg, ctx):
         if dry:
             return dry
         _check_delivery(target, run_dir)
-        return {"files": [_copy_delivery(ctx, target)], "text": reply, "run_dir": str(run_dir)}
+        delivered = _copy_delivery(ctx, target)
+        ctx.finish_run(run_dir)
+        return {"files": [delivered], "text": reply, "run_dir": str(run_dir)}
 
 
 def run_text(cfg, ctx):
@@ -173,6 +175,7 @@ def run_text(cfg, ctx):
         return dry
     if not reply:
         raise BackendError("codex 没有返回内容")
+    ctx.finish_run(run_dir)
     return {"text": reply, "run_dir": str(run_dir)}
 
 
