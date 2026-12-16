@@ -22,6 +22,9 @@
 | `QWEN3_TTS_DIR` | Qwen3-TTS 本地包（含 `model/` 与 `runtime/`；代码驱动视频的旁白配音用，可选） | `<安装目录>` |
 | `CLAUDE_DESKTOP_DIR` | Claude Desktop 安装目录（可选） | `<安装目录>` |
 | `REA_HOME` | REA（rea-agents）逆向工具本地源码（可选，逆向分析技能用） | `<目录>` |
+| `ABAQUS_CMD` | Abaqus 版本命令入口（建模、求解与后处理） | `<版本批处理文件完整路径>` |
+| `ABAQUS_CAE_LAUNCHER` | CAE 图形界面启动器（排查快捷方式时用） | `<launcher.bat 完整路径>` |
+| `ABAQUS_WORK_DIR` | CAE 无项目启动时的可写工作目录 | `<用户工作目录>` |
 | `ORIGIN_DIR` | Origin 2021（COM ProgID `Origin.Application`；origin-plot 技能用） | `<安装目录>` |
 
 ## 安卓

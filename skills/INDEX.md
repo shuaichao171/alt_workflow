@@ -15,6 +15,7 @@
 | 服务器运维 | 新增服务器、维护多服务器清单与服务归属，或在远程服务器上部署/更新服务、迁移容器与账号数据、备份回滚、改 Nginx/宝塔配置、只读巡检与排障 | [server-ops/SKILL.md](server-ops/SKILL.md) |
 | 安卓模拟器 | 需要在安卓环境安装/运行 APK、adb 调试、抓 logcat、截图、root 读写应用数据或 frida 动态分析，且用户没指定真机或雷电模拟器（默认用本机 Android Studio AVD） | [android-emulator/SKILL.md](android-emulator/SKILL.md) |
 | 逆向分析 | 任务结论依赖无源码的已发布产物：反编译/分析二进制、安装包（APK/IPA/DMG/MSIX）、Electron/ASAR/打包 JS、.NET 程序集、固件、HAR 抓包，或已发布版本行为对比；用前检测本会话有无 rea 工具（MCP 优先，CLI 回退）。**有完整源码的普通分析不用** | [rea/SKILL.md](rea/SKILL.md) |
+| Abaqus 有限元仿真 | 使用 Abaqus/CAE 建模、提交或核查有限元作业、提取 ODB 位移与云图、对比静载试验，或排查 Abaqus 启动和求解报错。仅讨论力学理论或处理实验照片时无需启用。 | [abaqus-simulation/SKILL.md](abaqus-simulation/SKILL.md) |
 | Origin 画图 | 需要用 Origin 画科研/论文曲线图（统一默认样式批量出图、重绘旧图），或从 .opju/.opj 导出数据和图，或抽取 PPT/Word 内嵌的 Origin 图及数据 | [origin-plot/SKILL.md](origin-plot/SKILL.md) |
 
 > 新增技能：复制 [_template/](_template/) 为新目录，填写 `SKILL.md`，然后在上表加一行。
