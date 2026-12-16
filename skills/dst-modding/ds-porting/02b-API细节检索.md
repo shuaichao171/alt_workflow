@@ -38,6 +38,7 @@
 - **`GetDistanceSqToPoint`**：在旧版单机接收一个 `Vector3`，不是三个数：`EntityScript:GetDistanceSqToPoint(point)` 直接拿参数当点用，传 `x, 0, z` 会报 `util.lua:373: attempt to index local 'v1' (a number value)`（`distsq` 只对“四个数”有特例），联机版才兼容 `(x, y, z)`；按平面距离筛选时手算 `dx*dx + dz*dz`（旺达 2026-12-08，源码+实测）。
 - **`SoundEmitter`**：停止命名声音用 `KillSound`，没有 `StopSound`。
 - **`GetString(character, key)` 的第一个参数是角色名字符串**：四份单机源码都先 `string.upper(character)`，传实体（DST 写法 `GetString(inst, ...)`）直接报错；传 `inst.prefab`（沃特 2026-10-31，源码）。
+  - 自定义检查台词追加进度时，用 `GetDescription(viewer.prefab, inst, status)` 选出当前状态的台词。`GetString(viewer.prefab, "DESCRIBE", prefabKey)` 遇到含 `GENERIC`、`BURNT` 的条目会返回整张表，直接拼接会报错。无需追加内容时让 `inspectable` 的描述回调返回 `nil`，交给原版按状态处理（沃特皇家手工套装 2026-12-17，四版源码与离线复现）。
 - **地面加速只认 ROAD/COBBLEROAD**：`LocoMotor:UpdateGroundSpeedMultiplier` 每 0.5 秒先把 `groundspeedmultiplier` 重置为 1 再判断蛛网、道路、洪水。DST 的 `SetFasterOnGroundTile` 要包装这个方法、只在结果为 1 时升档，不要另开轮询去写字段（会互相覆盖并无视蛛网/洪水减速）（沃特 2026-10-31，源码）。
 - **潮湿滑落只看物品 `notslippery` 标签**：单机 `player_common` 的 `OnWork`/攻击回调里，手持物没有 `notslippery` 就可能滑落；DST 的 `stronggrip` 标签单机不读，改为装备时给手持物临时加 `notslippery`、卸下时移除（沃特 2026-10-31，源码）。
 - **素食**：Base `SetVegetarian()` 只设 `foodprefs = {VEGGIE, ROUGHAGE}`；RoG+ `SetVegetarian()` 不传 `human` 时 `ablefoods = {VEGGIE}`，种子、GENERIC 都吃不了。对齐 DST `FOODGROUP.VEGETARIAN` 要同时设 `foodprefs` 和 `ablefoods`（单机没有 BERRY/GOODIES 类型）（沃特 2026-10-31，源码）。
