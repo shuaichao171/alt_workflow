@@ -11,6 +11,7 @@
 - `Lighter:Light(target)` 单机只有一个参数，doer 从物品栏主人或 `GetPlayer()` 取。
 - `TakeFuelItem` / `ADDFUEL` 不传 doer。
 - `Burnable:Ignite(immediate)` 单机只有一个参数，不能传 source。
+- **可控燃烧掉落与巢穴烧完**：DST 可控燃烧保留掉落物并闷烧；单机要自己包装 `LootDropper`——SW/Hamlet 在 `CheckBurnable` 里变灰，Base/RoG 内联在 `DropLoot`。Base 没有 `StartWildfire`（无闷烧）。另外单机蜂巢（200 血，15 秒 × 12）和一级蜘蛛巢会先烧完，`DefaultBurntFn` 直接换成灰且不走掉落，需包装 `burnable.onburnt` 改为正常死亡（薇洛 2026-12-16，源码 + 离线模拟，未实机）。
 - `PropagateFire` 阻止蔓延 → `propagator:StopSpreading` 并拦截 `StartSpreading`。
 - `builder_tag` 单机不原生支持 → 钩 `Builder:KnowsRecipe` / `CanBuild` / `DoBuild`。只钩这些挡不住制作栏的灰色提示，等级还要加 `LOST` 或包装提示函数（见 [03](03-技能树配方与界面.md) 4.4）。
 - 哈姆雷特 `ACTIONS.PICKUP` 会处理商店货架（`shelfer`）上的商品：任何自动拾取逻辑都要跳过 `shelfer`。
@@ -77,6 +78,7 @@
 - **地图坐标的 TMI 兼容回退**：不要写入通用 `GetWorldMousePosition`；模组用自定义前缀方法，每次调用动态检测现有接口（存在即委托，不存在按 TMI 平移/缩放/朝向公式换算）。原版 `MapWidget:OnUpdate` 以 `0.25` 鼠标差直接调原生 `MiniMap:Offset`，TMI 改 `0.2` 并走 `Widget:Offset`；包装后按本帧 `Offset` 调用序号消重避免拖图重复累计，缩放乘 `旧 zoom / 新 zoom`，重开地图清零（沃托克斯 2026-11-17，源码+四世界实测）。
 - **状态图实例无 `HasState` / `states`**：查状态用 `inst.sg.sg.states[name] ~= nil`（模板的 `.sg` 字段才是状态表）；`GoToState` 对非法名字自会打印 INVALID STATE（薇格弗德 2026-10-29）。
 - **玩家逐帧位移与滑行**：玩家电机速度被 locomotor 每帧覆写，`Physics:SetMotorVel` 无效——冲锋/突进用 timeline 事件分帧 `Transform:SetPosition`（薇格弗德 2026-10-29）；需要碰撞的持续滑行用 `Physics:SetMotorVelOverride(vx, 0, vz)`（先按 `Transform:GetRotation()` 转局部坐标），离开状态时 `ClearMotorVelOverride()` + `Stop()`，状态自循环时不要清（机器人 2026-11-06，源码）。
+- **引导时侧移（DST `strafedir`）**：单机 `LocoMotor` 把身体朝向当移动方向，且 `OnUpdate` 每帧重写 `SetMotorVel(speed,0,0)`，有目的地时 `x < 0` 还会翻转朝向。包装 `WalkForward`/`RunForward`/`WalkInDirection`/`RunInDirection`/`OnUpdate`：调用前把身体转到移动方向并把电机速度还原为正向，调用后恢复面向，再按夹角旋转电机速度。见 `willow/main/willow_pyromancy.lua`（薇洛 2026-12-16，源码 + 离线模拟，未实机）。
 - **改写原版 `ActionHandler` / 全局事件**：`ActionHandler` 构造时把字符串目标包成函数，替换 `sg.actionhandlers[ACTIONS.X].deststate` 并在不接管时调旧函数；全局事件在 `sg.events[name].fn`。`deststate` 返回 nil 时 `PushBufferedAction` 让动作 `Fail()`。给包装打标记防 `AddStategraphPostInit` 重复包装（机器人 2026-11-06，源码）。
 - **单机 `AnimState` 无 `SetFrame` / `GetCurrentAnimationFrame`**（四 DLC 均无，只有 `SetTime`、`GetCurrentAnimationLength`、`IsCurrentAnimation`）：DST 中途切帧改为时间轴边界切动画，循环时长用实测帧数常量（机器人 2026-11-06，源码）。
 - **动画按 bank 名跨 zip 合并**：把 DST 玩家动画以同名 bank 导出成 mod zip 后，单机玩家 `PlayAnimation` 可直接命中无需切 bank；角色专属符号用 `AddOverrideBuild`（薇格弗德 2026-10-29）。
