@@ -5,6 +5,9 @@
 
 ## 动作与物品栏
 
+- **海难和哈姆雷特配方批量注册**　`GetRecipe` 会经 `GetAllRecipes` 缓存合并结果。直接在 `Recipe(...)` 返回的表上设图集和图片。批量注册完成后，若 `Recipes_Merged` 已为真，调用一次 `GetAllRecipes(true)`，避免后注册的配方暂时不可见（薇诺娜 2026-12-19，源码和四版离线测试）。
+- **专属蓝图的消耗**　单机 `Teacher:Teach` 执行 `UnlockRecipe` 后会移除物品，即使未学会配方。教学前检查角色、技能、已学列表和 `nounlock`。海难和哈姆雷特还有 `Builder:CanLearnRecipe`，智慧帽会阻止学习，需在调用原方法前拒绝（薇诺娜 2026-12-19，源码和四版离线测试）。
+
 - **`Action()` 的距离是第 5 个位置参数**：`Action(data, priority, instant, rmb, distance)`。联机版写在数据表里的 `distance` 字段单机不读，动作距离会退回默认值约 1.2。
 - **物品栏右键只执行 `actions[1]`**，且 `UseItemFromInvTile` / `GetInventoryActions` 请求物品栏动作时不带 `right` 标志（`right` 恒为 nil）：施法类动作要放在普通物品栏动作里，不要按 `right` 分支；多个指令做成轮盘或切换动作。
 - **`GIVE` 动作要求物品有 `tradable` 或目标 `trader.acceptnontradable = true`**：直接调用 `trader:AcceptGift` 能成功，不代表鼠标收集动作和 `ACTIONS.GIVE.fn` 能成功。猪皮、牛毛、装备、胶带等交给建筑/NPC 时需补 `tradable` 或开启 `acceptnontradable`（沃特 2026-11-08、薇诺娜 2026-11-18，源码+实测）。
